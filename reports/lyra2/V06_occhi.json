@@ -1,0 +1,13 @@
+{
+ "nodi_pelle": 2,
+ "sopracciglia": {
+  "colore": [
+   0.1,
+   0.055,
+   0.03
+  ],
+  "power": 1.4
+ },
+ "ciglia_max_mm": 1.79,
+ "nodi_iride": 2
+}

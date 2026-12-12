@@ -1,0 +1,31 @@
+{
+  "name": "LYRA_Signature_Smile_E",
+  "versione": 1,
+  "modello": "v35",
+  "sorgente": "richiesta dell'utente 12/12 (variante E, sperimentale)",
+  "salvato": "2026-12-12T01:41:46.008141Z",
+  "pesi": {
+    "jawOpen": 0.12,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 0.95,
+    "cheekSquintLeft": 0.7,
+    "cheekSquintRight": 0.7,
+    "mouthUpperUpLeft": 0.5,
+    "mouthUpperUpRight": 0.5,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthDimpleLeft": 0.18,
+    "mouthDimpleRight": 0.18,
+    "eyeSquintLeft": 0.05,
+    "eyeSquintRight": 0.05
+  },
+  "pesi_a_zero": [
+    "cheekPuff",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "browDownLeft",
+    "browDownRight"
+  ]
+}

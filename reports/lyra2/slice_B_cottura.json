@@ -1,0 +1,160 @@
+{
+ "max_delta_mm": {
+  "jawOpen": {
+   "Genesis 9 Mesh": 27.6,
+   "Genesis 9 Mouth Mesh": 23.4,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.2
+  },
+  "eyeBlinkLeft": {
+   "Genesis 9 Eyelashes Mesh": 18.22,
+   "Genesis 9 Mesh": 11.79,
+   "Genesis 9 Tear Mesh": 12.22,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 1.41
+  },
+  "eyeBlinkRight": {
+   "Genesis 9 Eyelashes Mesh": 17.95,
+   "Genesis 9 Mesh": 11.55,
+   "Genesis 9 Tear Mesh": 12.02,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 1.41
+  },
+  "mouthSmileLeft": {
+   "Genesis 9 Mesh": 8.63,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.06
+  },
+  "mouthSmileRight": {
+   "Genesis 9 Mesh": 8.63,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.06
+  },
+  "browInnerUp": {
+   "Genesis 9 Mesh": 4.28,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 4.26
+  },
+  "viseme_sil": {
+   "Dancing Queen Dress Mesh": 0.0,
+   "G9 Eyebrows Card Style 12 Mesh": 0.0,
+   "Genesis 9 Eyelashes Mesh": 0.0,
+   "Genesis 9 Eyes Mesh": 0.0,
+   "Genesis 9 Mesh": 0.0,
+   "Genesis 9 Mouth Mesh": 0.0,
+   "Genesis 9 Tear Mesh": 0.0,
+   "Puller": 0.0,
+   "Slider": 0.0,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.0
+  },
+  "viseme_aa": {
+   "Genesis 9 Mesh": 7.28,
+   "Genesis 9 Mouth Mesh": 6.17,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.05
+  },
+  "viseme_E": {
+   "Genesis 9 Mesh": 7.24,
+   "Genesis 9 Mouth Mesh": 3.75,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.03
+  },
+  "viseme_I": {
+   "Genesis 9 Mesh": 4.01,
+   "Genesis 9 Mouth Mesh": 7.99,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.01
+  },
+  "viseme_O": {
+   "Genesis 9 Mesh": 9.63,
+   "Genesis 9 Mouth Mesh": 10.0,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.07
+  },
+  "viseme_U": {
+   "Genesis 9 Mesh": 8.24,
+   "Genesis 9 Mouth Mesh": 5.61,
+   "G9 Eyebrows Card Style 12 Mesh (trasferito)": 0.02
+  }
+ },
+ "shape_keys_rimosse": {
+  "Genesis 9 Eyelashes Mesh": 2,
+  "Genesis 9 Eyes Mesh": 1,
+  "Genesis 9 Mesh": 272,
+  "Genesis 9 Mouth Mesh": 6,
+  "Genesis 9 Tear Mesh": 18
+ },
+ "drift_neutro_mm": {
+  "Dancing Queen Dress Mesh": 0.0,
+  "G9 Eyebrows Card Style 12 Mesh": 0.0,
+  "Genesis 9 Eyelashes Mesh": 0.0,
+  "Genesis 9 Eyes Mesh": 0.0,
+  "Genesis 9 Mesh": 0.0,
+  "Genesis 9 Mouth Mesh": 0.0,
+  "Genesis 9 Tear Mesh": 0.0,
+  "Puller": 0.0,
+  "Slider": 0.0
+ },
+ "drift_vs_basis_mm": {
+  "Dancing Queen Dress Mesh": 0.001,
+  "G9 Eyebrows Card Style 12 Mesh": 0.0,
+  "Genesis 9 Eyelashes Mesh": 0.0,
+  "Genesis 9 Eyes Mesh": 0.0,
+  "Genesis 9 Mesh": 0.001,
+  "Genesis 9 Mouth Mesh": 0.001,
+  "Genesis 9 Tear Mesh": 0.0,
+  "Puller": 0.0,
+  "Slider": 0.0
+ },
+ "shape_keys_nuove": {
+  "Genesis 9 Mesh": [
+   "jawOpen",
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "browInnerUp",
+   "viseme_sil",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "Genesis 9 Mouth Mesh": [
+   "jawOpen",
+   "viseme_sil",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "Genesis 9 Eyelashes Mesh": [
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "viseme_sil"
+  ],
+  "Genesis 9 Tear Mesh": [
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "viseme_sil"
+  ],
+  "Dancing Queen Dress Mesh": [
+   "viseme_sil"
+  ],
+  "G9 Eyebrows Card Style 12 Mesh": [
+   "viseme_sil",
+   "jawOpen",
+   "eyeBlinkLeft",
+   "eyeBlinkRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "browInnerUp",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "Genesis 9 Eyes Mesh": [
+   "viseme_sil"
+  ],
+  "Puller": [
+   "viseme_sil"
+  ],
+  "Slider": [
+   "viseme_sil"
+  ]
+ }
+}

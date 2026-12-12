@@ -1,0 +1,129 @@
+{
+ "copertura_alpha": [
+  0.4938,
+  0.5067
+ ],
+ "pixel_stessa_occupazione": 0.8489,
+ "colore_medio_sRGB_v08d": [
+  0.9016,
+  0.5815,
+  0.486
+ ],
+ "colore_medio_sRGB_v5": [
+  0.8845,
+  0.572,
+  0.4796
+ ],
+ "colonne": [
+  {
+   "colonna": 0,
+   "copertura_alpha": [
+    0.4782,
+    0.4949
+   ],
+   "radici": [
+    0.5911,
+    0.611
+   ],
+   "rough_media": 0.503
+  },
+  {
+   "colonna": 1,
+   "copertura_alpha": [
+    0.5022,
+    0.513
+   ],
+   "radici": [
+    0.6266,
+    0.6349
+   ],
+   "rough_media": 0.501
+  },
+  {
+   "colonna": 2,
+   "copertura_alpha": [
+    0.5022,
+    0.503
+   ],
+   "radici": [
+    0.5943,
+    0.592
+   ],
+   "rough_media": 0.503
+  },
+  {
+   "colonna": 3,
+   "copertura_alpha": [
+    0.5554,
+    0.5868
+   ],
+   "radici": [
+    0.6484,
+    0.69
+   ],
+   "rough_media": 0.504
+  },
+  {
+   "colonna": 4,
+   "copertura_alpha": [
+    0.453,
+    0.4626
+   ],
+   "radici": [
+    0.5382,
+    0.5375
+   ],
+   "rough_media": 0.502
+  },
+  {
+   "colonna": 5,
+   "copertura_alpha": [
+    0.3522,
+    0.3781
+   ],
+   "radici": [
+    0.4666,
+    0.4944
+   ],
+   "rough_media": 0.504
+  },
+  {
+   "colonna": 6,
+   "copertura_alpha": [
+    0.5583,
+    0.5372
+   ],
+   "radici": [
+    0.6474,
+    0.6369
+   ],
+   "rough_media": 0.583
+  },
+  {
+   "colonna": 7,
+   "copertura_alpha": [
+    0.5488,
+    0.578
+   ],
+   "radici": [
+    0.6458,
+    0.6804
+   ],
+   "rough_media": 0.582
+  }
+ ],
+ "parametri": {
+  "fiber": 0.15,
+  "gapAO": 0.3,
+  "rootAO": 0.16,
+  "hue": 0.035,
+  "nStr": 0.55,
+  "tilt": 0.42,
+  "tiltIn": 0.2,
+  "ditherW": 0.18,
+  "rough": 0.47,
+  "roughVar": 0.1,
+  "roughTip": 0.06,
+  "roughIn": 0.08
+ }
+}

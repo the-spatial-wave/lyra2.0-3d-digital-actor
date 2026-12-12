@@ -1,0 +1,516 @@
+{
+ "mimeType": "model/gltf-binary",
+ "validatorVersion": "2.0.0-dev.3.10",
+ "validatedAt": "2026-11-24T16:11:56.443Z",
+ "issues": {
+  "numErrors": 0,
+  "numWarnings": 20,
+  "numInfos": 1,
+  "numHints": 0,
+  "messages": [
+   {
+    "code": "UNSUPPORTED_EXTENSION",
+    "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+    "severity": 2,
+    "pointer": "/extensionsUsed/0"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/2/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/2/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/3/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/3/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/2/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/3/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/4/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/5/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/6/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/7/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/7/primitives/1/material"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/134"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/135"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/136"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/137"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/138"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/139"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/140"
+   }
+  ],
+  "truncated": false
+ },
+ "info": {
+  "version": "2.0",
+  "generator": "glTF-Transform v4.5.1",
+  "extensionsUsed": [
+   "EXT_meshopt_compression",
+   "EXT_texture_webp",
+   "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+   "EXT_meshopt_compression",
+   "EXT_texture_webp",
+   "KHR_mesh_quantization"
+  ],
+  "resources": [
+   {
+    "pointer": "/buffers/0",
+    "mimeType": "application/gltf-buffer",
+    "storage": "glb",
+    "byteLength": 6616848
+   },
+   {
+    "pointer": "/buffers/1",
+    "mimeType": "application/gltf-buffer"
+   },
+   {
+    "pointer": "/images/0",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/1",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgba",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/2",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/3",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/4",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgba",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/5",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgba",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/6",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/7",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 512,
+     "height": 512,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/8",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 512,
+     "height": 512,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/9",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 512,
+     "height": 512,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/10",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/11",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/12",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/13",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 2048,
+     "height": 2048,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/14",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 2048,
+     "height": 2048,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/15",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 2048,
+     "height": 2048,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/16",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/17",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/18",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/19",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/20",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/21",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/22",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/23",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/24",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 1024,
+     "height": 1024,
+     "format": "rgb",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   },
+   {
+    "pointer": "/images/25",
+    "mimeType": "image/webp",
+    "storage": "buffer-view",
+    "image": {
+     "width": 2048,
+     "height": 2048,
+     "format": "rgba",
+     "primaries": "srgb",
+     "transfer": "srgb",
+     "bits": 8
+    }
+   }
+  ],
+  "animationCount": 0,
+  "materialCount": 13,
+  "hasMorphTargets": true,
+  "hasSkins": true,
+  "hasTextures": true,
+  "hasDefaultScene": true,
+  "drawCallCount": 19,
+  "totalVertexCount": 150406,
+  "totalTriangleCount": 178546,
+  "maxUVs": 1,
+  "maxInfluences": 4,
+  "maxAttributes": 5
+ }
+}

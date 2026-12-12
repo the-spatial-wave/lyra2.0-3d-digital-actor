@@ -1,0 +1,50 @@
+# Lyra 2.0 — repository locale (12/12/2026). Versiona codice, scene, preset, documenti e report leggeri.
+# Gli asset pesanti restano solo sul PC: vedi docs/GIT_E_BACKUP.md.
+
+# sorgenti 3D e asset binari pesanti
+blender/
+daz/
+exports/
+references/
+archive/
+tools/
+*.blend
+*.blend1
+*.glb
+*.gltf.bin
+*.npz
+*.exr
+*.hdr
+*.dbz
+*.duf
+*.psd
+*.tif
+*.tiff
+
+# video e diagnostica
+*.mp4
+*.webm
+*.mov
+reports/lyra2/video/
+reports/lyra2/diag/
+
+# build, dipendenze, cache
+**/node_modules/
+web/lyra-slice/dist/
+**/__pycache__/
+*.pyc
+.vite/
+
+# texture sorgente dei capelli servite dal viewer (pesanti, rigenerabili dagli script)
+web/lyra-slice/public/v5/
+
+# configurazioni locali e segreti
+.claude/settings.local.json
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# schermate di lavoro (343 MB): restano solo sul PC
+reports/lyra2/screens/

@@ -1,0 +1,207 @@
+{
+  "_info": "L3 — interfaccia stabile dei nomi delle shape keys di Lyra 2.0 (ARKit-52 + 15 visemi Oculus) e controlli FACS di Genesis 9 usati per cuocerle. Nome = chiave (NON rinominare senza aggiornare app/AI). Valore = {proprietà del rig: valore}. Fonte: rig 'Genesis 9' del MASTER (Diffeomorphic, FACS + FACS Details). 2026-11-24.",
+  "arkit": {
+    "browDownLeft": {
+      "facs_BrowDownLeft": 1.0
+    },
+    "browDownRight": {
+      "facs_BrowDownRight": 1.0
+    },
+    "browInnerUp": {
+      "facs_ctrl_BrowInnerUp": 1.0
+    },
+    "browOuterUpLeft": {
+      "facs_BrowOuterUpLeft": 1.0
+    },
+    "browOuterUpRight": {
+      "facs_BrowOuterUpRight": 1.0
+    },
+    "cheekPuff": {
+      "facs_ctrl_CheekPuff": 1.0
+    },
+    "cheekSquintLeft": {
+      "facs_bs_CheekSquintLeft": 1.0
+    },
+    "cheekSquintRight": {
+      "facs_bs_CheekSquintRight": 1.0
+    },
+    "eyeBlinkLeft": {
+      "facs_bs_EyeBlinkLeft": 1.0
+    },
+    "eyeBlinkRight": {
+      "facs_bs_EyeBlinkRight": 1.0
+    },
+    "eyeLookDownLeft": {
+      "facs_bs_EyeLookDownLeft": 1.0
+    },
+    "eyeLookDownRight": {
+      "facs_bs_EyeLookDownRight": 1.0
+    },
+    "eyeLookInLeft": {
+      "facs_bs_EyeLookInLeft": 1.0
+    },
+    "eyeLookInRight": {
+      "facs_bs_EyeLookInRight": 1.0
+    },
+    "eyeLookOutLeft": {
+      "facs_bs_EyeLookOutLeft": 1.0
+    },
+    "eyeLookOutRight": {
+      "facs_bs_EyeLookOutRight": 1.0
+    },
+    "eyeLookUpLeft": {
+      "facs_bs_EyeLookUpLeft": 1.0
+    },
+    "eyeLookUpRight": {
+      "facs_bs_EyeLookUpRight": 1.0
+    },
+    "eyeSquintLeft": {
+      "facs_bs_EyeSquintLeft": 1.0
+    },
+    "eyeSquintRight": {
+      "facs_bs_EyeSquintRight": 1.0
+    },
+    "eyeWideLeft": {
+      "facs_ctrl_EyeWideLeft": 1.0
+    },
+    "eyeWideRight": {
+      "facs_ctrl_EyeWideRight": 1.0
+    },
+    "jawForward": {
+      "facs_ctrl_JawForward-Recess": 1.0
+    },
+    "jawLeft": {
+      "facs_ctrl_JawLeft-Right": -1.0
+    },
+    "jawOpen": {
+      "facs_bs_JawOpen": 1.0
+    },
+    "jawRight": {
+      "facs_ctrl_JawLeft-Right": 1.0
+    },
+    "mouthClose": {
+      "facs_ctrl_MouthClose": 1.0
+    },
+    "mouthDimpleLeft": {
+      "facs_bs_MouthDimpleLeft": 1.0
+    },
+    "mouthDimpleRight": {
+      "facs_bs_MouthDimpleRight": 1.0
+    },
+    "mouthFrownLeft": {
+      "facs_bs_MouthFrownLeft": 1.0
+    },
+    "mouthFrownRight": {
+      "facs_bs_MouthFrownRight": 1.0
+    },
+    "mouthFunnel": {
+      "facs_ctrl_MouthFunnel": 1.0
+    },
+    "mouthLeft": {
+      "facs_ctrl_MouthLeft-Right": -1.0
+    },
+    "mouthLowerDownLeft": {
+      "facs_bs_MouthLowerDownLeft": 1.0
+    },
+    "mouthLowerDownRight": {
+      "facs_bs_MouthLowerDownRight": 1.0
+    },
+    "mouthPressLeft": {
+      "facs_ctrl_MouthPressLeft": 1.0
+    },
+    "mouthPressRight": {
+      "facs_ctrl_MouthPressRight": 1.0
+    },
+    "mouthPucker": {
+      "facs_ctrl_MouthPucker": 1.0
+    },
+    "mouthRight": {
+      "facs_ctrl_MouthLeft-Right": 1.0
+    },
+    "mouthRollLower": {
+      "facs_ctrl_MouthRollLower": 1.0
+    },
+    "mouthRollUpper": {
+      "facs_ctrl_MouthRollUpper": 1.0
+    },
+    "mouthShrugLower": {
+      "facs_ctrl_MouthShrugLower": 1.0
+    },
+    "mouthShrugUpper": {
+      "facs_ctrl_MouthShrugUpper": 1.0
+    },
+    "mouthSmileLeft": {
+      "facs_bs_MouthSmileLeft": 1.0
+    },
+    "mouthSmileRight": {
+      "facs_bs_MouthSmileRight": 1.0
+    },
+    "mouthStretchLeft": {
+      "facs_bs_MouthStretchLeft": 1.0
+    },
+    "mouthStretchRight": {
+      "facs_bs_MouthStretchRight": 1.0
+    },
+    "mouthUpperUpLeft": {
+      "facs_bs_MouthUpperUpLeft": 1.0
+    },
+    "mouthUpperUpRight": {
+      "facs_bs_MouthUpperUpRight": 1.0
+    },
+    "noseSneerLeft": {
+      "facs_bs_NoseSneerLeft": 1.0
+    },
+    "noseSneerRight": {
+      "facs_bs_NoseSneerRight": 1.0
+    },
+    "tongueOut": {
+      "facs_bs_TongueOut": 1.0
+    }
+  },
+  "visemi_oculus": {
+    "viseme_sil": {},
+    "viseme_PP": {
+      "facs_ctrl_vM": 1.0
+    },
+    "viseme_FF": {
+      "facs_ctrl_vF": 1.0
+    },
+    "viseme_TH": {
+      "facs_ctrl_vTH": 1.0
+    },
+    "viseme_DD": {
+      "facs_ctrl_vT": 1.0
+    },
+    "viseme_kk": {
+      "facs_ctrl_vK": 1.0
+    },
+    "viseme_CH": {
+      "facs_ctrl_vSH": 1.0
+    },
+    "viseme_SS": {
+      "facs_ctrl_vS": 1.0
+    },
+    "viseme_nn": {
+      "facs_ctrl_vL": 1.0
+    },
+    "viseme_RR": {
+      "facs_ctrl_vER": 1.0
+    },
+    "viseme_aa": {
+      "facs_ctrl_vAA": 1.0
+    },
+    "viseme_E": {
+      "facs_ctrl_vEH": 1.0
+    },
+    "viseme_I": {
+      "facs_ctrl_vIY": 1.0
+    },
+    "viseme_O": {
+      "facs_ctrl_vOW": 1.0
+    },
+    "viseme_U": {
+      "facs_ctrl_vUW": 1.0
+    }
+  },
+  "_note": "jaw/mouth Left-Right e JawForward usano i controlli bidirezionali G9; segno (-1 = sinistra) ❓ da verificare a vista. eyeLook* muove solo le palpebre: lo sguardo realtime va fatto con le ossa degli occhi."
+}

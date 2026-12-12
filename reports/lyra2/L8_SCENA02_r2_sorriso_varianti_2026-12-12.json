@@ -1,0 +1,121 @@
+{
+ "varianti": {
+  "attuale (sorriso__denti_)": {
+   "jawOpen": 0.09,
+   "mouthSmileLeft": 0.8,
+   "mouthSmileRight": 0.42,
+   "cheekSquintRight": 0.75,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "LYRA_V3_sorriso_angoli": 1,
+   "browDownLeft": 0.3,
+   "cheekSquintLeft": 0.75
+  },
+  "A · guance": {
+   "jawOpen": 0.12,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 0.85,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1,
+   "cheekPuff": 0.15,
+   "mouthUpperUpLeft": 0.45,
+   "mouthUpperUpRight": 0.45,
+   "mouthDimpleLeft": 0.2,
+   "mouthDimpleRight": 0.2,
+   "eyeSquintLeft": 0.35,
+   "eyeSquintRight": 0.35,
+   "browDownLeft": 0.15
+  },
+  "B · guance + angoli larghi": {
+   "jawOpen": 0.14,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "mouthStretchLeft": 0.25,
+   "mouthStretchRight": 0.25,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1,
+   "cheekPuff": 0.2,
+   "mouthUpperUpLeft": 0.5,
+   "mouthUpperUpRight": 0.5,
+   "mouthLowerDownLeft": 0.2,
+   "mouthLowerDownRight": 0.2,
+   "mouthDimpleLeft": 0.25,
+   "mouthDimpleRight": 0.25,
+   "eyeSquintLeft": 0.45,
+   "eyeSquintRight": 0.45,
+   "eyeBlinkLeft": 0.1,
+   "eyeBlinkRight": 0.1
+  },
+  "C · pieno": {
+   "jawOpen": 0.16,
+   "mouthSmileLeft": 1.2,
+   "mouthSmileRight": 1.15,
+   "mouthStretchLeft": 0.2,
+   "mouthStretchRight": 0.2,
+   "cheekSquintLeft": 1.1,
+   "cheekSquintRight": 1.1,
+   "cheekPuff": 0.25,
+   "mouthUpperUpLeft": 0.55,
+   "mouthUpperUpRight": 0.55,
+   "mouthLowerDownLeft": 0.25,
+   "mouthLowerDownRight": 0.25,
+   "mouthDimpleLeft": 0.3,
+   "mouthDimpleRight": 0.3,
+   "eyeSquintLeft": 0.5,
+   "eyeSquintRight": 0.5,
+   "eyeBlinkLeft": 0.12,
+   "eyeBlinkRight": 0.12
+  },
+  "D · Duchenne mirato": {
+   "jawOpen": 0.13,
+   "mouthSmileLeft": 0.95,
+   "mouthSmileRight": 0.9,
+   "cheekSquintLeft": 0.85,
+   "cheekSquintRight": 0.85,
+   "cheekPuff": 0.03,
+   "mouthUpperUpLeft": 0.45,
+   "mouthUpperUpRight": 0.45,
+   "mouthLowerDownLeft": 0.12,
+   "mouthLowerDownRight": 0.12,
+   "mouthDimpleLeft": 0.12,
+   "mouthDimpleRight": 0.12,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2,
+   "mouthStretchLeft": 0.08,
+   "mouthStretchRight": 0.08
+  }
+ },
+ "controllo_cattura": [
+  [
+   "attuale (sorriso__denti_)",
+   0,
+   0.8,
+   1
+  ],
+  [
+   "A · guance",
+   0,
+   1,
+   0
+  ],
+  [
+   "B · guance + angoli larghi",
+   0.1,
+   1,
+   0
+  ],
+  [
+   "C · pieno",
+   0.12,
+   1.2,
+   0
+  ],
+  [
+   "D · Duchenne mirato",
+   0,
+   0.95,
+   0
+  ]
+ ],
+ "nota": "v35, SCENA 02 ripresa 2 a 13,9 s, un solo passaggio con le stesse condizioni; preset sorriso__denti_ sostituito solo in memoria; controllo: [variante, eyeBlinkLeft, mouthSmileLeft, tentativo]"
+}

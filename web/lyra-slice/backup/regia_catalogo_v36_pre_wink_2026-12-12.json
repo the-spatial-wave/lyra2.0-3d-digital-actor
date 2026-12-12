@@ -1,0 +1,318 @@
+{
+  "nome": "Catalogo regia v36 — 12 espressioni",
+  "versione": 1,
+  "riferimento": "docs/L8_TABELLA_REGIA_v36_2026-12-12.md (tabella di regia del 12/12): ogni riga con la sua salita e tenuta, poi rilascio a riposo",
+  "durata": 28.1,
+  "formato": "9:16",
+  "modello": "v36",
+  "capelli": "v52",
+  "acconciatura": "v1_ok_rifinito",
+  "luce": "v41",
+  "voce": {
+    "bocca": "M",
+    "vita": "sobria"
+  },
+  "confronto": null,
+  "uscita": "ultima",
+  "nota": "PROVA 12/12, solo pagina di prova: nessun parlato, primo piano fisso. Gli istanti di ogni riga sono in 'segni'.",
+  "segni": [
+    {
+      "t": 1.0,
+      "riga": "01 Signature Smile",
+      "salita": 0.7,
+      "tenuta": 1.05
+    },
+    {
+      "t": 4.05,
+      "riga": "02 Signature Smirk",
+      "salita": 0.4,
+      "tenuta": 0.6
+    },
+    {
+      "t": 6.35,
+      "riga": "03 Presenza",
+      "salita": 0.35,
+      "tenuta": 0.4
+    },
+    {
+      "t": 8.4,
+      "riga": "04 Benvenuto",
+      "salita": 0.35,
+      "tenuta": 0.5
+    },
+    {
+      "t": 10.55,
+      "riga": "05 Sicurezza",
+      "salita": 0.3,
+      "tenuta": 0.7
+    },
+    {
+      "t": 12.85,
+      "riga": "06 Entusiasmo",
+      "salita": 0.25,
+      "tenuta": 0.55
+    },
+    {
+      "t": 14.95,
+      "riga": "07 Ascolto",
+      "salita": 0.3,
+      "tenuta": 0.9
+    },
+    {
+      "t": 17.45,
+      "riga": "08 Curiosità",
+      "salita": 0.3,
+      "tenuta": 0.55
+    },
+    {
+      "t": 19.6,
+      "riga": "09 Premura",
+      "salita": 0.45,
+      "tenuta": 0.85
+    },
+    {
+      "t": 22.2,
+      "riga": "10 Stupore",
+      "salita": 0.18,
+      "tenuta": 0.32
+    },
+    {
+      "t": 24.0,
+      "riga": "11 Riflessione",
+      "salita": 0.4,
+      "tenuta": 0.7
+    },
+    {
+      "t": 26.4,
+      "riga": "12 Occhiolino",
+      "salita": 0.1,
+      "tenuta": 0.08
+    }
+  ],
+  "tracce": {
+    "camera": [
+      {
+        "t": 0,
+        "dur": 0,
+        "ease": "morbida",
+        "dist": 0.74,
+        "h": 1.66,
+        "look": 1.57,
+        "nota": "primo piano fisso (come il finale della SCENA 02)"
+      }
+    ],
+    "corpo": [
+      {
+        "t": 0,
+        "dur": 0,
+        "posa": "P01_B1_R22",
+        "nota": "posa di base esistente (apertura SCENA 01), ferma per tutto il provino"
+      }
+    ],
+    "espressioni": [
+      {
+        "t": 0,
+        "dur": 0,
+        "ricetta": "riposo",
+        "nota": "riposo"
+      },
+      {
+        "t": 1.0,
+        "dur": 0.7,
+        "ease": "morbida",
+        "preset": "LYRA_Signature_Smile_70",
+        "nota": "01 Signature Smile · salita 0.7 s, tenuta 1.05 s"
+      },
+      {
+        "t": 2.75,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 4.05,
+        "dur": 0.4,
+        "ease": "morbida",
+        "preset": "LYRA_Signature_Smirk",
+        "nota": "02 Signature Smirk · salita 0.4 s, tenuta 0.6 s"
+      },
+      {
+        "t": 5.05,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 6.35,
+        "dur": 0.35,
+        "ease": "morbida",
+        "espressione": "E0 Neutro",
+        "nota": "03 Presenza · salita 0.35 s, tenuta 0.4 s"
+      },
+      {
+        "t": 7.1,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 8.4,
+        "dur": 0.35,
+        "ease": "morbida",
+        "espressione": "E1 Sorriso",
+        "nota": "04 Benvenuto · salita 0.35 s, tenuta 0.5 s"
+      },
+      {
+        "t": 9.25,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 10.55,
+        "dur": 0.3,
+        "ease": "morbida",
+        "espressione": "E2 Sicura",
+        "nota": "05 Sicurezza · salita 0.3 s, tenuta 0.7 s"
+      },
+      {
+        "t": 11.55,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 12.85,
+        "dur": 0.25,
+        "ease": "morbida",
+        "espressione": "E3 Entusiasta",
+        "nota": "06 Entusiasmo · salita 0.25 s, tenuta 0.55 s"
+      },
+      {
+        "t": 13.65,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 14.95,
+        "dur": 0.3,
+        "ease": "morbida",
+        "espressione": "E4 Attenta",
+        "nota": "07 Ascolto · salita 0.3 s, tenuta 0.9 s"
+      },
+      {
+        "t": 16.15,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 17.45,
+        "dur": 0.3,
+        "ease": "morbida",
+        "espressione": "E5 Curiosa",
+        "nota": "08 Curiosità · salita 0.3 s, tenuta 0.55 s"
+      },
+      {
+        "t": 18.3,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 19.6,
+        "dur": 0.45,
+        "ease": "morbida",
+        "espressione": "E6 Preoccupata",
+        "nota": "09 Premura · salita 0.45 s, tenuta 0.85 s"
+      },
+      {
+        "t": 20.9,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 22.2,
+        "dur": 0.18,
+        "ease": "morbida",
+        "espressione": "E7 Sorpresa",
+        "nota": "10 Stupore · salita 0.18 s, tenuta 0.32 s"
+      },
+      {
+        "t": 22.7,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      },
+      {
+        "t": 24.0,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "pensierosa",
+        "nota": "11 Riflessione · salita 0.4 s, tenuta 0.7 s"
+      },
+      {
+        "t": 25.1,
+        "dur": 0.4,
+        "ease": "morbida",
+        "ricetta": "riposo",
+        "nota": "rilascio"
+      }
+    ],
+    "testa": [
+      {
+        "t": 0,
+        "dur": 0,
+        "nota": "testa diritta"
+      }
+    ],
+    "occhi": [
+      {
+        "t": 0,
+        "dur": 0,
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "in camera"
+      },
+      {
+        "t": 24.0,
+        "dur": 0.35,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "oriz": -12,
+        "vert": -8,
+        "nota": "occhi in basso di lato"
+      },
+      {
+        "t": 25.1,
+        "dur": 0.35,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "torna in camera"
+      },
+      {
+        "t": 26.4,
+        "tipo": "occhiolino",
+        "lato": "sx",
+        "chiusura": 0.1,
+        "tenuta": 0.08,
+        "apertura": 0.12,
+        "nota": "12 Occhiolino"
+      }
+    ]
+  }
+}

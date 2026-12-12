@@ -1,0 +1,1262 @@
+{
+ "objects": [
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "parent": null,
+   "hide_render": false,
+   "hide_viewport": false
+  },
+  {
+   "name": "Dancing Queen Dress Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 18979,
+   "tris": 37314,
+   "materials": [
+    "Skirt-1",
+    "Belt-1"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 0,
+   "sk_drivers": 0,
+   "vgroups": 14
+  },
+  {
+   "name": "G9 Eyebrows Card Style 12 Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 9000,
+   "tris": 6348,
+   "materials": [
+    "Eyebrows_Primary-1",
+    "Eyebrows_Secondary-1"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ]
+   ],
+   "shape_keys": 0,
+   "sk_drivers": 0,
+   "vgroups": 6
+  },
+  {
+   "name": "Genesis 9",
+   "type": "ARMATURE",
+   "parent": null,
+   "hide_render": false,
+   "hide_viewport": false,
+   "bones": 181,
+   "deform_bones": 132,
+   "props": 393,
+   "drivers": 80,
+   "facs_props": [
+    "facs_BrowDownLeft",
+    "facs_BrowDownRight",
+    "facs_BrowOuterUpLeft",
+    "facs_BrowOuterUpRight",
+    "facs_bs_BrowInnerUpLeft",
+    "facs_bs_BrowInnerUpRight",
+    "facs_bs_BrowSqueezeLeft",
+    "facs_bs_BrowSqueezeRight",
+    "facs_bs_CheekHollowLeft",
+    "facs_bs_CheekHollowRight",
+    "facs_bs_CheekInflateCounterLeft",
+    "facs_bs_CheekInflateCounterRight",
+    "facs_bs_CheekInflateLeft",
+    "facs_bs_CheekInflateRight",
+    "facs_bs_CheekPuffLeft",
+    "facs_bs_CheekPuffRight",
+    "facs_bs_CheekSquintLeft",
+    "facs_bs_CheekSquintRight",
+    "facs_bs_EarPullBackLeft",
+    "facs_bs_EarPullBackRight",
+    "facs_bs_EyeBlinkLeft",
+    "facs_bs_EyeBlinkRight",
+    "facs_bs_EyeCornerTightnessInnerLeft",
+    "facs_bs_EyeCornerTightnessInnerRight",
+    "facs_bs_EyeCornerTightnessOuterLeft",
+    "facs_bs_EyeCornerTightnessOuterRight",
+    "facs_bs_EyeLidCloseUpperLeft",
+    "facs_bs_EyeLookDownLeft",
+    "facs_bs_EyeLookDownRight",
+    "facs_bs_EyeLookInLeft",
+    "facs_bs_EyeLookInRight",
+    "facs_bs_EyeLookOutLeft",
+    "facs_bs_EyeLookOutRight",
+    "facs_bs_EyeLookUpLeft",
+    "facs_bs_EyeLookUpRight",
+    "facs_bs_EyePupilsDilate",
+    "facs_bs_EyeSquintLeft",
+    "facs_bs_EyeSquintRight",
+    "facs_bs_EyelidCloseLowerLeft",
+    "facs_bs_EyelidCloseLowerRight",
+    "facs_bs_EyelidCloseUpperRight",
+    "facs_bs_EyelidOpenLowerLeft",
+    "facs_bs_EyelidOpenLowerRight",
+    "facs_bs_EyelidOpenUpperLeft",
+    "facs_bs_EyelidOpenUpperRight",
+    "facs_bs_JawChinCompression",
+    "facs_bs_JawClenchLeft",
+    "facs_bs_JawClenchRight",
+    "facs_bs_JawForward",
+    "facs_bs_JawLeft",
+    "facs_bs_JawOpen",
+    "facs_bs_JawOpenWide",
+    "facs_bs_JawRecess",
+    "facs_bs_JawRight",
+    "facs_bs_MouthBackLowerLeft",
+    "facs_bs_MouthBackLowerRight",
+    "facs_bs_MouthBackUpperLeft",
+    "facs_bs_MouthBackUpperRight",
+    "facs_bs_MouthCloseLowerLeft",
+    "facs_bs_MouthCloseLowerRight",
+    "facs_bs_MouthCloseUpperLeft",
+    "facs_bs_MouthCloseUpperRight",
+    "facs_bs_MouthCompressLowerLeft",
+    "facs_bs_MouthCompressLowerRight",
+    "facs_bs_MouthCompressUpperLeft",
+    "facs_bs_MouthCompressUpperRight",
+    "facs_bs_MouthCornerMoveFwd-BackLeft",
+    "facs_bs_MouthCornerMoveFwd-BackRight",
+    "facs_bs_MouthCornerMoveSide-SideLeft",
+    "facs_bs_MouthCornerMoveSide-SideRight",
+    "facs_bs_MouthCornerMoveUp-DownLeft",
+    "facs_bs_MouthCornerMoveUp-DownRight",
+    "facs_bs_MouthCornerTightnessLowerLeft",
+    "facs_bs_MouthCornerTightnessLowerRight",
+    "facs_bs_MouthCornerTightnessUpperLeft",
+    "facs_bs_MouthCornerTightnessUpperRight",
+    "facs_bs_MouthDimpleLeft",
+    "facs_bs_MouthDimpleRight",
+    "facs_bs_MouthForward-BackMiddleLower",
+    "facs_bs_MouthForward-BackMiddleUpper",
+    "facs_bs_MouthForwardLowerLeft",
+    "facs_bs_MouthForwardLowerRight",
+    "facs_bs_MouthForwardUpperLeft",
+    "facs_bs_MouthForwardUpperRight",
+    "facs_bs_MouthFrownLeft",
+    "facs_bs_MouthFrownRight",
+    "facs_bs_MouthFunnelLowerLeft",
+    "facs_bs_MouthFunnelLowerRight",
+    "facs_bs_MouthFunnelUpperLeft",
+    "facs_bs_MouthFunnelUpperRight",
+    "facs_bs_MouthLeft",
+    "facs_bs_MouthLipVolumeLowerLeft",
+    "facs_bs_MouthLipVolumeLowerRight",
+    "facs_bs_MouthLipVolumeUpperLeft",
+    "facs_bs_MouthLipVolumeUpperRight",
+    "facs_bs_MouthLipsSide-SideLower",
+    "facs_bs_MouthLipsSide-SideUpper",
+    "facs_bs_MouthLowerDownLeft",
+    "facs_bs_MouthLowerDownRight",
+    "facs_bs_MouthPressLowerLeft",
+    "facs_bs_MouthPressLowerRight",
+    "facs_bs_MouthPressUpperLeft",
+    "facs_bs_MouthPressUpperRight",
+    "facs_bs_MouthPurseLowerLeft",
+    "facs_bs_MouthPurseLowerRight",
+    "facs_bs_MouthPurseUpperLeft",
+    "facs_bs_MouthPurseUpperRight",
+    "facs_bs_MouthRight",
+    "facs_bs_MouthRollLowerLeft",
+    "facs_bs_MouthRollLowerRight",
+    "facs_bs_MouthRollUpperLeft",
+    "facs_bs_MouthRollUpperRight",
+    "facs_bs_MouthShrugLowerLeft",
+    "facs_bs_MouthShrugLowerRight",
+    "facs_bs_MouthShrugUpperLeft",
+    "facs_bs_MouthShrugUpperRight",
+    "facs_bs_MouthSmileLeft",
+    "facs_bs_MouthSmileRight",
+    "facs_bs_MouthSmileWidenLeft",
+    "facs_bs_MouthSmileWidenRight",
+    "facs_bs_MouthStickyLowerCenter",
+    "facs_bs_MouthStickyLowerInnerLeft",
+    "facs_bs_MouthStickyLowerInnerRight",
+    "facs_bs_MouthStickyLowerOuterLeft",
+    "facs_bs_MouthStickyLowerOuterRight",
+    "facs_bs_MouthStickyUpperCenter",
+    "facs_bs_MouthStickyUpperInnerLeft",
+    "facs_bs_MouthStickyUpperInnerRight",
+    "facs_bs_MouthStickyUpperOuterLeft",
+    "facs_bs_MouthStickyUpperOuterRight",
+    "facs_bs_MouthStretchLeft",
+    "facs_bs_MouthStretchRight",
+    "facs_bs_MouthUp-Down",
+    "facs_bs_MouthUp-DownMiddleLower",
+    "facs_bs_MouthUp-DownMiddleUpper",
+    "facs_bs_MouthUpperUpLeft",
+    "facs_bs_MouthUpperUpRight",
+    "facs_bs_NasalCompressLeft",
+    "facs_bs_NasalCompressRight",
+    "facs_bs_NasalCreaseFlexLeft",
+    "facs_bs_NasalCreaseFlexRight",
+    "facs_bs_NasalFlareLeft",
+    "facs_bs_NasalFlareRight",
+    "facs_bs_NasalStretchLeft",
+    "facs_bs_NasalStretchRight",
+    "facs_bs_NeckFlexLeft",
+    "facs_bs_NeckFlexRight",
+    "facs_bs_NeckLarynxUp",
+    "facs_bs_NeckMastoidFlexLeft",
+    "facs_bs_NeckMastoidFlexRight",
+    "facs_bs_NeckUnderChinFlex",
+    "facs_bs_NoseSneerLeft",
+    "facs_bs_NoseSneerRight",
+    "facs_bs_NoseSneerUpperLeft",
+    "facs_bs_NoseSneerUpperRight",
+    "facs_bs_TongueIn",
+    "facs_bs_TongueNarrow",
+    "facs_bs_TongueOut",
+    "facs_bs_TongueRoll",
+    "facs_bs_TongueTipNarrow",
+    "facs_bs_TongueTipWide",
+    "facs_cbs_BIUL_BDL",
+    "facs_cbs_BIUR_BDR",
+    "facs_cbs_EBL_BIU",
+    "facs_cbs_EBL_BOUL",
+    "facs_cbs_EBL_CSL",
+    "facs_cbs_EBL_ELIL",
+    "facs_cbs_EBL_ELOL",
+    "facs_cbs_EBL_ESL",
+    "facs_cbs_EBL_NSL",
+    "facs_cbs_EBR_BIU",
+    "facs_cbs_EBR_BOUR",
+    "facs_cbs_EBR_CSR",
+    "facs_cbs_EBR_ELIR",
+    "facs_cbs_EBR_ELOR",
+    "facs_cbs_EBR_ESR",
+    "facs_cbs_EBR_NSR",
+    "facs_cbs_EyeFullCompressionLeft",
+    "facs_cbs_EyeFullCompressionRight",
+    "facs_cbs_JO_MF",
+    "facs_cbs_JO_ML",
+    "facs_cbs_JO_MR",
+    "facs_cbs_MP_CPL",
+    "facs_cbs_MP_CPR",
+    "facs_cbs_MP_MC",
+    "facs_cbs_MP_MF",
+    "facs_ctrl_BrowDown",
+    "facs_ctrl_BrowInnerUp",
+    "facs_ctrl_BrowSqueeze",
+    "facs_ctrl_BrowUp",
+    "facs_ctrl_CheekHollow",
+    "facs_ctrl_CheekPuff",
+    "facs_ctrl_CheekSquint",
+    "facs_ctrl_EarPullBack",
+    "facs_ctrl_EyeCrossed",
+    "facs_ctrl_EyeFullCompressionLeft",
+    "facs_ctrl_EyeFullCompressionRight",
+    "facs_ctrl_EyeLookAuto",
+    "facs_ctrl_EyeLookDownLeft",
+    "facs_ctrl_EyeLookDownRight",
+    "facs_ctrl_EyeLookInLeft",
+    "facs_ctrl_EyeLookInRight",
+    "facs_ctrl_EyeLookOutLeft",
+    "facs_ctrl_EyeLookOutRight",
+    "facs_ctrl_EyeLookSide-Side",
+    "facs_ctrl_EyeLookSide-SideLeft",
+    "facs_ctrl_EyeLookSide-SideRight",
+    "facs_ctrl_EyeLookUp-Down",
+    "facs_ctrl_EyeLookUp-DownLeft",
+    "facs_ctrl_EyeLookUp-DownRight",
+    "facs_ctrl_EyeLookUpLeft",
+    "facs_ctrl_EyeLookUpRight",
+    "facs_ctrl_EyeRestingFocalPoint",
+    "facs_ctrl_EyeWide",
+    "facs_ctrl_EyeWideLeft",
+    "facs_ctrl_EyeWideRight",
+    "facs_ctrl_EyelidOpen-CloseLower",
+    "facs_ctrl_EyelidOpen-CloseLowerLeft",
+    "facs_ctrl_EyelidOpen-CloseUpper",
+    "facs_ctrl_EyelidOpen-CloseUpperLeft",
+    "facs_ctrl_EyelidOpen-CloseUpperRight",
+    "facs_ctrl_EyelidOpenCloseLowerRight",
+    "facs_ctrl_EyesBlink",
+    "facs_ctrl_EyesSquint",
+    "facs_ctrl_FACSDetailStrength",
+    "facs_ctrl_JawClench",
+    "facs_ctrl_JawForward-Recess",
+    "facs_ctrl_JawLeft-Right",
+    "facs_ctrl_MouthClose",
+    "facs_ctrl_MouthCompress",
+    "facs_ctrl_MouthDimple",
+    "facs_ctrl_MouthForward-Back",
+    "facs_ctrl_MouthForward-BackLowerLeft",
+    "facs_ctrl_MouthForward-BackLowerRight",
+    "facs_ctrl_MouthForward-BackUpperLeft",
+    "facs_ctrl_MouthForward-BackUpperRight",
+    "facs_ctrl_MouthFrown",
+    "facs_ctrl_MouthFunnel",
+    "facs_ctrl_MouthLeft-Right",
+    "facs_ctrl_MouthLowerDown",
+    "facs_ctrl_MouthPress",
+    "facs_ctrl_MouthPressLeft",
+    "facs_ctrl_MouthPressRight",
+    "facs_ctrl_MouthPucker",
+    "facs_ctrl_MouthPurse",
+    "facs_ctrl_MouthRollLower",
+    "facs_ctrl_MouthRollUpper",
+    "facs_ctrl_MouthShrugLower",
+    "facs_ctrl_MouthShrugUpper",
+    "facs_ctrl_MouthSmile",
+    "facs_ctrl_MouthSmileWiden",
+    "facs_ctrl_MouthStickyLeft",
+    "facs_ctrl_MouthStickyPower",
+    "facs_ctrl_MouthStickyRight",
+    "facs_ctrl_MouthStretch",
+    "facs_ctrl_MouthUpperUp",
+    "facs_ctrl_NasalCompress",
+    "facs_ctrl_NasalCreaseFlex",
+    "facs_ctrl_NasalFlare",
+    "facs_ctrl_NasalStretch",
+    "facs_ctrl_NeckFlex",
+    "facs_ctrl_NeckSwallow",
+    "facs_ctrl_NoseSneer",
+    "facs_ctrl_NoseSneerUpper",
+    "facs_ctrl_TongueLeft",
+    "facs_ctrl_TongueRight",
+    "facs_ctrl_TongueTipBend",
+    "facs_ctrl_TongueTwist",
+    "facs_ctrl_TongueUp",
+    "facs_ctrl_vAA",
+    "facs_ctrl_vEE",
+    "facs_ctrl_vEH",
+    "facs_ctrl_vER",
+    "facs_ctrl_vF",
+    "facs_ctrl_vIH",
+    "facs_ctrl_vIY",
+    "facs_ctrl_vK",
+    "facs_ctrl_vL",
+    "facs_ctrl_vM",
+    "facs_ctrl_vOW",
+    "facs_ctrl_vS",
+    "facs_ctrl_vSH",
+    "facs_ctrl_vT",
+    "facs_ctrl_vTH",
+    "facs_ctrl_vUW",
+    "facs_ctrl_vW"
+   ]
+  },
+  {
+   "name": "Genesis 9 Eyelashes Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 2028,
+   "tris": 1716,
+   "materials": [
+    "Eyelashes Lower-1"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 3,
+   "sk_drivers": 2,
+   "sk_sample": [
+    "Basis",
+    "facs_bs_EyeBlinkLeft",
+    "facs_bs_EyeBlinkRight"
+   ],
+   "vgroups": 9
+  },
+  {
+   "name": "Genesis 9 Eyes Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 2120,
+   "tris": 4224,
+   "materials": [
+    "EyeMoisture Left-1",
+    "Eye Left"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 2,
+   "sk_drivers": 1,
+   "sk_sample": [
+    "Basis",
+    "facs_bs_EyePupilsDilate"
+   ],
+   "vgroups": 7
+  },
+  {
+   "name": "Genesis 9 Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 25182,
+   "tris": 50312,
+   "materials": [
+    "Fingernails",
+    "Toenails",
+    "Legs",
+    "Mouth Cavity",
+    "Arms",
+    "Head",
+    "Body"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     3
+    ]
+   ],
+   "shape_keys": 273,
+   "sk_drivers": 272,
+   "sk_sample": [
+    "Basis",
+    "FACSDetails_facs_bs_BIU_BOULeft_HD2",
+    "FACSDetails_facs_bs_BIU_BOURight_HD2",
+    "FACSDetails_facs_bs_BrowDownLeft_HD2",
+    "FACSDetails_facs_bs_BrowDownRight_HD2",
+    "FACSDetails_facs_bs_BrowInnerUpLeft_HD2",
+    "FACSDetails_facs_bs_BrowInnerUpRight_HD2",
+    "FACSDetails_facs_bs_BrowOuterUpLeft_HD2",
+    "FACSDetails_facs_bs_BrowOuterUpRight_HD2",
+    "FACSDetails_facs_bs_BrowSqueezeLeft_HD2",
+    "FACSDetails_facs_bs_BrowSqueezeRight_HD2",
+    "FACSDetails_facs_bs_CheekSquintLeft_HD2",
+    "FACSDetails_facs_bs_CheekSquintRight_HD2",
+    "FACSDetails_facs_bs_EyeSquintLeft_HD2",
+    "FACSDetails_facs_bs_EyeSquintRight_HD2",
+    "FACSDetails_facs_bs_JawChinCompression_HD2",
+    "FACSDetails_facs_bs_MouthFrownLeft_HD2",
+    "FACSDetails_facs_bs_MouthFrownRight_HD2",
+    "FACSDetails_facs_bs_MouthPurseLowerLeft_HD2",
+    "FACSDetails_facs_bs_MouthPurseLowerRight_HD2",
+    "FACSDetails_facs_bs_MouthPurseUpperLeft_HD2",
+    "FACSDetails_facs_bs_MouthPurseUpperRight_HD2",
+    "FACSDetails_facs_bs_MouthShrugLowerLeft_HD2",
+    "FACSDetails_facs_bs_MouthShrugLowerRight_HD2",
+    "FACSDetails_facs_bs_NoseSneerLeft_HD2",
+    "FACSDetails_facs_bs_NoseSneerRight_HD2",
+    "FACSDetails_facs_bs_NoseSneerUpperLeft_HD2",
+    "FACSDetails_facs_bs_NoseSneerUpperRight_HD2",
+    "body_cbs_foot_x45n_l",
+    "body_cbs_foot_x45n_r",
+    "body_cbs_foot_x65p_l",
+    "body_cbs_foot_x65p_r",
+    "body_cbs_foot_z45n_l",
+    "body_cbs_foot_z45p_r",
+    "body_cbs_forearm_y135n_l",
+    "body_cbs_forearm_y135p_r",
+    "body_cbs_forearm_y75n_l",
+    "body_cbs_forearm_y75p_r",
+    "body_cbs_hand_y28n_l",
+    "body_cbs_hand_y28p_r",
+    "body_cbs_hand_z70n_l",
+    "body_cbs_hand_z70p_r",
+    "body_cbs_hand_z80n_r",
+    "body_cbs_hand_z80p_l",
+    "body_cbs_head_x25p",
+    "body_cbs_head_x30n",
+    "body_cbs_neck1_x25n",
+    "body_cbs_neck1_x40p",
+    "body_cbs_neck1_y22n_r",
+    "body_cbs_neck1_y22p_l",
+    "body_cbs_neck1_z40n_l",
+    "body_cbs_neck1_z40p_r",
+    "body_cbs_pelvis_x25n",
+    "body_cbs_pelvis_x25p",
+    "body_cbs_shin_x155p_l",
+    "body_cbs_shin_x155p_r",
+    "body_cbs_shin_x90p_l",
+    "body_cbs_shin_x90p_r",
+    "body_cbs_shoulder_x30n_l",
+    "body_cbs_shoulder_x30n_r",
+    "body_cbs_shoulder_x30p_l",
+    "body_cbs_shoulder_x30p_r",
+    "body_cbs_shoulder_z55n_r",
+    "body_cbs_shoulder_z55p_l",
+    "body_cbs_spine1_x35p",
+    "body_cbs_spine1_z15n_l",
+    "body_cbs_spine1_z15p_r",
+    "body_cbs_spine2_x40p",
+    "body_cbs_spine2_z24n_l",
+    "body_cbs_spine2_z24p_r",
+    "body_cbs_spine3_x35p",
+    "body_cbs_spine3_z20n_l",
+    "body_cbs_spine3_z20p_r",
+    "body_cbs_thigh_x115n_l",
+    "body_cbs_thigh_x115n_r",
+    "body_cbs_thigh_x115n_z90n_r",
+    "body_cbs_thigh_x115n_z90p_l",
+    "body_cbs_thigh_x35p_l",
+    "body_cbs_thigh_x35p_r",
+    "body_cbs_thigh_x90n_l",
+    "body_cbs_thigh_x90n_r",
+    "body_cbs_thigh_z90n_r",
+    "body_cbs_thigh_z90p_l",
+    "body_cbs_upperarm_x95n_l",
+    "body_cbs_upperarm_x95n_r",
+    "body_cbs_upperarm_y110n_l",
+    "body_cbs_upperarm_y110n_z40n_l",
+    "body_cbs_upperarm_y110n_z90p_l",
+    "body_cbs_upperarm_y110p_r",
+    "body_cbs_upperarm_y110p_z40p_r",
+    "body_cbs_upperarm_y110p_z90n_r",
+    "body_cbs_upperarm_z40n_l",
+    "body_cbs_upperarm_z40p_r",
+    "body_cbs_upperarm_z90n_r",
+    "body_cbs_upperarm_z90p_l",
+    "facs_BrowDownLeft",
+    "facs_BrowDownRight",
+    "facs_bs_BrowInnerUpLeft",
+    "facs_bs_BrowInnerUpRight",
+    "facs_BrowOuterUpLeft",
+    "facs_BrowOuterUpRight",
+    "facs_bs_BrowSqueezeLeft",
+    "facs_bs_BrowSqueezeRight",
+    "facs_bs_CheekHollowLeft",
+    "facs_bs_CheekHollowRight",
+    "facs_bs_CheekInflateCounterLeft",
+    "facs_bs_CheekInflateCounterRight",
+    "facs_bs_CheekInflateLeft",
+    "facs_bs_CheekInflateRight",
+    "facs_bs_CheekPuffLeft",
+    "facs_bs_CheekPuffRight",
+    "facs_bs_CheekSquintLeft",
+    "facs_bs_CheekSquintRight",
+    "facs_bs_EarPullBackLeft",
+    "facs_bs_EarPullBackRight",
+    "facs_bs_EyeBlinkLeft",
+    "facs_bs_EyeBlinkRight",
+    "facs_bs_EyeCornerTightnessInnerLeft",
+    "facs_bs_EyeCornerTightnessInnerRight",
+    "facs_bs_EyeCornerTightnessOuterLeft",
+    "facs_bs_EyeCornerTightnessOuterRight",
+    "facs_bs_EyeLidCloseUpperLeft",
+    "facs_bs_EyeLookDownLeft",
+    "facs_bs_EyeLookDownRight",
+    "facs_bs_EyeLookInLeft",
+    "facs_bs_EyeLookInRight",
+    "facs_bs_EyeLookOutLeft",
+    "facs_bs_EyeLookOutRight",
+    "facs_bs_EyeLookUpLeft",
+    "facs_bs_EyeLookUpRight",
+    "facs_bs_EyeSquintLeft",
+    "facs_bs_EyeSquintRight",
+    "facs_bs_EyelidCloseLowerLeft",
+    "facs_bs_EyelidCloseLowerRight",
+    "facs_bs_EyelidCloseUpperRight",
+    "facs_bs_EyelidOpenLowerLeft",
+    "facs_bs_EyelidOpenLowerRight",
+    "facs_bs_EyelidOpenUpperLeft",
+    "facs_bs_EyelidOpenUpperRight",
+    "facs_bs_JawChinCompression",
+    "facs_bs_JawClenchLeft",
+    "facs_bs_JawClenchRight",
+    "facs_bs_JawLeft",
+    "facs_bs_JawOpen",
+    "facs_bs_JawOpenWide",
+    "facs_bs_JawRecess",
+    "facs_bs_JawRight",
+    "facs_bs_MouthBackLowerLeft",
+    "facs_bs_MouthBackLowerRight",
+    "facs_bs_MouthBackUpperLeft",
+    "facs_bs_MouthBackUpperRight",
+    "facs_bs_MouthCloseLowerLeft",
+    "facs_bs_MouthCloseLowerRight",
+    "facs_bs_MouthCloseUpperLeft",
+    "facs_bs_MouthCloseUpperRight",
+    "facs_bs_MouthCompressLowerLeft",
+    "facs_bs_MouthCompressLowerRight",
+    "facs_bs_MouthCompressUpperLeft",
+    "facs_bs_MouthCompressUpperRight",
+    "facs_bs_MouthCornerMoveFwd-BackLeft",
+    "facs_bs_MouthCornerMoveFwd-BackRight",
+    "facs_bs_MouthCornerMoveSide-SideLeft",
+    "facs_bs_MouthCornerMoveSide-SideRight",
+    "facs_bs_MouthCornerMoveUp-DownLeft",
+    "facs_bs_MouthCornerMoveUp-DownRight",
+    "facs_bs_MouthCornerTightnessLowerLeft",
+    "facs_bs_MouthCornerTightnessLowerRight",
+    "facs_bs_MouthCornerTightnessUpperLeft",
+    "facs_bs_MouthCornerTightnessUpperRight",
+    "facs_bs_MouthDimpleLeft",
+    "facs_bs_MouthDimpleRight",
+    "facs_bs_MouthForward-BackMiddleLower",
+    "facs_bs_MouthForward-BackMiddleUpper",
+    "facs_bs_MouthForwardLowerLeft",
+    "facs_bs_MouthForwardLowerRight",
+    "facs_bs_MouthForwardUpperLeft",
+    "facs_bs_MouthForwardUpperRight",
+    "facs_bs_MouthFrownLeft",
+    "facs_bs_MouthFrownRight",
+    "facs_bs_MouthFunnelLowerLeft",
+    "facs_bs_MouthFunnelLowerRight",
+    "facs_bs_MouthFunnelUpperLeft",
+    "facs_bs_MouthFunnelUpperRight",
+    "facs_bs_MouthLeft",
+    "facs_bs_MouthLipsSide-SideLower",
+    "facs_bs_MouthLipsSide-SideUpper",
+    "facs_bs_MouthLipVolumeLowerLeft",
+    "facs_bs_MouthLipVolumeLowerRight",
+    "facs_bs_MouthLipVolumeUpperLeft",
+    "facs_bs_MouthLipVolumeUpperRight",
+    "facs_bs_MouthLowerDownLeft",
+    "facs_bs_MouthLowerDownRight",
+    "facs_bs_MouthPressLowerLeft",
+    "facs_bs_MouthPressLowerRight",
+    "facs_bs_MouthPressUpperLeft",
+    "facs_bs_MouthPressUpperRight",
+    "facs_bs_MouthPurseLowerLeft",
+    "facs_bs_MouthPurseLowerRight",
+    "facs_bs_MouthPurseUpperLeft",
+    "facs_bs_MouthPurseUpperRight",
+    "facs_bs_MouthRight",
+    "facs_bs_MouthRollLowerLeft",
+    "facs_bs_MouthRollLowerRight",
+    "facs_bs_MouthRollUpperLeft",
+    "facs_bs_MouthRollUpperRight",
+    "facs_bs_MouthShrugLowerLeft",
+    "facs_bs_MouthShrugLowerRight",
+    "facs_bs_MouthShrugUpperLeft",
+    "facs_bs_MouthShrugUpperRight",
+    "facs_bs_MouthSmileLeft",
+    "facs_bs_MouthSmileRight",
+    "facs_bs_MouthSmileWidenLeft",
+    "facs_bs_MouthSmileWidenRight",
+    "facs_bs_MouthStickyLowerCenter",
+    "facs_bs_MouthStickyLowerInnerLeft",
+    "facs_bs_MouthStickyLowerInnerRight",
+    "facs_bs_MouthStickyLowerOuterLeft",
+    "facs_bs_MouthStickyLowerOuterRight",
+    "facs_bs_MouthStickyUpperCenter",
+    "facs_bs_MouthStickyUpperInnerLeft",
+    "facs_bs_MouthStickyUpperInnerRight",
+    "facs_bs_MouthStickyUpperOuterLeft",
+    "facs_bs_MouthStickyUpperOuterRight",
+    "facs_bs_MouthStretchLeft",
+    "facs_bs_MouthStretchRight",
+    "facs_bs_MouthUp-Down",
+    "facs_bs_MouthUp-DownMiddleLower",
+    "facs_bs_MouthUp-DownMiddleUpper",
+    "facs_bs_MouthUpperUpLeft",
+    "facs_bs_MouthUpperUpRight",
+    "facs_bs_NasalCompressLeft",
+    "facs_bs_NasalCompressRight",
+    "facs_bs_NasalCreaseFlexLeft",
+    "facs_bs_NasalCreaseFlexRight",
+    "facs_bs_NasalFlareLeft",
+    "facs_bs_NasalFlareRight",
+    "facs_bs_NasalStretchLeft",
+    "facs_bs_NasalStretchRight",
+    "facs_bs_NeckFlexLeft",
+    "facs_bs_NeckFlexRight",
+    "facs_bs_NeckLarynxUp",
+    "facs_bs_NeckMastoidFlexLeft",
+    "facs_bs_NeckMastoidFlexRight",
+    "facs_bs_NeckUnderChinFlex",
+    "facs_bs_NoseSneerLeft",
+    "facs_bs_NoseSneerRight",
+    "facs_bs_NoseSneerUpperLeft",
+    "facs_bs_NoseSneerUpperRight",
+    "facs_cbs_BIUL_BDL",
+    "facs_cbs_BIUR_BDR",
+    "facs_cbs_EBL_BIU",
+    "facs_cbs_EBL_BOUL",
+    "facs_cbs_EBL_CSL",
+    "facs_cbs_EBL_ELIL",
+    "facs_cbs_EBL_ELOL",
+    "facs_cbs_EBL_ESL",
+    "facs_cbs_EBL_NSL",
+    "facs_cbs_EBR_BIU",
+    "facs_cbs_EBR_BOUR",
+    "facs_cbs_EBR_CSR",
+    "facs_cbs_EBR_ELIR",
+    "facs_cbs_EBR_ELOR",
+    "facs_cbs_EBR_ESR",
+    "facs_cbs_EBR_NSR",
+    "facs_cbs_EyeFullCompressionLeft",
+    "facs_cbs_EyeFullCompressionRight",
+    "facs_cbs_JO_MF",
+    "facs_cbs_JO_ML",
+    "facs_cbs_JO_MR",
+    "facs_cbs_MP_CPL",
+    "facs_cbs_MP_CPR",
+    "facs_cbs_MP_MC",
+    "facs_cbs_MP_MF"
+   ],
+   "vgroups": 124
+  },
+  {
+   "name": "Genesis 9 Mouth Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 5079,
+   "tris": 10000,
+   "materials": [
+    "Mouth",
+    "Teeth"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 7,
+   "sk_drivers": 6,
+   "sk_sample": [
+    "Basis",
+    "facs_bs_TongueIn",
+    "facs_bs_TongueNarrow",
+    "facs_bs_TongueOut",
+    "facs_bs_TongueRoll",
+    "facs_bs_TongueTipNarrow",
+    "facs_bs_TongueTipWide"
+   ],
+   "vgroups": 10
+  },
+  {
+   "name": "Genesis 9 Tear Mesh",
+   "type": "MESH",
+   "parent": "Genesis 9",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 280,
+   "tris": 440,
+   "materials": [
+    "Tear-1"
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding",
+     null,
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 19,
+   "sk_drivers": 18,
+   "sk_sample": [
+    "Basis",
+    "facs_bs_EyeCornerTightnessInnerLeft",
+    "facs_bs_EyeCornerTightnessInnerRight",
+    "facs_bs_EyeCornerTightnessOuterLeft",
+    "facs_bs_EyeCornerTightnessOuterRight",
+    "facs_bs_EyeLidCloseUpperLeft",
+    "facs_bs_EyeLookDownLeft",
+    "facs_bs_EyeLookDownRight",
+    "facs_bs_EyeLookInLeft",
+    "facs_bs_EyeLookInRight",
+    "facs_bs_EyeLookOutLeft",
+    "facs_bs_EyeLookOutRight",
+    "facs_bs_EyeLookUpLeft",
+    "facs_bs_EyeLookUpRight",
+    "facs_bs_EyeSquintLeft",
+    "facs_bs_EyeSquintRight",
+    "facs_bs_EyelidCloseLowerLeft",
+    "facs_bs_EyelidCloseLowerRight",
+    "facs_bs_EyelidCloseUpperRight"
+   ],
+   "vgroups": 9
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "parent": null,
+   "hide_render": false,
+   "hide_viewport": false
+  },
+  {
+   "name": "Puller",
+   "type": "MESH",
+   "parent": "Slider",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 366,
+   "tris": 728,
+   "materials": [
+    "Puller-3"
+   ],
+   "modifiers": [
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 0,
+   "sk_drivers": 0,
+   "vgroups": 0
+  },
+  {
+   "name": "Slider",
+   "type": "MESH",
+   "parent": "Dancing Queen Dress Mesh",
+   "hide_render": false,
+   "hide_viewport": false,
+   "verts": 500,
+   "tris": 824,
+   "materials": [
+    "Slider-3"
+   ],
+   "modifiers": [
+    [
+     "SUBSURF",
+     "Subsurf",
+     1,
+     1
+    ]
+   ],
+   "shape_keys": 0,
+   "sk_drivers": 0,
+   "vgroups": 0
+  }
+ ],
+ "images": [
+  {
+   "name": "AlbedoVariation01_Light_Thin",
+   "size": [
+    2048,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "AlbedoVariation02_Medium_Thin",
+   "size": [
+    2048,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Base_color_02",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "DTHDR-RuinsB-500",
+   "size": [
+    512,
+    256
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9_eyes_slw",
+   "size": [
+    2048,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_arms_nm_1004",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_arms_r_1004",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_body_nm_1002",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_body_r_1002",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_head_nm_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_head_r_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_legs_nm_1003",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_legs_r_1003",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9feminine02_nails_r_1005",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9tearnormal",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "g9tearopacity",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_arms_nm_1004",
+   "size": [
+    8192,
+    8192
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_bodyf_nm_1002",
+   "size": [
+    8192,
+    8192
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_eyelashes01_c",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_eyelashes01_nm",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Genesis9_Eyes_Iris_09",
+   "size": [
+    4096,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Genesis9_Eyes_Iris_09_NM",
+   "size": [
+    4096,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_eyes_sclera_01",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_eyes_sclera_01_nm",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_head_nm_1001",
+   "size": [
+    8192,
+    8192
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_legs_nm_1003",
+   "size": [
+    8192,
+    8192
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_mouth_d_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_mouth_nm_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_mouth_r_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "genesis9_nails_nm_1005",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Arms_D_1004",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Arms_SSS_1004",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Body_D_1002",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Body_SSS_1002",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Head_D_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Head_SSS_1001",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Legs_D_1003",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Legs_SSS_1003",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Nails_D_1005",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "lyra_v1_ft_g9f_Nails_SSS_1005",
+   "size": [
+    1024,
+    1024
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Normal",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "NormalMap01_Thin",
+   "size": [
+    2048,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Opacity_02",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "OpacityCutout01_Thin",
+   "size": [
+    2048,
+    2048
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Render Result",
+   "size": [
+    0,
+    0
+   ],
+   "src": "VIEWER"
+  },
+  {
+   "name": "Roughness",
+   "size": [
+    4096,
+    4096
+   ],
+   "src": "FILE"
+  },
+  {
+   "name": "Viewer Node",
+   "size": [
+    256,
+    256
+   ],
+   "src": "VIEWER"
+  }
+ ]
+}

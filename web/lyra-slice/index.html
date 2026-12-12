@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyra 2.0 — slice test</title>
+    <style>
+      html, body, #root { margin: 0; height: 100%; background: #111; color: #eee; font: 13px system-ui, sans-serif; }
+      #panel { position: absolute; top: 8px; left: 8px; width: 260px; max-height: calc(100% - 16px); overflow: auto;
+               background: rgba(0,0,0,.65); padding: 10px; border-radius: 8px; z-index: 10; }
+      #panel label { display: flex; justify-content: space-between; gap: 6px; align-items: center; margin: 2px 0; }
+      #panel input[type=range] { width: 120px; }
+      #panel button { margin: 4px 4px 4px 0; padding: 6px 10px; }
+      #stats { white-space: pre; font: 12px ui-monospace, monospace; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "LYRA_Signature_Wink",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "Scelta dell'utente del 12/12: variante F del mosaico finale (L8_signature_wink_DEF_testa_2026-12-12.jpg, riquadro 5: F con testa a -5° effettivi; l'inclinazione è sulla traccia testa, non nel preset). Base D + correttivo Signature 0,30 compensato a destra. Nelle scene: eyeBlinkLeft va escluso dal volto (escludi) e la chiusura la fa la traccia occhi (occhiolino, ampiezza 0,94, extra false). Report L8_signature_wink_2026-12-12.md",
+  "salvato": "2026-12-12T04:04:21.006756+00:00",
+  "pesi": {
+    "eyeBlinkLeft": 0.94,
+    "eyeSquintLeft": 0.3,
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 0.0,
+    "LYRA_Signature_Smile_Corrective": 0.3,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 0.0,
+    "mouthDimpleLeft": 0.7,
+    "mouthStretchLeft": 0.24,
+    "mouthUpperUpLeft": 0.12,
+    "noseSneerLeft": 0.18,
+    "browDownLeft": 0.16,
+    "browOuterUpLeft": 0.12,
+    "eyeSquintRight": 0.18
+  }
+}

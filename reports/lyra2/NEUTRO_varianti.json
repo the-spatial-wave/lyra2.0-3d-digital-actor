@@ -1,0 +1,30 @@
+{
+ "vertici": {
+  "angolo_sx": 4387,
+  "angolo_dx": 16252,
+  "centro": 2792
+ },
+ "misure": {
+  "orig": {
+   "angoli_vs_centro_mm": -6.54,
+   "spostamento_max_mm": 0.0
+  },
+  "A": {
+   "angoli_vs_centro_mm": -7.65,
+   "spostamento_max_mm": 2.29
+  },
+  "B": {
+   "angoli_vs_centro_mm": -8.49,
+   "spostamento_max_mm": 4.02
+  },
+  "C": {
+   "angoli_vs_centro_mm": -9.32,
+   "spostamento_max_mm": 5.74
+  },
+  "D": {
+   "angoli_vs_centro_mm": -8.55,
+   "spostamento_max_mm": 4.07
+  }
+ },
+ "smile_delta_max_mm": 11.47
+}

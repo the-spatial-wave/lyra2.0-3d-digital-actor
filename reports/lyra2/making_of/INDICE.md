@@ -1,0 +1,47 @@
+# Making of Lyra 2.0 — Indice dell'archivio visivo
+
+> Materiale **autentico** del progetto (nessuna immagine generata artificialmente), per futuri reel, caroselli, dietro le quinte, case study e portfolio. Contenuti social **non ancora prodotti**.
+> Notion: "Making of Lyra 2.0 — Archivio contenuti social" https://app.notion.com/p/42dd9cb0aa0081ae84c8e28b1f024a7a (tutte le immagini sotto sono caricate lì).
+> Percorsi relativi a `C:\Users\utente\LYRA_3D_WORKSPACE\`.
+
+**Avvertenze**
+- Catture PC del 05/12: canvas della pagina di prova in background → posa corretta, **espressione del volto non garantita**. Le tre catture 9:16 usano la camera della scena; le tre Natural Motion una vista frontale fissa 1600×1200.
+- Manca: fotogramma PC dell'originale a metà transizione (scena01 a 5,75 s), cancellato per errore; da ricatturare. Per il volto valgono i fotogrammi Quest.
+- Pannelli degli editor: screenshot 800×382 (bassa risoluzione).
+- Fotogrammi Quest: estratti a risoluzione nativa dalle registrazioni in `Desktop\VARIEEE\`.
+
+| Data | Versione | Descrizione | File | Origine |
+|---|---|---|---|---|
+| 03/12 | REALTIME v75 | Volto prima del raffinamento vs riferimento (V0) | `reports/lyra2/L8_V0_volto_confronto_riferimento_2026-12-03.png` | render di lavoro |
+| 03/12 | v76 | Varianti forma del volto A/B/C, C "soft heart" approvata | `reports/lyra2/L8_V1C_volto_neutro_ABC_2026-12-03.png` | render di lavoro |
+| 03/12 | v78 | Sguardo V2 (iride ×1,28, sopracciglia −2 mm) | `reports/lyra2/L8_V2_sguardo_confronto_2026-12-03.png` | render di lavoro |
+| 03/12 | v79 | Labbra e sorriso V3 | `reports/lyra2/L8_V3_labbra_sorriso_2026-12-03.png` | render di lavoro |
+| 03/12 | v80 | Pelle e labbra V4 | `reports/lyra2/L8_V4_pelle_labbra_confronto_2026-12-03.png` | render di lavoro |
+| 03–04/12 | v81 | Luce V4.1 prima/dopo | `reports/lyra2/L8_V4.1_luce_confronto_2026-12-03.png` | render di lavoro |
+| 03/12 | GLB v33 | Studi della posa pensierosa B3 | `reports/lyra2/L8_P01_B3_mosaico.png` | pagina di prova |
+| 04/12 | GLB v34, V5 | Capelli A/B | `reports/lyra2/L8_V5_capelli_AB_mosaico_v1_2026-12-04.jpg` | pagina di prova |
+| 04/12 | GLB v34 + V4.1 | Validazione in AR sul Quest 3 | `making_of/2026-12-04_quest27_v34_AR_validazione.png` | `Desktop\VARIEEE\27-com.oculus.vrshell-20261204-054046-0.mp4`, 18 s |
+| 05/12 | `?editor=1` | Expression Editor, preset `sorriso__denti_` | `making_of/2026-12-05_pc_ExpressionEditor_pannello_sorriso__denti_.jpg` | screenshot PC |
+| 05/12 | `?hair_ed=1`, V5.2 | Hair Editor, preset `v1_ok_rifinito` (luce uniforme 0,6) | `making_of/2026-12-05_pc_HairEditor_pannello_v1_ok_rifinito.jpg` | screenshot PC |
+| 05/12 | SCENA 01 originale | Lyra con il pannello in VR | `making_of/2026-12-05_quest29_lyra_pannello_VR.png` | `Desktop\VARIEEE\29-com.oculus.vrshell-20261205-165151-0.mp4`, 20 s |
+| 05/12 | SCENA 01 originale | Posa pensierosa (lato A del confronto) | `making_of/2026-12-05_quest29_posa_pensierosa.png` | video 29, 38,5 s |
+| 05/12 | SCENA 01 | Occhiolino sinistro (ritaglio volto) | `making_of/2026-12-05_quest29_occhiolino.png` | video 29, 39,5 s |
+| 05/12 | SCENA 01 | Sorriso finale `sorriso__denti_` | `making_of/2026-12-05_quest29_sorriso_finale.png` | video 29, 41,75 s |
+| 05/12 | SCENA 01, 9:16 | Apertura figura intera (0,5 s) | `making_of/2026-12-05_pc_scena01_apertura_9x16.jpg` | canvas PC 1080×1920 |
+| 05/12 | SCENA 01, 9:16 | Orbita 360° (4,2 s) | `making_of/2026-12-05_pc_scena01_orbita_4.2s_9x16.jpg` | canvas PC |
+| 05/12 | SCENA 01, 9:16 | Inizio primo piano (7,0 s) | `making_of/2026-12-05_pc_scena01_primopiano_7.0s_9x16.jpg` | canvas PC |
+| 05/12 | scena01_natural | Passaggio davanti al petto, a metà gesto (5,45 s) | `making_of/2026-12-05_pc_AB_natural_5.45s.jpg` | canvas PC 1600×1200, frontale |
+| 05/12 | scena01_natural | Posa pensierosa (lato B, 6,4 s) | `making_of/2026-12-05_pc_natural_posa_pensierosa_6.4s.jpg` | canvas PC |
+| 05/12 | scena01_natural | Rilascio delle braccia (7,3 s) | `making_of/2026-12-05_pc_AB_natural_7.3s.jpg` | canvas PC |
+| 05/12 | GLB v34, SCENA 02 provino 1 | Primo piano 9:16 subito dopo «Facciamo una prova?», sorriso accennato (13,0 s) | `making_of/2026-12-05_pc_scena02_dopo_facciamo_una_prova_13.0s_9x16.jpg` | render 1080×1920 della pagina di prova (camera della scena) |
+| 05/12 | GLB v34, SCENA 02 provino 1 | Quest 3: Lyra dopo «Facciamo una prova?», sorriso accennato, pannello VR (FPS 70, vita Sobria, bocca Mista) | `making_of/2026-12-05_quest30_scena02_sorriso_finale.png` | `Desktop\VARIEEE\30-com.oculus.vrshell-20261205-190557-0.mp4`, 20,4 s |
+| 05/12 | GLB v34, SCENA 02 provino 1 | Quest 3, pagina 2D nel browser: primo piano finale con sorriso accennato (camera della scena), ritaglio | `making_of/2026-12-05_quest31_scena02_primopiano_sorriso_browser2D.png` | `Desktop\VARIEEE\31-com.oculus.vrshell-20261205-191955-0.mp4`, 42,95 s |
+| 12/12 | REALTIME v83 (Cycles), S2 | Diagnosi della sporgenza sulla guancia in 3/4: maschera lineare / smoothstep / banda larga / senza maschera | `making_of/2026-12-12_pc_S2_diagnosi_guancia_3q.jpg` | render Blender di `docs/scripts/S2_A_diag_guancia.py` |
+| 12/12 | GLB v35 / v36, S2 Signature Smile | Mosaico: riferimento video 5, v35 E, v36 Signature 70% / 100%, 3/4 con e senza capelli | `making_of/2026-12-12_pc_S2_signature_smile_v35_v36.jpg` | fotogrammi congelati della pagina di prova (camera della scena 9:16, luce V4.1, capelli V5.2 + v1_ok_rifinito) |
+| 12/12 | GLB v36, Signature Expressions | Mosaico: neutra, Signature Smile 70%, Smirk del provino 1, Smirk D più asimmetrico, D di 3/4 e dettagli della bocca | `making_of/2026-12-12_pc_signature_expressions_smile70_smirk.jpg` | fotogrammi congelati della pagina di prova (camera della scena 9:16 a 13,9 s, luce V4.1, capelli V5.2 + v1_ok_rifinito) |
+| 12/12 | GLB v36, tabella di regia | Le 12 espressioni del catalogo di regia a metà tenuta (Signature Smile 70%, Smirk, E0–E7, pensierosa, occhiolino) | `making_of/2026-12-12_pc_regia_catalogo_v36_12_espressioni.jpg` | fotogrammi della scena `regia_catalogo_v36` (primo piano, luce V4.1, capelli V5.2 + v1_ok_rifinito; blink automatico tolto solo nella cattura) |
+| 12/12 | GLB v36, Signature Wink | Occhiolino: riferimento del Video 5 a 7,71 s, poi A attuale, B + Smirk, C Smirk accentuato, D più espressiva, dettagli dell'occhio e D con la testa inclinata | `making_of/2026-12-12_pc_signature_wink_ABCD.jpg` | fotogrammi congelati, camera della scena 9:16 a 13,9 s, luce V4.1, capelli V5.2 + v1_ok_rifinito |
+| 12/12 | GLB v36, Signature Wink (rifinitura) | Riferimento, D, E (guancia alta + correttivo 0,2), F (correttivo 0,3 + Smirk più alto), F con la testa a −5° e −8° effettivi, dettagli occhio/guancia/angolo | `making_of/2026-12-12_pc_signature_wink_DEF_testa.jpg` | fotogrammi congelati, camera della scena 9:16 a 13,9 s, luce V4.1, capelli V5.2 + v1_ok_rifinito |
+| 12/12 | GLB v36, Signature Wink animato | Provino animato di 5 s: fotogrammi a 0,5 / 1,3 / 1,7 / 1,95 (culmine) / 2,4 / 3,1 / 4,5 s, culmine accanto al riquadro 5 del mosaico | `making_of/2026-12-12_pc_signature_wink_provino_animato.jpg` · video `video/L8_signature_wink_provino_2026-12-12.mp4` | scena `signature_wink_prova`, camera 9:16, luce V4.1, capelli V5.2 + v1_ok_rifinito; video dall'esportatore della pagina di prova |
+
+Video sorgente non archiviati qui: `Desktop\VARIEEE\20…29-com.oculus.vrshell-*.mp4` (29/11–05/12), riferimenti dell'utente `references/moodboard/video/lyra2_ref_video1…5.mp4`.

@@ -1,0 +1,23 @@
+{
+  "name": "LYRA_Signature_Smile",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "LYRA_Signature_Smile_E + LYRA_Signature_Smile_Corrective (S2, 12/12)",
+  "salvato": "2026-12-12T02:12:46.074747+00:00",
+  "pesi": {
+    "jawOpen": 0.12,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 0.95,
+    "cheekSquintLeft": 0.7,
+    "cheekSquintRight": 0.7,
+    "mouthUpperUpLeft": 0.5,
+    "mouthUpperUpRight": 0.5,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthDimpleLeft": 0.18,
+    "mouthDimpleRight": 0.18,
+    "eyeSquintLeft": 0.05,
+    "eyeSquintRight": 0.05,
+    "LYRA_Signature_Smile_Corrective": 1.0
+  }
+}

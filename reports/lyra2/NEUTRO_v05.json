@@ -1,0 +1,12 @@
+{
+ "variante": "C",
+ "fix": {
+  "facs_ctrl_MouthSmile": -0.5
+ },
+ "mesh_corrette": {
+  "Genesis 9 Mesh": 4.31
+ },
+ "verifica_scarto_mm": {
+  "Genesis 9 Mesh": 0.0001
+ }
+}

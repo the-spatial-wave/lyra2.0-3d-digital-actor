@@ -1,0 +1,15 @@
+{
+  "name": "LYRA_Signature_Smirk",
+  "versione": 2,
+  "modello": "v36",
+  "sorgente": "Scelta dell'utente del 12/12: lo Smirk della v35 ESATTAMENTE com'era nel finale della SCENA 02 provino 1 (asimmetrico sx, k 0,75 = asymSmile('l', 0.75)). Stessi pesi di LYRA_Signature_Smirk_provino1; correttivo Signature a 0, quindi sulla v36 la forma è identica alla v35",
+  "salvato": "2026-12-12T03:05:05.393553+00:00",
+  "pesi": {
+    "mouthSmileLeft": 0.5625,
+    "mouthSmileRight": 0.1875,
+    "cheekSquintLeft": 0.3,
+    "cheekSquintRight": 0.09,
+    "mouthDimpleLeft": 0.1875,
+    "LYRA_Signature_Smile_Corrective": 0.0
+  }
+}

@@ -1,0 +1,295 @@
+{
+ "Puller-2#0": {
+  "verts": 446,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Slider-2#0": {
+  "verts": 500,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Dress_18979#0": {
+  "verts": 18684,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Dress_18979#1": {
+  "verts": 780,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "G9EyebrowCards#0": {
+  "verts": 4752,
+  "same_verts": true,
+  "same_indices": false,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 2.724,
+  "targets": "41->41",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 2e-06,
+  "worst": []
+ },
+ "G9EyebrowCards#1": {
+  "verts": 4248,
+  "same_verts": true,
+  "same_indices": false,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 2.2,
+  "targets": "41->41",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 2e-06,
+  "worst": []
+ },
+ "Genesis9Eyelashes#0": {
+  "verts": 2028,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "9->27",
+  "new_targets": [
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "eyeLookInLeft",
+   "eyeLookInRight",
+   "eyeLookOutLeft",
+   "eyeLookOutRight",
+   "eyeSquintLeft",
+   "eyeSquintRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "viseme_RR"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9Eyes#0": {
+  "verts": 964,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9Eyes#1": {
+  "verts": 1252,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "1->1",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9#0": {
+  "verts": 1094,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9#1": {
+  "verts": 790,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9#2": {
+  "verts": 6906,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9#3": {
+  "verts": 379,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 1.757,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 2e-06,
+  "worst": []
+ },
+ "Genesis9#4": {
+  "verts": 8350,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9#5": {
+  "verts": 5707,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 3.656,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 4e-06,
+  "worst": []
+ },
+ "Genesis9#6": {
+  "verts": 3861,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "66->67",
+  "new_targets": [
+   "LYRA_V3_sorriso_angoli"
+  ],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9Mouth#0": {
+  "verts": 2640,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "19->19",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Genesis9Mouth#1": {
+  "verts": 3336,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "19->19",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0.0,
+  "worst": []
+ },
+ "Lyra_Capelli_Cards.001#0": {
+  "verts": 110754,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 3.656,
+  "targets": "0->0",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0,
+  "worst": []
+ },
+ "Lyra_Decollete#0": {
+  "verts": 14223,
+  "same_verts": true,
+  "same_indices": true,
+  "same_joints": true,
+  "weights_maxdiff": 0.0,
+  "base_shift_max_mm": 0.0,
+  "targets": "0->0",
+  "new_targets": [],
+  "lost_targets": [],
+  "common_delta_maxdiff_mm": 0,
+  "worst": []
+ }
+}

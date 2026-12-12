@@ -1,0 +1,17 @@
+{
+ "0": {
+  "attaccatura_z_m": 1.6933,
+  "abbassata_mm": -1.0,
+  "correzione_radici_media_mm": 0.79
+ },
+ "4": {
+  "attaccatura_z_m": 1.6909,
+  "abbassata_mm": 1.4,
+  "correzione_radici_media_mm": 3.43
+ },
+ "8": {
+  "attaccatura_z_m": 1.6877,
+  "abbassata_mm": 4.7,
+  "correzione_radici_media_mm": 6.69
+ }
+}

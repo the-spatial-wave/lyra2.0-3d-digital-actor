@@ -1,0 +1,186 @@
+{
+  "name": "v1_ok_rifinito",
+  "tipo": "acconciatura",
+  "versione": 1,
+  "modello": "v34",
+  "salvato": "2026-12-04T08:26:22.970384Z",
+  "nota": "riga/piega/vol/lat/av in cm, fwd/face/rot in gradi, lift in mm; card = id isola del GLB (radice in bind space m per controllo); copie = duplicati di card",
+  "versione_he": 2,
+  "stile": {
+    "riga": 1.15,
+    "piega": 2.4,
+    "sym": false,
+    "ant": {
+      "L": {
+        "fwd": 0,
+        "face": 6,
+        "vol": 0
+      },
+      "R": {
+        "fwd": -10,
+        "face": -3,
+        "vol": 1.4
+      }
+    },
+    "gruppi": [],
+    "card": {
+      "514": {
+        "lat": 0,
+        "av": 0,
+        "rot": 23,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": true,
+        "radice": [
+          -0.0676,
+          0.3132,
+          0.0413
+        ]
+      },
+      "557": {
+        "lat": 0,
+        "av": 0,
+        "rot": 35.5,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": true,
+        "radice": [
+          -0.0156,
+          0.3103,
+          0.0613
+        ]
+      }
+    },
+    "copie": [
+      {
+        "lat": 0.8,
+        "av": 0,
+        "rot": 0,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2155
+      },
+      {
+        "lat": 1.6,
+        "av": 0,
+        "rot": 0,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2155
+      },
+      {
+        "lat": 2.4000000000000004,
+        "av": 0,
+        "rot": -5,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2155
+      },
+      {
+        "lat": 0.8,
+        "av": 0,
+        "rot": 31,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 1.6,
+        "av": 0,
+        "rot": 31,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 2.4000000000000004,
+        "av": 0,
+        "rot": 31,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 3.2,
+        "av": 0.05,
+        "rot": 4.5,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 4,
+        "av": 0,
+        "rot": 8,
+        "lift": -3,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 4,
+        "av": 0.05,
+        "rot": 4.5,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 4.8,
+        "av": 0.05,
+        "rot": 4.5,
+        "lift": 0,
+        "fwd": 10.5,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 2156
+      },
+      {
+        "lat": 0.7,
+        "av": 0.95,
+        "rot": 0,
+        "lift": 0,
+        "fwd": 0,
+        "face": 0,
+        "hide": false,
+        "gem": false,
+        "src": 1936
+      }
+    ],
+    "calva": false,
+    "visibili": [],
+    "luce": 0.6
+  },
+  "nota_rifinitura": "04/12: copia di v1_ok (geometria identica) + luce uniforme 0,6; da usare con capelli V5.2 (?hair=v52). v1_ok resta intatto."
+}

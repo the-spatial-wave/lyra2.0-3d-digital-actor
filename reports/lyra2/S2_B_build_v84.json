@@ -1,0 +1,14 @@
+{
+ "file": "C:/Users/utente/LYRA_3D_WORKSPACE/blender/realtime/lyra2_REALTIME_v84_signature_smile.blend",
+ "morph": "LYRA_Signature_Smile_Corrective",
+ "pesi": {
+  "corner": 0.85,
+  "crease": 0.85,
+  "cheek": 0.7
+ },
+ "maschera": "smoothstep, 0 a -40 mm, 1 a -4 mm (altezza rispetto alla punta del naso)",
+ "max_mm": 7.552267074584961,
+ "vertici_oltre_05mm": 849,
+ "shape_keys": 68,
+ "valori_non_zero": []
+}

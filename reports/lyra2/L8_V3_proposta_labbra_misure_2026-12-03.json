@@ -1,0 +1,525 @@
+{
+ "nota": "Misure V3 (03/12). 'angoli' e 'larghezza' da v3_corners (commessure = vertici con massimo mouthSmile). I campi 'vermiglio_*' di misure2 sono un proxy (regione dei morph DAZ), NON il vermiglio visibile: il bordo del vermiglio viene dalla tonalita della texture (colonna_texture: hue < 8 gradi fra z 1533 e 1515). 'denti_sup_esposti' di misure2 e' un proxy: sottrarre il valore a riposo (1,93 mm).",
+ "angoli_e_larghezza": {
+  "angolo_sx": {
+   "id": 4387,
+   "x": 21.1,
+   "y": -93.1,
+   "z": 1523.18,
+   "smile_mm": 11.47,
+   "jaw_dz": -15.3
+  },
+  "angolo_dx": {
+   "id": 16252,
+   "x": -20.3,
+   "y": -93.3,
+   "z": 1522.73,
+   "smile_mm": 11.47,
+   "jaw_dz": -15.4
+  },
+  "rima_3mm": {
+   "n": 43,
+   "x_min": -18.8,
+   "x_max": 19.3,
+   "z_centro": 1526.02
+  },
+  "angoli_vs_rima_centro_mm": -3.06,
+  "larghezza_bocca_mm": 41.4,
+  "profilo_rima_dz": {
+   "-18": 4.71,
+   "-16": 1.54,
+   "-14": -0.43,
+   "-12": -0.1,
+   "-10": -0.29,
+   "-8": 0.08,
+   "-6": -0.16,
+   "-4": 0.02,
+   "-2": 0.05,
+   "0": 0.0,
+   "2": 0.04,
+   "4": 0.1,
+   "6": 0.23,
+   "8": 0.21,
+   "10": 0.13,
+   "12": 0.15,
+   "14": -0.2,
+   "16": 0.78,
+   "20": 5.06
+  }
+ },
+ "verifiche_contatto_PP_FF_labbra_denti": {
+  "face_transfer": {
+   "riga_rima": 282,
+   "sup_px": 7,
+   "inf_px": 16,
+   "larghezza_px": 93,
+   "pelle_sat": 0.432,
+   "pelle_val": 0.741,
+   "sup/larghezza": 0.075,
+   "inf/larghezza": 0.172
+  },
+  "colonna_texture(id,z,G-B,hue,sat,val)": [
+   [
+    2908,
+    1544.7,
+    0.098,
+    21.700000762939453,
+    0.4860000014305115,
+    0.5569999814033508
+   ],
+   [
+    2861,
+    1542.0,
+    0.086,
+    21.0,
+    0.3709999918937683,
+    0.6669999957084656
+   ],
+   [
+    2785,
+    1539.2,
+    0.086,
+    20.600000381469727,
+    0.35199999809265137,
+    0.7139999866485596
+   ],
+   [
+    2828,
+    1536.9,
+    0.082,
+    19.100000381469727,
+    0.3440000116825104,
+    0.753000020980835
+   ],
+   [
+    2794,
+    1535.2,
+    0.078,
+    17.899999618530273,
+    0.36399999260902405,
+    0.722000002861023
+   ],
+   [
+    2793,
+    1534.0,
+    0.055,
+    13.300000190734863,
+    0.3199999928474426,
+    0.7730000019073486
+   ],
+   [
+    2792,
+    1532.3,
+    0.027,
+    6.800000190734863,
+    0.3199999928474426,
+    0.7609999775886536
+   ],
+   [
+    2866,
+    1529.7,
+    0.004,
+    0.8999999761581421,
+    0.38499999046325684,
+    0.7020000219345093
+   ],
+   [
+    2868,
+    1527.6,
+    0.004,
+    1.0,
+    0.39899998903274536,
+    0.6000000238418579
+   ],
+   [
+    2791,
+    1526.0,
+    0.004,
+    1.0,
+    0.43299999833106995,
+    0.5529999732971191
+   ],
+   [
+    2870,
+    1525.3,
+    0.004,
+    1.0,
+    0.40299999713897705,
+    0.6039999723434448
+   ],
+   [
+    2871,
+    1525.2,
+    0.008,
+    2.0,
+    0.3409999907016754,
+    0.6899999976158142
+   ],
+   [
+    2790,
+    1523.3,
+    0.004,
+    1.2000000476837158,
+    0.2759999930858612,
+    0.7250000238418579
+   ],
+   [
+    2869,
+    1520.8,
+    0.016,
+    4.199999809265137,
+    0.2879999876022339,
+    0.7760000228881836
+   ],
+   [
+    2867,
+    1518.5,
+    0.008,
+    1.7999999523162842,
+    0.3269999921321869,
+    0.8040000200271606
+   ],
+   [
+    2789,
+    1516.2,
+    0.027,
+    6.0,
+    0.3610000014305115,
+    0.7609999775886536
+   ],
+   [
+    2788,
+    1514.1,
+    0.078,
+    17.899999618530273,
+    0.5109999775886536,
+    0.5139999985694885
+   ],
+   [
+    2795,
+    1512.7,
+    0.086,
+    22.799999237060547,
+    0.46799999475479126,
+    0.4860000014305115
+   ]
+  ],
+  "C2_delta_contatto_mm": {
+   "2870": 0.006,
+   "2871": 0.006,
+   "2791": 0.005,
+   "2790": 0.014,
+   "11848": 0.008,
+   "11839": 0.007
+  },
+  "PP_contatto_2870-2871_mm": {
+   "base": -2.28,
+   "C2": -2.28
+  },
+  "FF_contatto_2870-2871_mm": {
+   "base": 6.176,
+   "C2": 6.177
+  },
+  "sil_contatto_2870-2871_mm": {
+   "base": 0.082,
+   "C2": 0.082
+  },
+  "mouthClose_contatto_2870-2871_mm": {
+   "base": -29.438,
+   "C2": -29.438
+  },
+  "labbra_denti_riposo_base": {
+   "min_mm": 1.95,
+   "vertice": 2873,
+   "x": 0.4,
+   "z": 1525.1,
+   "y": -95.9,
+   "jaw_dz": -25.8
+  },
+  "labbra_denti_riposo_C2": {
+   "min_mm": 1.94,
+   "vertice": 2873,
+   "x": 0.4,
+   "z": 1525.1,
+   "y": -95.9,
+   "jaw_dz": -25.8
+  },
+  "labbra_denti_D_base": {
+   "min_mm": 0.9,
+   "vertice": 16312,
+   "x": -7.6,
+   "z": 1524.6,
+   "y": -94.9,
+   "jaw_dz": -24.3
+  },
+  "labbra_denti_D_C2": {
+   "min_mm": 0.77,
+   "vertice": 16312,
+   "x": -7.6,
+   "z": 1524.6,
+   "y": -94.9,
+   "jaw_dz": -24.3
+  },
+  "labbra_denti_E_base": {
+   "min_mm": 0.58,
+   "vertice": 16312,
+   "x": -7.6,
+   "z": 1524.6,
+   "y": -94.9,
+   "jaw_dz": -24.3
+  },
+  "labbra_denti_E_C2": {
+   "min_mm": 0.56,
+   "vertice": 16312,
+   "x": -7.6,
+   "z": 1524.6,
+   "y": -94.9,
+   "jaw_dz": -24.3
+  }
+ },
+ "daz_+1": {
+  "LipUpperThickness": {
+   "max_mm": 1.65,
+   "delta_vermiglio_sup": 0.34,
+   "delta_vermiglio_inf": 0.0,
+   "delta_angoli": 0.73,
+   "delta_cupido": 0.02,
+   "delta_sporgenza": -0.73,
+   "rima_centro_dz": 0.0,
+   "rima_max_mm": 1.0,
+   "fuori_regione_max": 0.0
+  },
+  "LipLowerThickness": {
+   "max_mm": 1.37,
+   "delta_vermiglio_sup": 0.0,
+   "delta_vermiglio_inf": 0.71,
+   "delta_angoli": 0.0,
+   "delta_cupido": 0.0,
+   "delta_sporgenza": 0.0,
+   "rima_centro_dz": 0.0,
+   "rima_max_mm": 0.0,
+   "fuori_regione_max": 0.0
+  },
+  "MouthAngle": {
+   "max_mm": 1.14,
+   "delta_vermiglio_sup": -0.53,
+   "delta_vermiglio_inf": 0.02,
+   "delta_angoli": -0.01,
+   "delta_cupido": 0.03,
+   "delta_sporgenza": 0.0,
+   "rima_centro_dz": 1.1,
+   "rima_max_mm": 1.11,
+   "fuori_regione_max": 0.57
+  },
+  "MouthMidCurve": {
+   "max_mm": 1.1,
+   "delta_vermiglio_sup": -0.07,
+   "delta_vermiglio_inf": 0.08,
+   "delta_angoli": 0.02,
+   "delta_cupido": 0.3,
+   "delta_sporgenza": 0.0,
+   "rima_centro_dz": 0.19,
+   "rima_max_mm": 1.1,
+   "fuori_regione_max": 0.38
+  }
+ },
+ "candidati_prova": {
+  "C1": {
+   "param(up,lo,mid,lift)": [
+    0.5,
+    0.4,
+    0.2,
+    1.0
+   ],
+   "max_mm": 1.61,
+   "n_mossi>0.1mm": 426,
+   "delta": {
+    "vermiglio_sup_centro": 0.19,
+    "vermiglio_inf_centro": 0.24,
+    "angoli_vs_rima_centro": 0.99,
+    "cupido_profondita": 0.08,
+    "sporgenza_y_min": -0.37
+   },
+   "rima_centro_max_mm": 0.292,
+   "fuori_regione_max": 0.6
+  },
+  "C2": {
+   "param(up,lo,mid,lift)": [
+    0.7,
+    0.5,
+    0.3,
+    1.5
+   ],
+   "max_mm": 2.34,
+   "n_mossi>0.1mm": 468,
+   "delta": {
+    "vermiglio_sup_centro": 0.26,
+    "vermiglio_inf_centro": 0.31,
+    "angoli_vs_rima_centro": 1.49,
+    "cupido_profondita": 0.11,
+    "sporgenza_y_min": -0.52
+   },
+   "rima_centro_max_mm": 0.439,
+   "fuori_regione_max": 0.9
+  }
+ },
+ "sorrisi_proxy": {
+  "riposo_base": {
+   "apertura_centro": 6.08,
+   "denti_sup_esposti": 1.93,
+   "denti_inf_esposti": 4.13,
+   "angoli_vs_rima": 5.41,
+   "larghezza": 39.5,
+   "min_labbra_denti": 1.95
+  },
+  "riposo_C1": {
+   "apertura_centro": 6.44,
+   "denti_sup_esposti": 2.26,
+   "denti_inf_esposti": 4.15,
+   "angoli_vs_rima": 6.4,
+   "larghezza": 39.5,
+   "min_labbra_denti": 1.94
+  },
+  "riposo_C2": {
+   "apertura_centro": 6.57,
+   "denti_sup_esposti": 2.4,
+   "denti_inf_esposti": 4.14,
+   "angoli_vs_rima": 6.89,
+   "larghezza": 39.5,
+   "min_labbra_denti": 1.94
+  },
+  "D_base": {
+   "apertura_centro": 9.55,
+   "denti_sup_esposti": 9.02,
+   "denti_inf_esposti": 1.65,
+   "angoli_vs_rima": 9.32,
+   "larghezza": 51.2,
+   "min_labbra_denti": 0.9
+  },
+  "D_C1": {
+   "apertura_centro": 9.91,
+   "denti_sup_esposti": 9.35,
+   "denti_inf_esposti": 1.68,
+   "angoli_vs_rima": 10.31,
+   "larghezza": 51.2,
+   "min_labbra_denti": 0.81
+  },
+  "D_C2": {
+   "apertura_centro": 10.04,
+   "denti_sup_esposti": 9.49,
+   "denti_inf_esposti": 1.67,
+   "angoli_vs_rima": 10.81,
+   "larghezza": 51.2,
+   "min_labbra_denti": 0.77
+  },
+  "E_base": {
+   "apertura_centro": 11.17,
+   "denti_sup_esposti": 11.1,
+   "denti_inf_esposti": 1.88,
+   "angoli_vs_rima": 9.73,
+   "larghezza": 52.1,
+   "min_labbra_denti": 0.58
+  },
+  "E_C1": {
+   "apertura_centro": 11.53,
+   "denti_sup_esposti": 11.43,
+   "denti_inf_esposti": 1.91,
+   "angoli_vs_rima": 10.72,
+   "larghezza": 52.1,
+   "min_labbra_denti": 0.56
+  },
+  "E_C2": {
+   "apertura_centro": 11.65,
+   "denti_sup_esposti": 11.56,
+   "denti_inf_esposti": 1.9,
+   "angoli_vs_rima": 11.22,
+   "larghezza": 52.1,
+   "min_labbra_denti": 0.56
+  },
+  "jawOpen0.7_base": {
+   "apertura_centro": 25.44,
+   "denti_sup_esposti": 17.73,
+   "denti_inf_esposti": 23.93,
+   "angoli_vs_rima": 11.59,
+   "larghezza": 38.8,
+   "min_labbra_denti": 1.98
+  },
+  "jawOpen0.7_C1": {
+   "apertura_centro": 25.8,
+   "denti_sup_esposti": 18.06,
+   "denti_inf_esposti": 23.96,
+   "angoli_vs_rima": 12.58,
+   "larghezza": 38.8,
+   "min_labbra_denti": 1.98
+  },
+  "jawOpen0.7_C2": {
+   "apertura_centro": 25.92,
+   "denti_sup_esposti": 18.2,
+   "denti_inf_esposti": 23.95,
+   "angoli_vs_rima": 13.08,
+   "larghezza": 38.8,
+   "min_labbra_denti": 1.98
+  },
+  "PP_base": {
+   "apertura_centro": 0.76,
+   "denti_sup_esposti": -0.21,
+   "denti_inf_esposti": 0.94,
+   "angoli_vs_rima": 2.5,
+   "larghezza": 40.8,
+   "min_labbra_denti": 1.04
+  },
+  "PP_C1": {
+   "apertura_centro": 1.12,
+   "denti_sup_esposti": 0.12,
+   "denti_inf_esposti": 0.97,
+   "angoli_vs_rima": 3.49,
+   "larghezza": 40.8,
+   "min_labbra_denti": 1.04
+  },
+  "PP_C2": {
+   "apertura_centro": 1.24,
+   "denti_sup_esposti": 0.26,
+   "denti_inf_esposti": 0.96,
+   "angoli_vs_rima": 3.98,
+   "larghezza": 40.8,
+   "min_labbra_denti": 1.04
+  },
+  "FF_base": {
+   "apertura_centro": 9.38,
+   "denti_sup_esposti": 5.37,
+   "denti_inf_esposti": 5.1,
+   "angoli_vs_rima": 6.49,
+   "larghezza": 39.7,
+   "min_labbra_denti": 1.52
+  },
+  "FF_C1": {
+   "apertura_centro": 9.74,
+   "denti_sup_esposti": 5.7,
+   "denti_inf_esposti": 5.13,
+   "angoli_vs_rima": 7.48,
+   "larghezza": 39.7,
+   "min_labbra_denti": 1.51
+  },
+  "FF_C2": {
+   "apertura_centro": 9.86,
+   "denti_sup_esposti": 5.84,
+   "denti_inf_esposti": 5.12,
+   "angoli_vs_rima": 7.97,
+   "larghezza": 39.7,
+   "min_labbra_denti": 1.5
+  }
+ },
+ "materiali": {
+  "roughness_vermiglio_texture": {
+   "media": 0.599,
+   "min": 0.212,
+   "max": 0.91
+  },
+  "roughness_pelle_vicina": 0.594,
+  "denti_colore_texture_sRGB": [
+   0.763,
+   0.666,
+   0.608
+  ]
+ }
+}

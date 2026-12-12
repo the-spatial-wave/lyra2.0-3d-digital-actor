@@ -1,0 +1,100 @@
+{
+ "meshes": {
+  "G9 Eyebrows Card Style 12 Mesh": {
+   "baked": [
+    "LYRA_V2_sopracciglia_2mm"
+   ],
+   "dropped": [
+    "LYRA_V2_sopracciglia_1mm"
+   ],
+   "keys_before": 44,
+   "keys_after": 42,
+   "basis_shift_max_mm": 2.724,
+   "moved_verts": 9000,
+   "rel_delta_err_max_mm": 2e-06,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 1e-06,
+    "wink_L": 0.0,
+    "PP": 0.0,
+    "FF": 0.0,
+    "aa": 0.0,
+    "E": 0.0,
+    "I": 0.0,
+    "O": 0.0,
+    "U": 0.0,
+    "jawOpen": 0.0,
+    "sorriso_D": 1e-06,
+    "sorriso_E": 1e-06
+   },
+   "keys_left_LYRA": [],
+   "custom_normals_maxerr": null
+  },
+  "Genesis 9 Mesh": {
+   "baked": [
+    "LYRA_V1_C",
+    "LYRA_V3_labbra"
+   ],
+   "dropped": [
+    "LYRA_V1_A",
+    "LYRA_V1_B"
+   ],
+   "keys_before": 72,
+   "keys_after": 68,
+   "basis_shift_max_mm": 3.656,
+   "moved_verts": 2327,
+   "rel_delta_err_max_mm": 4e-06,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 4e-06,
+    "wink_L": 4e-06,
+    "PP": 4e-06,
+    "FF": 4e-06,
+    "aa": 4e-06,
+    "E": 4e-06,
+    "I": 4e-06,
+    "O": 4e-06,
+    "U": 4e-06,
+    "jawOpen": 4e-06,
+    "sorriso_D": 8e-06,
+    "sorriso_E": 8e-06
+   },
+   "keys_left_LYRA": [
+    "LYRA_V3_sorriso_angoli"
+   ],
+   "custom_normals_maxerr": null
+  },
+  "Lyra_Capelli_Cards": {
+   "baked": [
+    "LYRA_V1_C"
+   ],
+   "dropped": [
+    "LYRA_V1_A",
+    "LYRA_V1_B"
+   ],
+   "keys_before": 4,
+   "keys_after": 1,
+   "basis_shift_max_mm": 3.656,
+   "moved_verts": 6468,
+   "rel_delta_err_max_mm": 0.0,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 0.0,
+    "wink_L": 0.0,
+    "PP": 0.0,
+    "FF": 0.0,
+    "aa": 0.0,
+    "E": 0.0,
+    "I": 0.0,
+    "O": 0.0,
+    "U": 0.0,
+    "jawOpen": 0.0,
+    "sorriso_D": 0.0,
+    "sorriso_E": 0.0
+   },
+   "keys_left_LYRA": [],
+   "custom_normals_maxerr": 0.0
+  }
+ },
+ "v82": "C:\\Users\\utente\\LYRA_3D_WORKSPACE\\blender\\realtime\\lyra2_REALTIME_v82_export_v34.blend"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "piega_1",
+  "tipo": "acconciatura",
+  "versione": 1,
+  "modello": "v34",
+  "salvato": "2026-12-04T07:06:31.488Z",
+  "nota": "riga/piega/vol in cm, fwd/face in gradi; centri dei gruppi in bind space (m)",
+  "stile": {
+    "riga": 2,
+    "piega": 4,
+    "sym": true,
+    "ant": {
+      "L": {
+        "fwd": 2,
+        "face": 6.5,
+        "vol": -0.45
+      },
+      "R": {
+        "fwd": 2,
+        "face": 6.5,
+        "vol": -0.45
+      }
+    },
+    "gruppi": [
+      {
+        "nome": "gruppo 1",
+        "c": [
+          -0.0068,
+          0.3128,
+          0.0437
+        ],
+        "raggio": 0.5,
+        "morb": 0.6,
+        "fwd": -33.5,
+        "face": -16,
+        "vol": 0
+      }
+    ]
+  }
+}

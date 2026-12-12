@@ -1,0 +1,27 @@
+{
+  "name": "lyra-slice",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "validate": "node validate.mjs",
+    "dev:http": "vite --config vite.http.config.js",
+    "quest": "vite build && vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/xr": "^6.6.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "vite": "^8.3.8"
+  }
+}

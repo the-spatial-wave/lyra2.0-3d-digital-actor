@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lyra-slice",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web/lyra-slice",
+        "run",
+        "dev"
+      ],
+      "port": 5173,
+      "url": "https://localhost:5173"
+    },
+    {
+      "name": "lyra-slice-http",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web/lyra-slice",
+        "run",
+        "dev:http"
+      ],
+      "port": 5174
+    },
+    {
+      "name": "lyra-quest",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web/lyra-slice",
+        "run",
+        "quest"
+      ],
+      "port": 5175,
+      "url": "https://localhost:5175"
+    }
+  ]
+}

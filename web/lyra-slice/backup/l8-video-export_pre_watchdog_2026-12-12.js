@@ -1,0 +1,61 @@
+// L8 (12/12): esportazione video della scena aperta (SOLO PC, pagina di prova).
+// Video: canvas.captureStream del renderer, buffer portato a ~1080 px di larghezza durante la registrazione (9:16 → 1080×1920).
+// Audio: COPIA delle battute della scena (stessi buffer di loadClip) in un AudioContext proprio, collegato solo al registratore:
+// i file del lip-sync (lipsync*.js) non si toccano e l'audio in cassa resta quello di sempre.
+// Uscita: download del browser (MP4 se il browser lo registra, altrimenti WebM).
+import { SCENE, restart } from './l8-scene-player.js';
+
+export const REC = { on: false, status: '', ac: null, dest: null, sources: [] };
+
+/** Chiamata dall'aggancio speak della pagina: durante la registrazione la battuta entra anche nel file. */
+export function recSpeak(clipPromise) {
+  if (!REC.on || !REC.ac) return;
+  clipPromise.then((c) => {
+    if (!REC.on || !c?.buffer) return;
+    const s = REC.ac.createBufferSource(); s.buffer = c.buffer; s.connect(REC.dest); s.start(); REC.sources.push(s);
+  }).catch(() => {});
+}
+/** Ferma le copie audio (pausa, salto, fine). */
+export function recSilence() { for (const s of REC.sources) { try { s.stop(); } catch { /* già ferma */ } } REC.sources = []; }
+
+const pickMime = () => ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+  .find((m) => window.MediaRecorder?.isTypeSupported?.(m)) || '';
+
+export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps = 30 }) {
+  if (REC.on) return;
+  if (!SCENE.on || !SCENE.data) { onStatus('Apri prima una scena'); return; }
+  if (gl.xr?.isPresenting) { onStatus('Esportazione solo sul PC'); return; }
+  const mime = pickMime(); if (!window.MediaRecorder) { onStatus('MediaRecorder non disponibile'); return; }
+  const canvas = gl.domElement, pr0 = gl.getPixelRatio();
+  gl.setPixelRatio(width / canvas.clientWidth);   // buffer ~1080 px di larghezza; la dimensione a schermo non cambia
+  REC.ac = new AudioContext(); REC.dest = REC.ac.createMediaStreamDestination(); REC.sources = [];
+  const stream = new MediaStream([...canvas.captureStream(fps).getVideoTracks(), ...REC.dest.stream.getAudioTracks()]);
+  const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 12e6, audioBitsPerSecond: 160e3 });
+  const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise((r) => { rec.onstop = r; });
+  REC.on = true; rec.start(250);
+  const t0 = performance.now(); restart();   // dall'inizio, con la voce
+  onStatus(`● REC ${SCENE.name} (${canvas.width}×${canvas.height})`);
+  await new Promise((res) => {
+    const tick = () => {
+      if (!SCENE.on || (!SCENE.playing && SCENE.t >= SCENE.dur - 1e-3) || performance.now() - t0 > (SCENE.dur + 20) * 1000) return setTimeout(res, 400);   // coda di 0,4 s
+      if (!SCENE.playing && performance.now() - t0 > 1500) return res();   // fermata a mano
+      onStatus(`● REC ${SCENE.t.toFixed(1)} / ${SCENE.dur.toFixed(1)} s`); requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  rec.stop(); await done;
+  REC.on = false; recSilence(); REC.ac.close(); REC.ac = null; REC.dest = null;
+  gl.setPixelRatio(pr0);
+  const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
+  const blob = new Blob(chunks, { type }), stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  const name = `lyra2_${SCENE.name}_${stamp}`;
+  // 1) copia nel workspace (reports/lyra2/video/) tramite il server di sviluppo: funziona anche nel browser integrato,
+  //    dove i download non arrivano nella cartella Download; 2) download del browser, come prima
+  let saved = '';
+  try { const r = await fetch(`/__video?name=${encodeURIComponent(name)}&ext=${ext}`, { method: 'POST', body: blob }); if (r.ok) saved = (await r.json()).file || ''; } catch { /* server senza /__video */ }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${name}.${ext}`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  onStatus(`Video esportato (${(blob.size / 1e6).toFixed(1)} MB): ${saved ? 'salvato in ' + saved + ' e scaricato' : 'scaricato come ' + a.download}`);
+  return { name: a.download, saved, size: blob.size, type, width: canvas.width, height: canvas.height };
+}

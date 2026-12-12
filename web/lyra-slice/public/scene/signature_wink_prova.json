@@ -1,0 +1,120 @@
+{
+ "nome": "Signature Wink · provino animato (v36)",
+ "versione": 1,
+ "riferimento": "PROVA 12/12: provino animato del preset LYRA_Signature_Wink (variante F scelta dall'utente, mosaico L8_signature_wink_DEF_testa_2026-12-12.jpg riquadro 5). Solo pagina di prova, non approvata.",
+ "durata": 5.0,
+ "formato": "9:16",
+ "modello": "v36",
+ "capelli": "v52",
+ "acconciatura": "v1_ok_rifinito",
+ "luce": "v41",
+ "uscita": "ultima",
+ "nota": "Senza parlato. Volto: preset LYRA_Signature_Wink senza eyeBlinkLeft (escludi), scalato con k; la palpebra la chiude la traccia occhi (occhiolino ampiezza 0,94, extra false = solo palpebra), così al culmine (1,80–2,04 s) i pesi sono quelli della F. Testa: incl - = verso la spalla destra di Lyra (occhio aperto), separata dal volto. Blink automatico sospeso attorno all'occhiolino (SCENE.blinkHold).",
+ "tracce": {
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 0.74,
+    "h": 1.66,
+    "look": 1.57,
+    "fov": 40,
+    "nota": "primo piano 9:16, come il finale della SCENA 02"
+   }
+  ],
+  "corpo": [
+   {
+    "t": 0,
+    "dur": 0,
+    "posa": "P01_B1_R22",
+    "nota": "posa di base della SCENA 02"
+   }
+  ],
+  "espressioni": [
+   {
+    "t": 0,
+    "dur": 0,
+    "ricetta": "riposo",
+    "nota": "presenza naturale"
+   },
+   {
+    "t": 1.0,
+    "dur": 0.6,
+    "preset": "LYRA_Signature_Wink",
+    "escludi": [
+     "eyeBlinkLeft"
+    ],
+    "k": 0.75,
+    "nota": "compare lo Smirk (75 %)"
+   },
+   {
+    "t": 1.6,
+    "dur": 0.2,
+    "preset": "LYRA_Signature_Wink",
+    "escludi": [
+     "eyeBlinkLeft"
+    ],
+    "k": 1.0,
+    "nota": "la guancia sale: pesi della F al 100 % a 1,80 s"
+   },
+   {
+    "t": 2.19,
+    "dur": 0.46,
+    "preset": "LYRA_Signature_Wink",
+    "escludi": [
+     "eyeBlinkLeft"
+    ],
+    "k": 0.85,
+    "nota": "Smirk e contatto visivo, la guancia si rilassa un poco"
+   },
+   {
+    "t": 2.65,
+    "dur": 0.95,
+    "ricetta": "riposo",
+    "nota": "ritorno al riposo"
+   }
+  ],
+  "testa": [
+   {
+    "t": 0,
+    "dur": 0,
+    "incl": 0
+   },
+   {
+    "t": 1.0,
+    "dur": 0.8,
+    "ease": "morbida",
+    "incl": -4.9,
+    "nota": "inclinazione verso l'occhio aperto: -4,9 = circa -5° effettivi della linea degli occhi in camera al culmine (misurato su 3 riproduzioni; il respiro/oscillazione naturale della testa aggiunge ±0,7°)"
+   },
+   {
+    "t": 2.65,
+    "dur": 0.95,
+    "ease": "morbida",
+    "incl": 0,
+    "nota": "ritorno"
+   }
+  ],
+  "occhi": [
+   {
+    "t": 0,
+    "dur": 0,
+    "tipo": "sguardo",
+    "camera": true,
+    "nota": "in camera"
+   },
+   {
+    "t": 1.8,
+    "tipo": "occhiolino",
+    "lato": "sx",
+    "chiusura": 0.1,
+    "tenuta": 0.14,
+    "apertura": 0.15,
+    "ampiezza": 0.94,
+    "extra": false,
+    "nota": "1,80–1,90 chiude · 1,90–2,04 tiene · 2,04–2,19 riapre"
+   }
+  ]
+ }
+}

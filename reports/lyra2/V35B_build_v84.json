@@ -1,0 +1,138 @@
+{
+ "v83": "C:\\Users\\utente\\LYRA_3D_WORKSPACE\\blender\\realtime\\lyra2_REALTIME_v84_v35b_da_v78_senza_softheart.blend",
+ "meshes": {
+  "G9 Eyebrows Card Style 12 Mesh": {
+   "baked": [],
+   "dropped": [
+    "LYRA_V2_sopracciglia_1mm",
+    "LYRA_V2_sopracciglia_2mm"
+   ],
+   "keys_before": 44,
+   "keys_after": 42,
+   "basis_shift_max_mm": 0.0,
+   "moved_verts": 0,
+   "rel_delta_err_max_mm": 0.0,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 0.0,
+    "wink_L": 0.0,
+    "PP": 0.0,
+    "FF": 0.0,
+    "aa": 0.0,
+    "E": 0.0,
+    "I": 0.0,
+    "O": 0.0,
+    "U": 0.0,
+    "jawOpen": 0.0,
+    "sorriso_D": 0.0,
+    "sorriso_E": 0.0
+   },
+   "keys_left_LYRA": [],
+   "custom_normals_maxerr": null
+  },
+  "Genesis 9 Mesh": {
+   "baked": [],
+   "dropped": [
+    "LYRA_V1_A",
+    "LYRA_V1_B",
+    "LYRA_V1_C"
+   ],
+   "keys_before": 70,
+   "keys_after": 67,
+   "basis_shift_max_mm": 0.0,
+   "moved_verts": 0,
+   "rel_delta_err_max_mm": 0.0,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 0.0,
+    "wink_L": 0.0,
+    "PP": 0.0,
+    "FF": 0.0,
+    "aa": 0.0,
+    "E": 0.0,
+    "I": 0.0,
+    "O": 0.0,
+    "U": 0.0,
+    "jawOpen": 0.0,
+    "sorriso_D": 0.0,
+    "sorriso_E": 0.0
+   },
+   "keys_left_LYRA": [],
+   "custom_normals_maxerr": null
+  },
+  "Lyra_Capelli_Cards": {
+   "baked": [],
+   "dropped": [
+    "LYRA_V1_A",
+    "LYRA_V1_B",
+    "LYRA_V1_C"
+   ],
+   "keys_before": 4,
+   "keys_after": 1,
+   "basis_shift_max_mm": 0.0,
+   "moved_verts": 0,
+   "rel_delta_err_max_mm": 0.0,
+   "recipe_err_mm": {
+    "neutro": 0.0,
+    "blink": 0.0,
+    "wink_L": 0.0,
+    "PP": 0.0,
+    "FF": 0.0,
+    "aa": 0.0,
+    "E": 0.0,
+    "I": 0.0,
+    "O": 0.0,
+    "U": 0.0,
+    "jawOpen": 0.0,
+    "sorriso_D": 0.0,
+    "sorriso_E": 0.0
+   },
+   "keys_left_LYRA": [],
+   "custom_normals_maxerr": 0.0
+  }
+ },
+ "materiali_dopo_revert": {
+  "Head": {
+   "head_d_v35.jpg": "sRGB",
+   "head_n.jpg": "Non-Color",
+   "head_r_v35.jpg": "Non-Color"
+  },
+  "Body": {
+   "body_d_v4.jpg": "sRGB",
+   "body_n.jpg": "Non-Color",
+   "body_r_v4.jpg": "Non-Color"
+  },
+  "Arms": {
+   "arms_d_v4.jpg": "sRGB",
+   "arms_n.jpg": "Non-Color",
+   "arms_r_v4.jpg": "Non-Color"
+  },
+  "Legs": {
+   "legs_d_v4.jpg": "sRGB",
+   "legs_n.jpg": "Non-Color",
+   "legs_r_v4.jpg": "Non-Color"
+  },
+  "Fingernails": {
+   "fingernails_d_v4.jpg": "sRGB",
+   "fingernails_n.jpg": "Non-Color",
+   "fingernails_r.jpg": "Non-Color"
+  },
+  "Toenails": {
+   "fingernails_d_v4.jpg": "sRGB",
+   "fingernails_n.jpg": "Non-Color",
+   "fingernails_r.jpg": "Non-Color"
+  },
+  "Mouth": {
+   "mouth_d_v3.jpg": "sRGB",
+   "mouth_n.jpg": "Non-Color",
+   "mouth_r_v3.jpg": "Non-Color"
+  },
+  "Teeth": {
+   "mouth_d_v3.jpg": "sRGB",
+   "mouth_n.jpg": "Non-Color",
+   "mouth_r_v3.jpg": "Non-Color"
+  }
+ },
+ "normal_testa": 1.15,
+ "dirty": false
+}

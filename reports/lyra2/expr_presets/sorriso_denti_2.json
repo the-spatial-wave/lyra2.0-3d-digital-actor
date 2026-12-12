@@ -1,0 +1,27 @@
+{
+  "name": "sorriso_denti_2",
+  "versione": 1,
+  "modello": "v34",
+  "sorgente": "E-occhi (e_occhi)",
+  "salvato": "2026-12-04T08:41:02.636Z",
+  "pesi": {
+    "jawOpen": 0.08,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "eyeSquintLeft": 0.3,
+    "eyeSquintRight": 0.3,
+    "eyeBlinkLeft": 0.06,
+    "eyeBlinkRight": 0.06,
+    "noseSneerLeft": 0.15,
+    "noseSneerRight": 0.15,
+    "mouthUpperUpLeft": 0.37,
+    "mouthUpperUpRight": 0.37,
+    "mouthDimpleLeft": 0.2,
+    "mouthDimpleRight": 0.2,
+    "mouthPressLeft": 0.1,
+    "mouthPressRight": 0.1,
+    "LYRA_V3_sorriso_angoli": 0.95,
+    "mouthSmileLeft": 0.4,
+    "mouthSmileRight": 0.4
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "nome": "Scena 01 — video 5 · Natural Motion (P01-2)",
+  "versione": 1,
+  "riferimento": "references/moodboard/video/lyra2_ref_video5_turnaround.mp4 (10 s, 9:16); analisi docs/L8_PERFORMANCE_01_VIDEO_5_ANALISI_E_PIANO.md",
+  "durata": 10,
+  "formato": "9:16",
+  "modello": "v34",
+  "capelli": "v52",
+  "acconciatura": "v1_ok_rifinito",
+  "luce": "v41",
+  "nota": "t = inizio (s), dur = transizione (s), ease = morbida | lineare | entrata | uscita. Il valore va dal bersaglio dell'azione precedente a quello di questa. La prima azione di ogni traccia è lo stato iniziale. Camera solo PC: az gradi attorno a Lyra (0 = davanti, + = verso la destra di chi guarda), dist m, h altezza camera m, look altezza del punto guardato m, fov gradi verticali.",
+  "tracce": {
+    "camera": [
+      {
+        "t": 0,
+        "dur": 0,
+        "az": 0,
+        "dist": 3.0,
+        "h": 0.95,
+        "look": 0.92,
+        "fov": 40,
+        "nota": "S1 figura intera frontale"
+      },
+      {
+        "t": 2.0,
+        "dur": 1.5,
+        "dist": 2.7,
+        "nota": "S2 leggero avvicinamento"
+      },
+      {
+        "t": 3.6,
+        "dur": 2.8,
+        "ease": "morbida",
+        "az": 360,
+        "nota": "S3 orbita di 360° attorno a Lyra"
+      },
+      {
+        "t": 6.9,
+        "dur": 0.7,
+        "ease": "morbida",
+        "dist": 0.78,
+        "h": 1.5,
+        "look": 1.47,
+        "nota": "S7 avvicinamento rapido al primo piano"
+      },
+      {
+        "t": 7.6,
+        "dur": 2.4,
+        "ease": "lineare",
+        "dist": 0.72,
+        "nota": "primo piano, avvicinamento minimo"
+      }
+    ],
+    "corpo": [
+      {
+        "t": 0,
+        "dur": 0.8,
+        "ease": "morbida",
+        "posa": "P01_B1_R22",
+        "nota": "S1 entrata morbida nella posa d'apertura"
+      },
+      {
+        "t": 4.7,
+        "gesto": "mano_al_mento",
+        "nota": "S4-S5 mano al mento: preparazione, passaggio davanti al petto, arrivo a 6,0 s"
+      },
+      {
+        "t": 6.9,
+        "gesto": "rilascio_mento",
+        "nota": "S6-S7 rilascio naturale verso R22"
+      }
+    ],
+    "espressioni": [
+      {
+        "t": 0,
+        "dur": 0,
+        "ricetta": "riposo",
+        "nota": "S1 accenno di sorriso a bocca chiusa"
+      },
+      {
+        "t": 2.0,
+        "dur": 1.5,
+        "preset": "sorriso__denti_",
+        "nota": "S2 sorriso personalizzato (Expression Editor)"
+      },
+      {
+        "t": 5.6,
+        "dur": 0.5,
+        "ricetta": "pensierosa",
+        "nota": "S5 espressione pensierosa"
+      },
+      {
+        "t": 6.9,
+        "dur": 0.5,
+        "ricetta": "riposo",
+        "nota": "S6 accenno di sorriso"
+      },
+      {
+        "t": 7.4,
+        "dur": 0.3,
+        "asimmetrico": "sx",
+        "nota": "S8 sorriso asimmetrico dal lato dell'occhiolino"
+      },
+      {
+        "t": 8.9,
+        "dur": 0.4,
+        "preset": "sorriso__denti_",
+        "nota": "S10 sorriso finale"
+      }
+    ],
+    "testa": [
+      {
+        "t": 0,
+        "dur": 0,
+        "incl": 0
+      },
+      {
+        "t": 5.6,
+        "dur": 0.4,
+        "incl": 0,
+        "ferma": true,
+        "nota": "testa ferma durante la mano al mento"
+      },
+      {
+        "t": 6.9,
+        "dur": 0.3,
+        "incl": 0
+      },
+      {
+        "t": 7.35,
+        "dur": 0.6,
+        "incl": -5,
+        "nota": "S8 inclinazione verso il lato dell'occhiolino"
+      },
+      {
+        "t": 8.9,
+        "dur": 0.5,
+        "incl": 0,
+        "nota": "S10 testa diritta"
+      }
+    ],
+    "occhi": [
+      {
+        "t": 0,
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "sguardo verso la camera (PC) o l'osservatore (VR); il blink naturale resta attivo"
+      },
+      {
+        "t": 7.42,
+        "tipo": "occhiolino",
+        "lato": "sx",
+        "chiusura": 0.08,
+        "tenuta": 0.38,
+        "apertura": 0.12,
+        "nota": "S8 occhiolino sinistro di Lyra"
+      }
+    ]
+  },
+  "confronto": "scena01",
+  "uscita": "precedente",
+  "nota_p01_2": "Uguale a scena01.json tranne la traccia corpo: entrata morbida in R22 (0,8 s), gesto 'mano_al_mento' 4,7–6,0 s (arrivo invariato a 6,0 s) e 'rilascio_mento' 6,9–8,0 s (partenza invariata). uscita: 'precedente' = braccia come prima della scena, 'ultima' = restano, oppure il nome di una posa (es. P01_B1_R22). Gesti in gesti.json."
+}

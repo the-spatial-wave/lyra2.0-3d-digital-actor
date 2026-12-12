@@ -1,0 +1,18 @@
+{
+  "name": "LYRA_Signature_Smirk_D",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "Proposta D del 12/12 (più asimmetrica): NON scelta; l'utente ha scelto lo Smirk della v35 esattamente com'era",
+  "salvato": "2026-12-12T03:00:01.378675+00:00",
+  "pesi": {
+    "mouthSmileLeft": 0.85,
+    "mouthSmileRight": 0.05,
+    "cheekSquintLeft": 0.35,
+    "cheekSquintRight": 0.04,
+    "mouthDimpleLeft": 0.45,
+    "mouthStretchLeft": 0.18,
+    "eyeSquintLeft": 0.08,
+    "eyeSquintRight": 0.03,
+    "LYRA_Signature_Smile_Corrective": 0.0
+  }
+}
