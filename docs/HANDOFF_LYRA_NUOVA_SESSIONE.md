@@ -1,6 +1,7 @@
 # Lyra 2.0 — Handoff per una nuova sessione (aggiornato il 2026-12-05)
 
 > ## ▶ RIPARTENZA DAL 12/12 NOTTE — Gesture Library, Fase 1
+> Aggiornamento notte: pulizia VR fatta (avvio standard = riprese v36, pannello Scene/Espressioni/Pose + Debug, archivio sul PC) e workspace in Git locale; vedi `reports/lyra2/L8_pulizia_VR_v36_2026-12-12.md` e `docs/GIT_E_BACKUP.md`.
 > **Prompt: `docs/PROMPT_RIPARTENZA_LYRA_GESTURE_2026-12-12.md`** (supera quello del 05/12): stato v36 + Signature Smile/Smirk/Wink, Wink alla riga 12 del catalogo di regia, ⏺ Esporta video, pannello VR riordinato, brief integrale delle sei pose (LYRA_Presence, Introduce, Offer, Compare, Detail, Think) e catalogo `references/moodboard/pose/Lyra_v36_Scheda_pose_e_regia.pdf` (❓ non ancora letto). Notion §3quinquies.
 >
 > ## ▶ AGGIORNAMENTO 12/12 — v35 = nuova base sperimentale

@@ -102,3 +102,11 @@ Tabella: nome della posa · elementi riutilizzati · elementi nuovi · compatibi
 4. Report `reports/lyra2/L8_GESTURE_fase1_pose_<data>.md`, Making of, poi **fermarsi**.
 
 Vincoli permanenti: nessun commit/push; file protetti `alive.js`, `speech-life.js`, `human-face.js`, `lipsync*.js`; viewer ufficiale (`index.html`/`App.jsx`, v32) intatto; configurazioni MCP intatte; backup in `web/lyra-slice/backup/` prima di modificare file di `src/`; ✅/💡/❓.
+
+
+---
+## Aggiornamento 12/12 notte — pulizia VR e Git (vale sopra a quanto scritto sopra sulle righe del pannello VR)
+- `test-v33.html` **senza parametri** = riprese v36 (V4.1, V5.2, `v1_ok_rifinito`, VR). Link storici con `?glb=…` invariati (archivio richiudibile sul PC).
+- Pannello VR: schede **Scene / Espressioni / Pose** + riga fissa (Lyra vicina · 🛠 Debug · Esci dalla VR). Le sei pose della Gesture Library, quando approvate, si aggiungono a `RIP_POSES` in `src/test-v33.jsx`; le espressioni a `RIP_EXPR`.
+- Workspace = **repository Git locale** (`main`, nessun remote): checkpoint `bf02b37` + commit della pulizia. Si fa commit a fine fase; push solo quando l'utente avrà deciso un remote (`docs/GIT_E_BACKUP.md`).
+- Report: `reports/lyra2/L8_pulizia_VR_v36_2026-12-12.md`. Quest non ancora provato con il nuovo pannello.

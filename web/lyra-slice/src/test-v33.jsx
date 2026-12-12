@@ -258,6 +258,30 @@ const PHRASES = [['it01', 'Frase 1', '«Buongiorno, sono Lyra…»'], ['it02', '
 const say = (id) => speak(state.lipMode, id);
 const LIP = { B: 'bocca precisa', A: 'bocca dal suono', M: 'bocca mista' };
 const lipLabel = () => LIP[state.lipMode];
+// ---- 12/12 sera: comandi delle RIPRESE v36 (pannello VR semplificato e blocco "Riprese" del PC) ----
+// Scene: una alla volta, un solo gruppo Play/Pausa · Riparti · Chiudi. Espressioni e pose: prove a scena CHIUSA
+// (il lettore di scene comanda volto e braccia finché la scena è aperta), quindi ogni prova chiude prima la scena.
+const RIP = { scene: 'scena02_r2_sig', expr: 'neutra', pose: null, debug: false, winkMeter: false };
+const RIP_SCENES = [['scena02_r2_sig', '★ R2 Signature']];   // SCENA 02 · ripresa 2 Signature (v36)
+const RIP_EXPR = [['neutra', 'Neutra'], ['smile70', 'Signature Smile 70%'], ['smirk', 'Signature Smirk'], ['wink', 'Signature Wink']];
+const RIP_POSES = [['P01_B1_R22', 'Presenza (R22)'], ['P01_B3_a', 'Pensierosa (B3 a)'], ['A2', 'A2 naturale'], ['A3', 'A3 presentatrice'], [null, 'Riposo']];
+const ripPreset = async (n) => { try { return (await (await fetch('/__preset?name=' + encodeURIComponent(n))).json()).pesi || {}; } catch { return {}; } };
+const ripFree = () => { speakStop(); if (SCENE.on) closeScene(); };
+const ripSelect = (name) => { RIP.scene = name; window.__sceneGlb = null; if (SCENE.on && SCENE.name === name) return; ripFree(); openScene(name); };   // aperta in pausa
+const ripOwn = () => SCENE.on && SCENE.name !== 'signature_wink_prova';   // il provino del Wink è una prova d'espressione, non la scena delle riprese
+const ripPlay = () => { if (ripOwn()) return sceneToggle(); window.__sceneGlb = null; ripFree(); openScene(RIP.scene, { autoplay: true }); };
+const ripRestart = () => { if (ripOwn()) return sceneRestart(); ripPlay(); };
+const ripExpr = async (k) => {
+  if (k === 'wink') { RIP.expr = 'wink'; window.__sceneGlb = null; ripFree(); openScene('signature_wink_prova', { autoplay: true }); return; }   // provino F verificato (testa −5°)
+  ripFree(); const F = window.__p01f; F?.reset(); setExpr(EXP.names[0]); RIP.expr = k;
+  if (k === 'smile70') F?.setSmile(await ripPreset('LYRA_Signature_Smile_70'), 0.8, 'Signature Smile 70%');
+  else if (k === 'smirk') F?.setSmile(await ripPreset('LYRA_Signature_Smirk'), 0.6, 'Signature Smirk');
+};
+const ripPose = (p) => { ripFree(); const T = window.__t33; if (!T) return; T.idle.on = false; T.setPosture(p); RIP.pose = p; };
+const ripExprOn = (k) => (k === 'wink' ? SCENE.on && SCENE.name === 'signature_wink_prova' : !SCENE.on && RIP.expr === k);
+const ripStatus = () => (SCENE.on ? `${SCENE.playing ? '▶' : '⏸'} ${SCENE.t.toFixed(1)} / ${SCENE.dur.toFixed(1)} s · ${SCENE.name}`
+  : `pronta · ${RIP_EXPR.find(([k]) => k === RIP.expr)?.[1] || 'Neutra'} · ${RIP_POSES.find(([p]) => p === RIP.pose)?.[1] || 'Riposo'}`);
+
 function speakStop() { stopSpeech(); stopLip(); state.speech = null; state.cmpToken = (state.cmpToken || 0) + 1; state.compare = null; liveCancel(); }
 
 // ---- L7 C0 (SPERIMENTALE, 03/12) — "Sara dal vivo": testo libero → servizio locale (docs/scripts/L7C0_sara_server.py,
@@ -319,9 +343,12 @@ const liveLine = () => (LIVE.status === 'Errore' ? `C0 Errore: ${LIVE.err.slice(
 
 const FILES = { v32: '/lyra2_quest3_v32_L4_scarpe_asse.glb', v33: '/lyra2_quest3_v33_L8_ossa_complete.glb', v34: '/lyra2_quest3_v34_L8_volto.glb', v35: '/lyra2_quest3_v35_L8_v78.glb', v35b: '/lyra2_quest3_v35b_L8_v78_senza_softheart.glb', v36: '/lyra2_quest3_v36_L8_signature.glb' };   // v35b (12/12): come v35 ma senza soft heart e sopracciglia -2 mm (volto v78 come in Blender)   // v35 (06/12): volto v78 + pelle V4 + denti V3, labbra di v78
 const params = new URLSearchParams(location.search);
-const WHICH = FILES[params.get('glb')] ? params.get('glb') : 'v33';
+// 12/12 sera: AVVIO STANDARD = configurazione delle riprese (v36 · V4.1 · V5.2 · v1_ok_rifinito · VR), se l'URL non sceglie un modello.
+// I link con ?glb=… (archivio) si comportano come prima; i GLB storici si scaricano solo quando vengono scelti.
+const START = !params.has('glb');
+const WHICH = FILES[params.get('glb')] ? params.get('glb') : START ? 'v36' : 'v33';
 const GLB = FILES[WHICH];
-const VR = params.get('vr') === '1';
+const VR = params.get('vr') === '1' || START;
 const store = createXRStore({ emulate: false });
 const LYRA_POS = [0, 0.08, -1.8];
 // 12/12: in VR Lyra può avvicinarsi (volto a ~0,85 m) per leggere le espressioni; la camera della scena esiste solo sul PC
@@ -330,7 +357,7 @@ const VIS =['viseme_sil', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'v
   'viseme_nn', 'viseme_RR', 'viseme_aa', 'viseme_E', 'viseme_I', 'viseme_O', 'viseme_U'];
 const state = { blinkLayer: 'l75', faceLayer: 'l75', refLayer: 'off', mouthLayer: 'off', expr: EXP.current, life: 'off', compare: null, visemes: false, info: '', voice: 'sara_ts', lipMode: 'M' };   // bocca predefinita: mista (prova 27/11; 'A' dal suono preferita prima)   // voce predefinita: Sara (scelta utente 27/11), tempi dal motore + correzioni misurate
 
-state.model = WHICH; state.light = params.get('light') === 'v41' ? 'v41' : 'orig';
+state.model = WHICH; state.light = params.get('light') === 'v41' || (START && !params.has('light')) ? 'v41' : 'orig';
 
 // ---- V34 (04/12): selettore del modello senza ricaricare la pagina (funziona anche nella sessione VR) ----
 // Un solo avatar alla volta: <Lyra key={modello}> smonta il vecchio, Suspense carica il nuovo; poi geometrie, materiali,
@@ -417,7 +444,7 @@ function chooseLight(k) {
 // V5.1 (04/12): variante con fibre più morbide, radici/interno più profondi, punte bionde, roughness più alta, bordi a fibre
 // V5.2 (04/12): V5.1 più uniforme (interno quasi come l'esterno, radici più leggere, meno chiazze, riflesso meno a nastro)
 const HAIR_MODES = { v34: 'v34 (rif.)', v5: 'V5', v51: 'V5.1', v52: 'V5.2' };
-const HAIR = { mode: HAIR_MODES[params.get('hair')] ? params.get('hair') : 'v34', tex: {}, orig: new WeakMap() };
+const HAIR = { mode: HAIR_MODES[params.get('hair')] ? params.get('hair') : START && !params.has('hair') ? 'v52' : 'v34', tex: {}, orig: new WeakMap() };
 function hairTex(k) {
   if (HAIR.tex[k]) return HAIR.tex[k];
   const L = new THREE.TextureLoader();
@@ -875,7 +902,7 @@ function Lyra({ which }) {
   useEffect(() => { applyHair(scene); }, [scene]);   // V5: capelli scelti anche dopo il cambio di modello
   useEffect(() => {   // L8 HE-1: aggancio della geometria dei capelli; acconciatura da URL (?hair_style=nome) o editor (?hair_ed=1)
     attachHair(scene); window.__he = { HE, setHairStyle, hairIsOriginal, openHairEditor };
-    const n = params.get('hair_style'); if (n && !HE.presetName) fetchHairPreset(n).then((j) => j && setHairStyle(j.stile || {}, j.name || n));
+    const n = params.get('hair_style') || (START && !params.has('hair_style') ? 'v1_ok_rifinito' : null); if (n && !HE.presetName) fetchHairPreset(n).then((j) => j && setHairStyle(j.stile || {}, j.name || n));
     if (params.get('scene') && !SCENE.on) setTimeout(() => openScene(params.get('scene')), 800);   // L8 SCENA 01: ?scene=scena01
     if (params.get('hair_ed') === '1' && !HE.on) setTimeout(openHairEditor, 300);
   }, [scene]);
@@ -965,6 +992,8 @@ function Lyra({ which }) {
     pf.write(w);                                        // L8 P01-1: sorrisi e occhiolino su comando, sopra tutti gli strati
     }
     for (const m of targets) { m.morphTargetInfluences.fill(0); for (const n in w) { const i = m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = w[n]; } }
+    if (RIP.winkMeter) { const P = window.__palp || (window.__palp = { on: false, l: 0, r: 0, n: 0 });   // misura wink# (Debug): palpebre reali della mesh durante l'occhiolino
+      if (pf.wink) { if (!P.on) { P.on = true; P.l = P.r = 0; P.n++; } const m0 = targets.find((m) => m.name === 'Genesis9') || targets[0], d = m0?.morphTargetDictionary; if (d) { P.l = Math.max(P.l, m0.morphTargetInfluences[d.eyeBlinkLeft] || 0); P.r = Math.max(P.r, m0.morphTargetInfluences[d.eyeBlinkRight] || 0); } } else P.on = false; }
     if (ED.on && (t.es = (t.es || 0) + dt) > 0.5) {   // EE-1: morph effettivamente attivi (peso ≠ 0) per gruppo di mesh, letti dalle mesh
       t.es = 0; const G = { corpo: new Set(), sopracciglia: new Set(), ciglia: new Set(), bocca: new Set(), altro: new Set() }, all = new Set();
       for (const m of targets) {
@@ -1035,7 +1064,25 @@ function Panel() {
   const btn = (label, fn, on = false, title) => <button title={title} style={on ? { outline: '2px solid #7ff' } : undefined} onClick={() => { fn(); force((x) => x + 1); }}>{label}</button>;
   const H = ({ children }) => <div style={{ margin: '10px 0 3px', color: '#7ff', fontWeight: 'bold' }}>{children}</div>;
   return <div id="panel">
-    <b>Lyra 2.0 — pagina di prova</b> ({lightTag()}) · <a href={`?glb=v32${VR ? '&vr=1' : ''}`}>apri v32</a>
+    <b>Lyra 2.0 — riprese {state.model}</b> ({lightTag()})
+    <div style={{ margin: '4px 0 8px', padding: 6, border: '1px solid #7ff', borderRadius: 6 }}>
+      <div>Scene: {RIP_SCENES.map(([n, l]) => <span key={n}>{btn(l, () => ripSelect(n), SCENE.on && SCENE.name === n)}</span>)}
+        {' '}{btn(ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing)}{btn('⏮ Riparti', ripRestart)}{btn('✕ Chiudi scena', closeScene)}
+        <span style={{ color: '#7ff' }}> {ripStatus()}</span></div>
+      <div>Espressioni: {RIP_EXPR.map(([k, l]) => <span key={k}>{btn(l, () => ripExpr(k), ripExprOn(k))}</span>)}</div>
+      <div>Pose: {RIP_POSES.map(([p, l]) => <span key={l}>{btn(l, () => ripPose(p), !SCENE.on && RIP.pose === p)}</span>)}
+        <span style={{ fontSize: 11, color: '#999' }}> · espressioni e pose si provano a scena chiusa</span></div>
+      <div>Strumenti: {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
+        {btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'registra la scena aperta dall’inizio alla fine (9:16, voce Sara)')}
+        {btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
+        {VR && <button onClick={() => store.enterVR()} style={{ marginLeft: 8, fontWeight: 'bold' }}>Entra in VR</button>}
+        <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} /></div>
+    </div>
+    <details><summary style={{ cursor: 'pointer', color: '#7ff' }}>🗄 Archivio: modelli, scene, provini e strumenti precedenti (i GLB storici si caricano solo quando li scegli)</summary>
+    <div style={{ fontSize: 12, margin: '4px 0' }}>Link diretti: {[['v32', '?glb=v32'], ['v33', '?glb=v33'], ['v34', '?glb=v34' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35b', '?glb=v35b' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'],
+      ['SCENA 01', '?glb=v34&light=v41&scene=scena01'], ['SCENA 02 provino 1', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02'], ['SCENA 02 R2', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_r2'],
+      ['Prova Smirk', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_smirk_prova'], ['Prova Wink', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=signature_wink_prova']].map(([l, u]) => <a key={l} href={u + '&vr=1'} style={{ marginRight: 8 }}>{l}</a>)}</div>
+    <a href={`?glb=v32${VR ? '&vr=1' : ''}`}>apri v32</a>
     <br />Modello: {MODELS.map((m) => <span key={m}>{btn(m, () => chooseModel(m), state.model === m)}</span>)}
     {' '}· Luce: {Object.keys(LIGHTS).map((k) => <span key={k}>{btn(LIGHTS[k].label, () => chooseLight(k), state.light === k)}</span>)}
     {' '}· Capelli: {Object.keys(HAIR_MODES).map((k) => <span key={k}>{btn(HAIR_MODES[k], () => chooseHair(k), HAIR.mode === k)}</span>)}
@@ -1047,7 +1094,7 @@ function Panel() {
     {' '}{btn('🎬 Prova Smirk', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('scena02_smirk_prova'); }, SCENE.on && SCENE.name === 'scena02_smirk_prova', 'PROVA 12/12: provino 1 della SCENA 02 sulla v36 con il preset LYRA_Signature_Smirk (poi ▶ sulla barra)')}
     {' '}{btn('🎬 Prova Wink', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('signature_wink_prova'); }, SCENE.on && SCENE.name === 'signature_wink_prova', 'PROVA 12/12: provino animato di LYRA_Signature_Wink (variante F, testa −5° effettivi), 5 s senza parlato (poi ▶ sulla barra)')}
     {' '}{btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'Tabella di regia v36 (12/12): le 12 espressioni in sequenza, con salita e tenuta della tabella (poi ▶ sulla barra)')}
-    {' '}{btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'Registra la scena aperta dall’inizio alla fine (camera 9:16, voce Sara) e la scarica come video (~1080×1920). Solo PC')}<span id="vid-st" style={{ marginLeft: 6, color: '#7ff', fontSize: 12 }}></span>
+    {' '}{btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'Registra la scena aperta dall’inizio alla fine (camera 9:16, voce Sara) e la scarica come video (~1080×1920). Solo PC')}<span id="vid-st-arch" style={{ marginLeft: 6, color: '#7ff', fontSize: 12 }}></span>
     {' '}{btn('🎬 Scena 02 · v33', () => { window.__sceneGlb = 'v33'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v33 (poi ▶ sulla barra)')}{btn('· v34', () => { window.__sceneGlb = 'v34'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v34')}{btn('· v35', () => { window.__sceneGlb = 'v35'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35 (volto v78, labbra originali)')}{btn('· v35b', () => { window.__sceneGlb = 'v35b'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35b (senza soft heart)')}
     {' '}{btn('🎬 Scena 01', () => (SCENE.on ? closeScene() : openScene('scena01')), SCENE.on, 'L8 SCENA 01: riproduzione del video 5 (barra in basso: ⏮ ▶/⏸, posizione, 9:16, rilettura del file)')}
     {' '}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on, 'HE-1: riga, ciocche anteriori, gruppi manuali (pannello a destra)')}
@@ -1117,6 +1164,7 @@ function Panel() {
       {btn('Coscia 10°', () => { T().reset(); T().pose({ side: 'l', thigh: 10 }); })}
     </details>
     <div id="info">{state.info}</div>
+    </details>
   </div>;
 }
 
@@ -1166,13 +1214,18 @@ function VRBoard() {
     acc.fps = Math.round(acc.n / acc.t); acc.t = 0; acc.n = 0;
     const g = tex.image.getContext('2d'); g.fillStyle = 'rgba(0,0,0,0.8)'; g.fillRect(0, 0, 512, 240);
     g.fillStyle = '#7ff'; g.font = '26px monospace';
+    if (!RIP.debug) {   // 12/12 sera: a debug chiuso solo lo stato delle riprese
+      g.font = 'bold 28px sans-serif'; g.fillText(`Lyra ${state.model} · riprese`, 14, 44); g.font = '24px monospace';
+      g.fillText(ripStatus(), 14, 100); g.fillStyle = '#9ab'; g.fillText('Espressioni e pose: a scena chiusa', 14, 160);
+      tex.needsUpdate = true; return;
+    }
     const L = state.info.split('\n');
     if (DIAG.lines && !state.compare) {   // risultati della diagnosi: fps riposo/D/E · frame time p95 e CPU (ms) del sorriso D
       g.fillText(`FPS ${acc.fps} · DIAG ${DIAG.title}${sessionKind(gl)}`, 14, 36); g.font = '22px monospace';
       DIAG.lines.forEach((l, i) => g.fillText(l, 14, 80 + i * 40)); tex.needsUpdate = true; return;
     }
     [`FPS ${acc.fps} · ${state.model} · cap ${HAIR_MODES[HAIR.mode].split(' ')[0]} · ${LIGHTS[state.light].short}${sessionKind(gl)}`, `dc ${PERF.calls} · tri ${Math.round(PERF.tris / 1000)}k · ${lipLabel()}`, SCENE.on ? sceneLine() : (L[3] || ''),
-      state.compare ? (/^(VAL|DIAG)/.test(state.compare) ? state.compare : `confronto: ${state.compare}`) : (LIVE.genMs != null || LIVE.status !== 'Pronta' ? liveLine() : (VAL.summary ? 'VAL ' + VAL.summary : '')), micLine()].forEach((l, i) => g.fillText(l, 14, 36 + i * 44));
+      state.compare ? (/^(VAL|DIAG)/.test(state.compare) ? state.compare : `confronto: ${state.compare}`) : (LIVE.genMs != null || LIVE.status !== 'Pronta' ? liveLine() : (VAL.summary ? 'VAL ' + VAL.summary : '')), RIP.winkMeter && window.__palp?.n ? `wink#${window.__palp.n} sx ${window.__palp.l.toFixed(2)} dx ${window.__palp.r.toFixed(2)}` : `audio: ${speechState.active ? 'Sara parla' : 'silenzio'}`].forEach((l, i) => g.fillText(l, 14, 36 + i * 44));
     tex.needsUpdate = true;
   });
   return <mesh position={[0, 0.69, 0]}><planeGeometry args={[0.44, 0.206]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>;
@@ -1187,54 +1240,36 @@ function VRPanel() {
   const scn = (name, glb = null) => () => { window.__sceneGlb = glb; return SCENE.on && SCENE.name === name ? sceneToggle() : (SCENE.on && closeScene(), openScene(name, { autoplay: true })); };
   const rst = (name) => () => { window.__sceneGlb = null; return SCENE.on && SCENE.name === name ? sceneRestart() : (SCENE.on && closeScene(), openScene(name, { autoplay: true })); };
   const s02 = (glb) => () => { window.__sceneGlb = glb; if (SCENE.on) closeScene(); openScene('scena02', { autoplay: true }); };
-  const TABS = [['scene', '🎬 Scene'], ['voce', '🗣 Voce'], ['volto', '🙂 Volto'], ['corpo', '🧍 Corpo'], ['look', '⚙ Modello'], ['test', '📊 Test']];
+  const glx = useThree((s) => s.gl);
+  const [inXR, setInXR] = useState(false);   // 12/12 notte: pannello 3D solo in VR/AR (window.__vrPanelPC = true per vederlo sul PC)
+  useEffect(() => { const on = () => setInXR(true), off = () => setInXR(false); glx.xr.addEventListener('sessionstart', on); glx.xr.addEventListener('sessionend', off);
+    return () => { glx.xr.removeEventListener('sessionstart', on); glx.xr.removeEventListener('sessionend', off); }; }, [glx]);
+  const [, setTick] = useState(0);   // 12/12 sera: etichette vive (Play/Pausa, voce attiva)
+  useEffect(() => { const id = setInterval(() => setTick((x) => x + 1), 300); return () => clearInterval(id); }, []);
+  // 12/12 sera: pannello delle RIPRESE (v36). Le schede storiche (Voce, Volto, Corpo, Modello, Test) sono nell'archivio del PC;
+  // i test che servono ancora sono dentro "Debug", chiuso all'avvio.
+  const TABS = [['scene', '🎬 Scene'], ['espr', '🙂 Espressioni'], ['pose', '🧍 Pose']];
+  const cur = TABS.some(([k]) => k === tab) ? tab : 'scene';
+  const pad = (a) => [...a, ...Array((3 - (a.length % 3)) % 3).fill(['', null])];
   const SECTIONS = {
-    scene: [
-      ['★ Signature ▶/⏸', scn('scena02_r2_sig')], ['⏮ Signature', rst('scena02_r2_sig')], ['✕ Chiudi scena', closeScene],
-      ['Prova Smirk ▶/⏸', scn('scena02_smirk_prova')], ['⏮ Prova Smirk', rst('scena02_smirk_prova')], ['Catalogo regia ▶/⏸', scn('regia_catalogo_v36')],
-      ['Prova Wink ▶/⏸', scn('signature_wink_prova')], ['⏮ Prova Wink', rst('signature_wink_prova')], [VRVIEW.near ? '↔ Lyra lontana (1,8 m)' : '↔ Lyra vicina (0,85 m)', () => { VRVIEW.near = !VRVIEW.near; setNearTick((x) => x + 1); }],
-      ['Scena 02 R2 ▶/⏸', scn('scena02_r2')], ['⏮ Scena 02 R2', rst('scena02_r2')], ['', null],
-      ['Scena 02 ▶/⏸', scn('scena02')], ['⏮ Scena 02', rst('scena02')], ['', null],
-      ['Scena 01 ▶/⏸', () => (SCENE.on && SCENE.name === 'scena01' ? sceneToggle() : (SCENE.on && closeScene(), openScene('scena01', { autoplay: true })))], ['⏮ Scena 01', sceneRestart], ['A/B Scena 01', sceneAB],
-      ['S02 · v33', s02('v33')], ['S02 · v34', s02('v34')], ['S02 · v35', s02('v35')], ['S02 · v35b', s02('v35b')],
-    ],
-    voce: [
-      ['Frase 1', () => say('it01')], ['Frase 2', () => say('it02')], ['▶ Testo scritto', () => speakLive()],   // C0: il testo si scrive nella pagina 2D prima di entrare in VR
-      ['🎤 TIENI PREMUTO', 'hold'], ['Mic: annulla', micCancel], ['Ripeti con Sara', micRepeat],   // C1
-      ['Vita: Spenta', () => setLife('off')], ['Vita: Sobria', () => setLife('sobria')], ['Vita: Espressiva', () => setLife('espressiva')],
-      ['Bocca mista', () => { state.lipMode = 'M'; }], ['Bocca dal suono', () => { state.lipMode = 'A'; }], ['Bocca precisa', () => { state.lipMode = 'B'; }],
-      ['Confronta 3 · F1', () => compareModes('it01')], ['Confronta 3 · F2', () => compareModes('it02')], ['Ciclo visemi', () => { state.visemes = !state.visemes; }],
-      ['Prova C0 ▶', liveNextSample], ['Preset C0', liveApplyPreset],
-    ],
-    volto: [
-      ['◀ Espressione', () => setExpr(cycle(EXP.names, state.expr, -1))], ['Espressione ▶', () => setExpr(cycle(EXP.names, state.expr, 1))], ['Neutra (E0)', () => setExpr(EXP.names[0])],
-      ['Human: –/H/HV/1/D/DB/V', cycleHuman], ['Sguardo on/off', () => { T().frozen = !T().frozen; }], ['▶ Verifica 3b', runVerify3b],
-    ],
-    corpo: [
-      ['A1', () => { T().idle.on = false; T().setPosture('A1'); }], ['A1 + idle', () => { T().setPosture('A1'); T().idle.on = true; }], ['Torna a riposo', () => T().setPosture(null)],
-      ['A2 naturale', () => T().setPosture('A2')], ['A3 presentatrice', () => T().setPosture('A3')], ['Riposo ossa', () => T().reset()],
-      // diagnostica (prove L8, braccio sinistro)
-      ['Braccia giù', () => { T().reset(); T().pose({ side: 'l', swing: 45 }); T().pose({ side: 'r', swing: 45 }); }],
-      ['Gomito 90°', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 90 }); }],
-      ['Polso + dita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60, wrist: 25, curl: 25 }); }],
-      ['Torsione rigida', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60 }); }],
-      ['Torsione ripartita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60, distribute: true }); }],
-      ['Coscia 10°', () => { T().reset(); T().pose({ side: 'l', thigh: 10 }); }],
-    ],
-    look: [
-      ['Modello ▶ (' + MODELS.join('/') + ')', () => chooseModel(cycle(MODELS, state.model, 1))], ['Luce Orig ⇄ V4.1', () => chooseLight(state.light === 'v41' ? 'orig' : 'v41')],
-      ['Capelli ▶ (v34/V5/V5.1/V5.2)', () => { const k = Object.keys(HAIR_MODES); chooseHair(k[(k.indexOf(HAIR.mode) + 1) % k.length]); }],
-    ],
-    test: [['▶ VALIDAZIONE v34', runValidation], ['▶ DIAGNOSI FPS', runDiag], ['▶ DIAGNOSI CAPELLI', runHairDiag]],
+    scene: [...pad(RIP_SCENES.map(([n, l]) => [l, () => ripSelect(n), SCENE.on && SCENE.name === n])),
+      [ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing], ['⏮ Riparti', ripRestart], ['✕ Chiudi scena', closeScene]],
+    espr: RIP_EXPR.map(([k, l]) => [l, () => ripExpr(k), ripExprOn(k)]),
+    pose: RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p]),
+    debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
+      ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
+      ['▶ Diagnosi FPS', runDiag], ['▶ Diagnosi capelli', runHairDiag], ['▶ Validazione v34', runValidation]],
   };
+  const sec = RIP.debug ? 'debug' : cur;
+  if (!inXR && !window.__vrPanelPC) return null;
   const col = (i) => (i % 3 - 1) * 0.215;
   return <group position={[0.6, 1.15, -0.9]} rotation={[-0.35, -0.45, 0]}>
     <VRBoard />
-    {TABS.map(([k, l], i) => <VRBtn key={'t' + k} label={l} active={tab === k} tabStyle onPress={() => pick(k)} position={[col(i), 0.5 - Math.floor(i / 3) * 0.085, 0]} />)}
-    <VRBtn label="■ Ferma" onPress={() => { DIAG.lines = null; speakStop(); }} position={[col(0), 0.33, 0]} />
-    <VRBtn label="Esci dalla VR" onPress={() => { store.getState().session?.end(); }} position={[col(2), 0.33, 0]} />
-    {SECTIONS[tab].map(([l, f], i) => { if (!f) return null; const p = [col(i), 0.21 - Math.floor(i / 3) * 0.09, 0];
-      return f === 'hold' ? <VRHoldBtn key={tab + l} label={l} onDown={micDown} onUp={micUp} position={p} /> : <VRBtn key={tab + l} label={l} onPress={f} position={p} />; })}
+    {TABS.map(([k, l], i) => <VRBtn key={'t' + k} label={l} active={!RIP.debug && cur === k} tabStyle onPress={() => { RIP.debug = false; pick(k); }} position={[col(i), 0.5, 0]} />)}
+    <VRBtn label={VRVIEW.near ? '↔ Lyra lontana' : '↔ Lyra vicina'} onPress={() => { VRVIEW.near = !VRVIEW.near; setNearTick((x) => x + 1); }} position={[col(0), 0.415, 0]} />
+    <VRBtn label="🛠 Debug" active={RIP.debug} tabStyle onPress={() => { RIP.debug = !RIP.debug; setNearTick((x) => x + 1); }} position={[col(1), 0.415, 0]} />
+    <VRBtn label="Esci dalla VR" onPress={() => { store.getState().session?.end(); }} position={[col(2), 0.415, 0]} />
+    {SECTIONS[sec].map(([l, f, on], i) => (f ? <VRBtn key={sec + l} label={l} active={!!on} onPress={f} position={[col(i), 0.3 - Math.floor(i / 3) * 0.09, 0]} /> : null))}
   </group>;
 }
 
