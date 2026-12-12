@@ -253,6 +253,45 @@ async function runDiag() {
     if (ok()) { state.compare = null; F()?.setSmile('off', 0.4); chooseLight(prev.light); setLife(prev.life); setExpr(prev.expr); setBlinkLayer(prev.b); setFaceLayer(prev.f); setRefLayer(prev.r); setMouthLayer(prev.m); state.lipMode = prev.lip; }
   }
 }
+// ---- 12/12 notte: TEST v36 (Debug VR) — solo il modello, la luce e i capelli caricati, nessun cambio di GLB (~35 s) ----
+// Sei fasi, ognuna 1,5 s di transizione + 4 s di misura: riposo · Smile 70% · Smirk · Wink · Presenza R22 · Sara parla.
+// Le diagnosi storiche (v33/v34, luci, capelli, validazione v34) restano nell'archivio del PC. Risultati: tabellone VR + reports/lyra2/diag/.
+async function runTest36() {
+  ripFree();   // prima di prendere il gettone: speakStop() lo incrementa e annullerebbe il test
+  const token = (state.cmpToken = (state.cmpToken || 0) + 1), ok = () => state.cmpToken === token;
+  const T = () => window.__t33, F = () => window.__p01f;
+  const wait = async (sec) => { for (let i = 0; i < sec * 10; i++) { if (!ok()) throw 0; await sleep(100); } };
+  const smile70 = await ripPreset('LYRA_Signature_Smile_70'), smirk = await ripPreset('LYRA_Signature_Smirk');
+  const PH = [['riposo', () => {}], ['Smile 70', () => F()?.setSmile(smile70, 0.8, 'Signature Smile 70%')], ['Smirk', () => F()?.setSmile(smirk, 0.6, 'Signature Smirk')],
+    ['Wink', () => { F()?.reset(); F()?.winkCmd('l'); }], ['R22', () => { F()?.reset(); T()?.setPosture('P01_B1_R22'); }], ['Sara', () => { T()?.setPosture(null); say('it01'); }]];
+  try {
+    PERF.phase = null; PERF.log = {}; DIAG.lines = null; DIAG.file = '';
+    F()?.reset(); if (T()) { T().idle.on = false; T().setPosture(null); } setExpr(EXP.names[0]); RIP.expr = 'neutra'; RIP.pose = null;
+    for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG v36 via tra ${s} s`; await sleep(1000); }
+    for (const [i, [p, apply]] of PH.entries()) {
+      apply(); state.compare = `DIAG v36 ${i + 1}/6 ${p}`; await wait(p === 'Wink' ? 0.2 : 1.5);
+      PERF.phase = `${state.model}|${p}`; await wait(4); PERF.phase = null;
+    }
+    const res = {};
+    for (const [k, L] of Object.entries(PERF.log)) {
+      const ft = L.dts.map((d) => d * 1000);
+      res[k] = { fps: +(L.n / L.t).toFixed(1), fpsMin: Math.round(L.min), ftP95: +pct(ft, 0.95).toFixed(1), cpuMs: +(L.cpu.reduce((a, b) => a + b, 0) / Math.max(1, L.cpu.length)).toFixed(2),
+        frames: L.n, drawCall: L.calls, triangoli: L.tris };
+    }
+    const sess = window.__glr?.xr?.getSession?.();
+    const out = { tipo: 'test v36', data: new Date().toISOString(), ua: navigator.userAgent, xr: sess ? (sess.environmentBlendMode === 'opaque' ? 'VR' : 'AR') : 'no',
+      frameRate: sess?.frameRate ?? null, modello: state.model, luce: state.light, capelli: HAIR.mode, acconciatura: HE.presetName || null,
+      note: '1,5 s di transizione + 4 s di misura per fase, nessun cambio di modello', risultati: res };
+    window.__diag = out; console.table(res);
+    DIAG.title = `${state.model} fps/min/p95`;
+    DIAG.lines = PH.map(([p]) => { const r = res[`${state.model}|${p}`] || {}; return `${p.padEnd(8)} ${r.fps | 0} min ${r.fpsMin ?? '–'} p95 ${r.ftP95 ?? '–'}`; });
+    const r0 = res[`${state.model}|riposo`]; if (r0) DIAG.lines.push(`dc ${r0.drawCall} · tri ${Math.round(r0.triangoli / 1000)}k`);
+    state.compare = 'DIAG salvo…';
+    try { const r = await fetch('/__diag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) }); DIAG.file = (await r.json()).file || 'non salvato'; }
+    catch { DIAG.file = 'non salvato'; }
+  } catch (e) { if (e !== 0) { state.compare = `DIAG errore: ${String(e?.message || e).slice(0, 18)}`; console.error(e); await sleep(3000); } }
+  finally { PERF.phase = null; if (ok()) { state.compare = null; speakStop(); F()?.reset(); T()?.setPosture(null); } }
+}
 // Comandi semplici: frase 1/2 con la voce Sara; bocca 'B' = precisa (tempi dei fonemi), 'A' = dal suono (vecchia)
 const PHRASES = [['it01', 'Frase 1', '«Buongiorno, sono Lyra…»'], ['it02', 'Frase 2', '«Mamma mia, vedo…»']];
 const say = (id) => speak(state.lipMode, id);
@@ -1074,7 +1113,7 @@ function Panel() {
         <span style={{ fontSize: 11, color: '#999' }}> · espressioni e pose si provano a scena chiusa</span></div>
       <div>Strumenti: {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
         {btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'registra la scena aperta dall’inizio alla fine (9:16, voce Sara)')}
-        {btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
+        {btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
         {VR && <button onClick={() => store.enterVR()} style={{ marginLeft: 8, fontWeight: 'bold' }}>Entra in VR</button>}
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} /></div>
     </div>
@@ -1222,7 +1261,7 @@ function VRBoard() {
     const L = state.info.split('\n');
     if (DIAG.lines && !state.compare) {   // risultati della diagnosi: fps riposo/D/E · frame time p95 e CPU (ms) del sorriso D
       g.fillText(`FPS ${acc.fps} · DIAG ${DIAG.title}${sessionKind(gl)}`, 14, 36); g.font = '22px monospace';
-      DIAG.lines.forEach((l, i) => g.fillText(l, 14, 80 + i * 40)); tex.needsUpdate = true; return;
+      const sp = Math.min(40, 168 / DIAG.lines.length); if (sp < 40) g.font = '20px monospace'; DIAG.lines.forEach((l, i) => g.fillText(l, 14, 72 + i * sp)); tex.needsUpdate = true; return;
     }
     [`FPS ${acc.fps} · ${state.model} · cap ${HAIR_MODES[HAIR.mode].split(' ')[0]} · ${LIGHTS[state.light].short}${sessionKind(gl)}`, `dc ${PERF.calls} · tri ${Math.round(PERF.tris / 1000)}k · ${lipLabel()}`, SCENE.on ? sceneLine() : (L[3] || ''),
       state.compare ? (/^(VAL|DIAG)/.test(state.compare) ? state.compare : `confronto: ${state.compare}`) : (LIVE.genMs != null || LIVE.status !== 'Pronta' ? liveLine() : (VAL.summary ? 'VAL ' + VAL.summary : '')), RIP.winkMeter && window.__palp?.n ? `wink#${window.__palp.n} sx ${window.__palp.l.toFixed(2)} dx ${window.__palp.r.toFixed(2)}` : `audio: ${speechState.active ? 'Sara parla' : 'silenzio'}`].forEach((l, i) => g.fillText(l, 14, 36 + i * 44));
@@ -1258,7 +1297,7 @@ function VRPanel() {
     pose: RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p]),
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
-      ['▶ Diagnosi FPS', runDiag], ['▶ Diagnosi capelli', runHairDiag], ['▶ Validazione v34', runValidation]],
+      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }]],   // diagnosi storiche: archivio del PC
   };
   const sec = RIP.debug ? 'debug' : cur;
   if (!inXR && !window.__vrPanelPC) return null;
