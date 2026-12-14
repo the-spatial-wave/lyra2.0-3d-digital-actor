@@ -546,7 +546,7 @@ function makeTest(scene, gl) {
   function reset() { for (const [o, q] of rest) o.quaternion.copy(q); scene.updateMatrixWorld(true); }
   const FWD = new THREE.Vector3(0, 0, 1), DOWN = new THREE.Vector3(0, -1, 0);
   // pose di prova per il lato s ('l' | 'r'); ogni angolo in gradi
-  function pose({ side = 'l', swing = 0, inward = 0, elbow = 0, roll = 0, wrist = 0, twist = 0, distribute = false, curl = 0, casc = null, thumb = 0, thigh = 0 } = {}) {
+  function pose({ side = 'l', swing = 0, inward = 0, elbow = 0, roll = 0, wrist = 0, twist = 0, distribute = false, curl = 0, casc = null, thumb = 0, thumbOp = 0, thigh = 0 } = {}) {
     const s = side, log = [];
     const up = bone(s + '_upperarm'), fo = bone(s + '_forearm'), ha = bone(s + '_hand');
     const sh = bone(s + '_shoulder');
@@ -587,6 +587,8 @@ function makeTest(scene, gl) {
     }
     // casc: moltiplicatore per dito (dita “morbide”: indice poco, mignolo di più); thumb: flessione del pollice (thumb2, X locale)
     if (thumb) { const t = bone(s + '_thumb2'); if (t) t.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(thumb))); }
+    // thumbOp (14/12, Gesture Library v36): opposizione del pollice (thumb1, X locale; + = verso l'indice). 0 = pose esistenti invariate
+    if (thumbOp) { const t = bone(s + '_thumb1'); if (t) t.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(thumbOp))); }
     if (thigh) { const th = bone(s + '_thigh'); if (!th) log.push('MANCA ' + s + '_thigh'); else rotWorld(th, new THREE.Vector3(1, 0, 0), thigh); }
     scene.updateMatrixWorld(true);
     return log.length ? log : 'ok';
@@ -787,7 +789,7 @@ function makeTest(scene, gl) {
     postures = {};
     for (const [name, cfg] of Object.entries(FIXED)) {
       resetArms();
-      for (const s of ['l', 'r']) { const c = cfg[s]; pose({ side: s, swing: c.swing, inward: c.inward, elbow: c.elbow, roll: c.roll }); pose({ side: s, twist: c.twist, distribute: true }); pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb }); }
+      for (const s of ['l', 'r']) { const c = cfg[s]; pose({ side: s, swing: c.swing, inward: c.inward, elbow: c.elbow, roll: c.roll }); pose({ side: s, twist: c.twist, distribute: true }); pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb, thumbOp: c.thumbOp }); }
       postures[name] = { cfg, quats: ARMS.map((o) => o.quaternion.clone()) };
     }
     resetArms();
@@ -813,7 +815,7 @@ function makeTest(scene, gl) {
   // L8 P01-2 Natural Motion: posa da parametri (stessa costruzione di buildFixed) e ritorno morbido a quaternioni salvati
   function buildPose(cfg) {
     const keep = ARMS.map((o) => o.quaternion.clone()); resetArms();
-    for (const s of ['l', 'r']) { const c = cfg[s]; if (!c) continue; pose({ side: s, swing: c.swing, inward: c.inward, elbow: c.elbow, roll: c.roll }); pose({ side: s, twist: c.twist, distribute: true }); pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb }); }
+    for (const s of ['l', 'r']) { const c = cfg[s]; if (!c) continue; pose({ side: s, swing: c.swing, inward: c.inward, elbow: c.elbow, roll: c.roll }); pose({ side: s, twist: c.twist, distribute: true }); pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb, thumbOp: c.thumbOp }); }
     const q = ARMS.map((o) => o.quaternion.clone()); ARMS.forEach((o, i) => o.quaternion.copy(keep[i])); scene.updateMatrixWorld(true);
     return q;
   }
@@ -1112,6 +1114,8 @@ function Panel() {
       <div>Pose: {RIP_POSES.map(([p, l]) => <span key={l}>{btn(l, () => ripPose(p), !SCENE.on && RIP.pose === p)}</span>)}
         <span style={{ fontSize: 11, color: '#999' }}> · espressioni e pose si provano a scena chiusa</span></div>
       <div>Strumenti: {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
+        {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36_catalogo'); }, SCENE.on && SCENE.name === 'gesti_v36_catalogo', 'PROVA 14/12: catalogo delle sei pose della scheda (Presenza, Mi presento, Ti propongo, Due possibilità, Un dettaglio, Ci penso), frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
+        {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento', 'PROVA 14/12: copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
         {btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'registra la scena aperta dall’inizio alla fine (9:16, voce Sara)')}
         {btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
         {VR && <button onClick={() => store.enterVR()} style={{ marginLeft: 8, fontWeight: 'bold' }}>Entra in VR</button>}

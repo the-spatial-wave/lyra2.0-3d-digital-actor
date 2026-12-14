@@ -1,0 +1,133 @@
+{
+  "nome": "Libreria dei gesti — L8 P01-2 Natural Motion",
+  "versione": 1,
+  "nota": "pose: stessi parametri delle pose FIXED della pagina di prova (swing, inward, elbow, roll, twist, wrist, curl, thumb); 'base' = posa FIXED da cui partire, l/r = solo i valori che cambiano. gesti: partenza = posa raggiunta dall'azione precedente della traccia corpo; chiavi = pose di controllo della curva (spinta > 1 = la curva passa più vicino alla posa di controllo); arrivo = posa finale; durata s; andamento minjerk (scatto minimo) | morbida | lineare; sfasamento = ritardo in s per gruppo (spalla, gomito, polso con torsioni, dita), comune o per lato { l: {...}, r: {...} }; lati = ritardo in s per lato (l, r); busto = picco in gradi su spine2 (avanti, gira + = verso la destra di Lyra), a campana, 0 all'inizio e alla fine del gesto.",
+  "pose": {
+    "G_B3_n": {
+      "base": "P01_B3_a",
+      "l": {
+        "swing": 0,
+        "inward": 70,
+        "elbow": 80,
+        "roll": 90
+      },
+      "nota": "B3_a con la mano sinistra più vicina al gomito destro (18,1 → 15,0 cm), braccio destro e contatto col mento invariati"
+    },
+    "G_mento_prep": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 24,
+        "elbow": 30,
+        "twist": 25,
+        "wrist": -4
+      },
+      "nota": "preparazione: la mano destra si stacca dalla gonna, appena verso l'esterno"
+    },
+    "G_mento_via": {
+      "base": "P01_B3_a",
+      "r": {
+        "swing": 5,
+        "inward": 20,
+        "elbow": 90,
+        "roll": 10,
+        "twist": 45,
+        "wrist": 0,
+        "curl": 38
+      },
+      "l": {
+        "swing": 15,
+        "inward": 20,
+        "elbow": 80,
+        "roll": 20,
+        "twist": -40,
+        "wrist": 6,
+        "curl": 25
+      },
+      "nota": "passaggio: mano destra davanti al petto, avanti rispetto alle ciocche; mano sinistra sollevata e staccata dalla gonna (0 contatti con l'abito lungo la curva, misurato)"
+    },
+    "G_rilascio_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 12,
+        "inward": 25,
+        "elbow": 60,
+        "roll": 5,
+        "twist": 25,
+        "wrist": 6,
+        "curl": 22
+      },
+      "l": {
+        "swing": 12,
+        "inward": 15,
+        "elbow": 60,
+        "roll": 0,
+        "twist": -30,
+        "wrist": 6,
+        "curl": 22
+      },
+      "nota": "rilascio: mani davanti alla vita, staccate dalla gonna, dita che si aprono (0 contatti con l'abito lungo la curva, misurato)"
+    }
+  },
+  "gesti": {
+    "mano_al_mento": {
+      "durata": 1.3,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_mento_prep",
+          "spinta": 1
+        },
+        {
+          "posa": "G_mento_via",
+          "spinta": 1.6
+        }
+      ],
+      "arrivo": "G_B3_n",
+      "sfasamento": {
+        "r": {
+          "spalla": 0,
+          "gomito": 0.05,
+          "polso": 0.1,
+          "dita": 0.16
+        },
+        "l": {
+          "gomito": 0,
+          "spalla": 0.05,
+          "polso": 0.08,
+          "dita": 0.12
+        }
+      },
+      "lati": {
+        "l": 0.1
+      },
+      "busto": {
+        "avanti": 1.5,
+        "gira": 2
+      }
+    },
+    "rilascio_mento": {
+      "durata": 1.1,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_rilascio_via",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.07,
+        "spalla": 0.1
+      },
+      "lati": {
+        "l": 0.06
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1
+      }
+    }
+  }
+}

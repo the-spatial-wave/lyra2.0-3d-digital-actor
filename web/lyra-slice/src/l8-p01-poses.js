@@ -108,7 +108,7 @@ export function applyCfg(T, cfg) {
     const c = cfg[s]; if (!c) continue;
     T.pose({ side: s, swing: c.swing, inward: c.inward, elbow: c.elbow, roll: c.roll });
     T.pose({ side: s, twist: c.twist, distribute: true });
-    T.pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb });
+    T.pose({ side: s, wrist: c.wrist, curl: c.curl, casc: c.casc, thumb: c.thumb, thumbOp: c.thumbOp });
   }
 }
 

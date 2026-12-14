@@ -110,3 +110,8 @@ Vincoli permanenti: nessun commit/push; file protetti `alive.js`, `speech-life.j
 - Pannello VR: schede **Scene / Espressioni / Pose** + riga fissa (Lyra vicina · 🛠 Debug · Esci dalla VR). Le sei pose della Gesture Library, quando approvate, si aggiungono a `RIP_POSES` in `src/test-v33.jsx`; le espressioni a `RIP_EXPR`.
 - Workspace = **repository Git locale** (`main`, nessun remote): checkpoint `bf02b37` + commit della pulizia. Si fa commit a fine fase; push solo quando l'utente avrà deciso un remote (`docs/GIT_E_BACKUP.md`).
 - Report: `reports/lyra2/L8_pulizia_VR_v36_2026-12-12.md`. Quest non ancora provato con il nuovo pannello.
+
+---
+## Aggiornamento 14/12 — sei pose realizzate (brief «Realizza le sei pose della scheda di produzione»)
+- PDF letto (le pagine si leggono direttamente). Pose/gesti v36 in `gesti.json`, catalogo `gesti_v36_catalogo.json`, R2 di prova `scena02_r2_sig_presento.json`, tavole + video: `reports/lyra2/L8_GESTURE_v36_sei_pose_2026-12-14.md` §5 = cosa resta da approvare.
+- Prossimo: giudizio artistico, prova sul Quest (`?scene=scena02_r2_sig_presento`, `?scene=gesti_v36_catalogo`), poi eventuale aggiunta delle pose approvate a `RIP_POSES` (pannello VR).
