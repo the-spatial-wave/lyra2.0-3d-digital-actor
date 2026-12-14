@@ -1,7 +1,7 @@
 # Lyra 2.0 — Handoff per una nuova sessione (aggiornato il 2026-12-05)
 
 > ## ▶ AGGIORNAMENTO 14/12 — sei pose della scheda realizzate (PC)
-> Repertorio v36 in `public/scene/gesti.json` (pose `G36_*`, gesti `v36_*`, solo aggiunte; nuovo parametro `thumbOp` del pollice), catalogo `gesti_v36_catalogo.json`, copia di prova `scena02_r2_sig_presento.json` («Mi presento» su «Lyra» a 2,84 s; R2 Signature originale intatta), pulsanti PC 🎬 Gesti v36 / 🎬 R2 · Mi presento. Tavole e video: report `reports/lyra2/L8_GESTURE_v36_sei_pose_2026-12-14.md`. **Da approvare artisticamente; Quest non provato; pannello VR non toccato.**
+> Repertorio v36 in `public/scene/gesti.json` (pose `G36_*`, gesti `v36_*`, solo aggiunte; nuovo parametro `thumbOp` del pollice), catalogo `gesti_v36_catalogo.json`, copia di prova `scena02_r2_sig_presento.json` («Mi presento» su «Lyra» a 2,84 s; R2 Signature originale intatta), pulsanti PC 🎬 Gesti v36 / 🎬 R2 · Mi presento. Tavole e video: report `reports/lyra2/L8_GESTURE_v36_sei_pose_2026-12-14.md`. **Da approvare artisticamente; Quest non provato; pannello VR non toccato.** Sessione chiusa il 14/12 con «per adesso va bene» dell'utente (giudizio provvisorio, nessuna approvazione formale). Corretto anche l'esportatore video (voce ~1,4 s in anticipo nei vecchi MP4). Ripartenza: `docs/PROMPT_RIPARTENZA_LYRA_GESTURE_2026-12-12.md` § Aggiornamento 14/12.
 >
 > ## ▶ RIPARTENZA DAL 12/12 NOTTE — Gesture Library, Fase 1
 > Aggiornamento notte: pulizia VR fatta (avvio standard = riprese v36, pannello Scene/Espressioni/Pose + Debug, archivio sul PC) e workspace in Git locale; vedi `reports/lyra2/L8_pulizia_VR_v36_2026-12-12.md` e `docs/GIT_E_BACKUP.md`.

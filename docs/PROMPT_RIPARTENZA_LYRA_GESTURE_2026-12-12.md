@@ -115,3 +115,5 @@ Vincoli permanenti: nessun commit/push; file protetti `alive.js`, `speech-life.j
 ## Aggiornamento 14/12 — sei pose realizzate (brief «Realizza le sei pose della scheda di produzione»)
 - PDF letto (le pagine si leggono direttamente). Pose/gesti v36 in `gesti.json`, catalogo `gesti_v36_catalogo.json`, R2 di prova `scena02_r2_sig_presento.json`, tavole + video: `reports/lyra2/L8_GESTURE_v36_sei_pose_2026-12-14.md` §5 = cosa resta da approvare.
 - Prossimo: giudizio artistico, prova sul Quest (`?scene=scena02_r2_sig_presento`, `?scene=gesti_v36_catalogo`), poi eventuale aggiunta delle pose approvate a `RIP_POSES` (pannello VR).
+- **Chiusura 14/12**: l'utente: «per adesso va bene» (provvisorio). Commit f915bcd + 435c218 (+ chiusura). Esportatore video corretto (sincronia audio). Link Quest: `https://192.168.1.19:5173/test-v33.html?scene=scena02_r2_sig_presento` e `?scene=gesti_v36_catalogo`, poi ▶ Play nel pannello VR.
+- Aperti: esito della prova sul Quest (non riferito), Ci penso con il braccio dietro le ciocche (report §5 punto 0), eventuale inserimento delle pose in `RIP_POSES`.
