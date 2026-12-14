@@ -29,6 +29,9 @@ export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps =
   const canvas = gl.domElement, pr0 = gl.getPixelRatio();
   gl.setPixelRatio(width / canvas.clientWidth);   // buffer ~1080 px di larghezza; la dimensione a schermo non cambia
   REC.ac = new AudioContext(); REC.dest = REC.ac.createMediaStreamDestination(); REC.sources = [];
+  // 14/12: traccia audio continua dall'inizio. Senza un segnale il file MP4 faceva partire l'audio alla prima battuta (tfdt 0):
+  // la voce risultava ~1,3 s in anticipo sull'immagine. Fondo costante inaudibile (1e-5), separato dalle battute.
+  await REC.ac.resume?.(); REC.bed = REC.ac.createConstantSource(); REC.bed.offset.value = 1e-5; REC.bed.connect(REC.dest); REC.bed.start();
   const stream = new MediaStream([...canvas.captureStream(fps).getVideoTracks(), ...REC.dest.stream.getAudioTracks()]);
   const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 12e6, audioBitsPerSecond: 160e3 });
   const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
@@ -53,7 +56,7 @@ export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps =
     requestAnimationFrame(tick);
   });
   clearInterval(wd); if (rec.state === 'paused') rec.resume(); rec.stop(); await done;
-  REC.on = false; recSilence(); REC.ac.close(); REC.ac = null; REC.dest = null;
+  REC.on = false; recSilence(); try { REC.bed?.stop(); } catch { /* già fermo */ } REC.bed = null; REC.ac.close(); REC.ac = null; REC.dest = null;
   gl.setPixelRatio(pr0);
   const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const blob = new Blob(chunks, { type }), stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
