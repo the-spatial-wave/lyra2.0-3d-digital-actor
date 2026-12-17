@@ -20,6 +20,11 @@ const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const k01 = (a, t) => (EASE[a.ease] || EASE.morbida)(a.dur > 0 ? clamp01((t - a.t) / a.dur) : 1);
 
 export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, dur: 10, frame916: true, status: '', presets: {}, err: '' };
+// 17/12 sera (PROVA A/B): interpolazione testa/occhi corretta. v1 = com'era: una chiave assente nell'azione precedente prendeva
+// subito il valore della nuova azione (scatto in un fotogramma, dur ignorata). v2 = parte da 0 ("chiave assente = 0") e rispetta dur.
+// ?interp=2 (o SCENE.interpFix = true da console) attiva la v2; senza parametro resta la v1 finché l'utente non approva.
+SCENE.interpFix = typeof location !== 'undefined' && new URLSearchParams(location.search).get('interp') === '2';
+const fromKey = (p, a, n) => (SCENE.interpFix ? p?.[n] ?? 0 : p?.[n] ?? a[n] ?? 0);
 let H = null;      // agganci della pagina: T(), F(), camera(), controls(), recipe(nome), asym(lato), setup(dati), start(), stop(), frame(on)
 let bar = null, saved = null;
 export function initScenePlayer(hooks) { H = hooks; }
@@ -83,7 +88,7 @@ function exprAt(t) {
 }
 function headAt(t) {
   const [p, a] = span(SCENE.data.tracce.testa, t); if (!a) return { incl: 0, annuisce: 0, gira: 0, ferma: false };
-  const k = p ? k01(a, t) : 1, v = (n) => lerp(p?.[n] ?? a[n] ?? 0, a[n] ?? 0, k);   // chiave assente = 0
+  const k = p ? k01(a, t) : 1, v = (n) => lerp(fromKey(p, a, n), a[n] ?? 0, k);   // chiave assente = 0
   return { incl: v('incl'), annuisce: v('annuisce'), gira: v('gira'), ferma: !!a.ferma };
 }
 function eyesAt(t) {
@@ -99,7 +104,7 @@ function eyesAt(t) {
     }
   }
   const sg = tr.filter((a) => a.tipo === 'sguardo'), [p, a] = span(sg, t);   // SCENA 02: scarto dalla camera (gradi)
-  const k = a && p ? k01(a, t) : 1, v = (n) => (a ? lerp(p?.[n] ?? a[n] ?? 0, a[n] ?? 0, k) : 0);
+  const k = a && p ? k01(a, t) : 1, v = (n) => (a ? lerp(fromKey(p, a, n), a[n] ?? 0, k) : 0);
   return { wink, gaze, noBlink, oriz: v('oriz'), vert: v('vert') };
 }
 // ---------- corpo: pose e gesti (P01-2 Natural Motion) ----------
@@ -268,7 +273,7 @@ function renderBar() {
   if (!bar) { bar = document.createElement('div'); bar.id = 'scene-bar'; document.body.appendChild(bar); }
   Object.assign(bar.style, { position: 'fixed', right: '10px', bottom: '10px', zIndex: 45, background: 'rgba(10,14,20,.88)',
     color: '#dde', font: '12px system-ui', padding: '6px 10px', borderRadius: '6px', display: 'flex', gap: '6px', alignItems: 'center' });
-  bar.innerHTML = `<b>🎬 ${SCENE.data?.nome || SCENE.name}</b>
+  bar.innerHTML = `<b>🎬 ${SCENE.data?.nome || SCENE.name}</b>${SCENE.interpFix ? ' <span title="interpolazione testa/occhi corretta (prova 17/12)" style="color:#7ff">interp v2</span>' : ''}
     <button id="sc-rs" title="ricomincia">⏮</button><button id="sc-pp" style="min-width:34px"></button>
     <input id="sc-sl" type="range" min="0" max="${SCENE.dur}" step="0.01" style="width:260px"><span id="sc-t" style="font-family:monospace"></span>
     <label title="inquadratura verticale come il video di riferimento (solo PC)"><input id="sc-916" type="checkbox" ${SCENE.frame916 ? 'checked' : ''}> 9:16</label>
