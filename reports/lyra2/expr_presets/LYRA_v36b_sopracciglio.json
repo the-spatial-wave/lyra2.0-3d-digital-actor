@@ -1,0 +1,14 @@
+{
+  "name": "LYRA_v36b_sopracciglio",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "lieve accento delle sopracciglia (Un dettaglio), nessun morph della bocca — 17/12/2026 regia postura+gesto+espressione",
+  "salvato": "2026-12-17T04:59:54.053649+00:00",
+  "pesi": {
+    "browInnerUp": 0.32,
+    "browOuterUpLeft": 0.26,
+    "browOuterUpRight": 0.3,
+    "eyeWideLeft": 0.05,
+    "eyeWideRight": 0.05
+  }
+}

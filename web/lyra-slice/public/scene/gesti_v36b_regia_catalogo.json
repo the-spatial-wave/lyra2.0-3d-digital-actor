@@ -1,0 +1,704 @@
+{
+ "nome": "Gesture Library v36 · catalogo regia B (17/12): postura + gesto + espressione",
+ "versione": 1,
+ "riferimento": "nuovo catalogo di prova (gesti_v36_catalogo_v3 intatto): sei varianti v36b_* con Presenza B come partenza e rientro; tracce corpo, testa, occhi ed espressioni coordinate (sguardo che anticipa, mano sull'accento, volto che accompagna il rilascio)",
+ "durata": 39.0,
+ "formato": "9:16",
+ "modello": "v36",
+ "capelli": "v52",
+ "acconciatura": "v1_ok_rifinito",
+ "luce": "v41",
+ "confronto": null,
+ "uscita": "G36b_presenza",
+ "nota": "Provino senza voce: prima passata frontale, seconda di tre quarti (camera e luce del catalogo v3). Testa: annuisce + = mento giù, gira + = verso la destra di Lyra, incl + = verso la spalla sinistra. Occhi: oriz + = verso la destra di Lyra. Movimenti piccoli (testa ≤ 4°, occhi ≤ 10°). In una scena parlata la bocca resta al lip-sync: lì si usano solo preset senza morph della bocca (sguardo_caldo, sopracciglio, pensa).",
+ "tempi": {
+  "02 Mi presento": [
+   {
+    "entrata": 1.45,
+    "tenuta": 2.45,
+    "rilascio": 2.85,
+    "fine": 3.6
+   },
+   {
+    "entrata": 21.1,
+    "tenuta": 22.1,
+    "rilascio": 22.5,
+    "fine": 23.25
+   }
+  ],
+  "03 Ti propongo": [
+   {
+    "entrata": 4.65,
+    "tenuta": 5.65,
+    "rilascio": 6.05,
+    "fine": 6.75
+   },
+   {
+    "entrata": 24.3,
+    "tenuta": 25.3,
+    "rilascio": 25.7,
+    "fine": 26.4
+   }
+  ],
+  "04 Due possibilità": [
+   {
+    "entrata": 7.8,
+    "tenuta": 9.2,
+    "rilascio": 9.6,
+    "fine": 10.7
+   },
+   {
+    "entrata": 27.45,
+    "tenuta": 28.85,
+    "rilascio": 29.25,
+    "fine": 30.35
+   }
+  ],
+  "05 Un dettaglio": [
+   {
+    "entrata": 11.75,
+    "tenuta": 12.85,
+    "rilascio": 13.25,
+    "fine": 14.1
+   },
+   {
+    "entrata": 31.4,
+    "tenuta": 32.5,
+    "rilascio": 32.9,
+    "fine": 33.75
+   }
+  ],
+  "06 Ci penso": [
+   {
+    "entrata": 15.15,
+    "tenuta": 16.85,
+    "rilascio": 17.35,
+    "fine": 18.25
+   },
+   {
+    "entrata": 34.8,
+    "tenuta": 36.5,
+    "rilascio": 37.0,
+    "fine": 37.9
+   }
+  ]
+ },
+ "tracce": {
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 2.3,
+    "h": 1.35,
+    "look": 1.18,
+    "fov": 40,
+    "nota": "frontale, dalla testa a sotto il ginocchio (come catalogo v3)"
+   },
+   {
+    "t": 19.15,
+    "dur": 1.3,
+    "ease": "morbida",
+    "az": -35,
+    "nota": "tre quarti dal lato destro di Lyra (come catalogo v3)"
+   }
+  ],
+  "corpo": [
+   {
+    "t": 0,
+    "dur": 0,
+    "posa": "G36b_presenza",
+    "nota": "01 Presenza B: base, partenza e rientro"
+   },
+   {
+    "t": 1.45,
+    "dur": 0.6,
+    "gesto": "v36b_presento",
+    "nota": "02 Mi presento — entrata (frontale)"
+   },
+   {
+    "t": 2.85,
+    "dur": 0.75,
+    "gesto": "v36b_presento_rilascio",
+    "nota": "02 Mi presento — rilascio e rientro in Presenza B (frontale)"
+   },
+   {
+    "t": 4.65,
+    "dur": 0.6,
+    "gesto": "v36b_propongo",
+    "nota": "03 Ti propongo — entrata (frontale)"
+   },
+   {
+    "t": 6.05,
+    "dur": 0.7,
+    "gesto": "v36b_propongo_rilascio",
+    "nota": "03 Ti propongo — rilascio e rientro in Presenza B (frontale)"
+   },
+   {
+    "t": 7.8,
+    "dur": 1.0,
+    "gesto": "v36b_due",
+    "nota": "04 Due possibilità — entrata (frontale)"
+   },
+   {
+    "t": 9.6,
+    "dur": 1.1,
+    "gesto": "v36b_due_rilascio",
+    "nota": "04 Due possibilità — rilascio e rientro in Presenza B (frontale)"
+   },
+   {
+    "t": 11.75,
+    "dur": 0.7,
+    "gesto": "v36b_dettaglio",
+    "nota": "05 Un dettaglio — entrata (frontale)"
+   },
+   {
+    "t": 13.25,
+    "dur": 0.85,
+    "gesto": "v36b_dettaglio_rilascio",
+    "nota": "05 Un dettaglio — rilascio e rientro in Presenza B (frontale)"
+   },
+   {
+    "t": 15.15,
+    "dur": 1.2,
+    "gesto": "v36b_pensa",
+    "nota": "06 Ci penso — entrata (frontale)"
+   },
+   {
+    "t": 17.35,
+    "dur": 0.9,
+    "gesto": "v36b_pensa_rilascio",
+    "nota": "06 Ci penso — rilascio e rientro in Presenza B (frontale)"
+   },
+   {
+    "t": 21.1,
+    "dur": 0.6,
+    "gesto": "v36b_presento",
+    "nota": "02 Mi presento — entrata (tre quarti)"
+   },
+   {
+    "t": 22.5,
+    "dur": 0.75,
+    "gesto": "v36b_presento_rilascio",
+    "nota": "02 Mi presento — rilascio e rientro in Presenza B (tre quarti)"
+   },
+   {
+    "t": 24.3,
+    "dur": 0.6,
+    "gesto": "v36b_propongo",
+    "nota": "03 Ti propongo — entrata (tre quarti)"
+   },
+   {
+    "t": 25.7,
+    "dur": 0.7,
+    "gesto": "v36b_propongo_rilascio",
+    "nota": "03 Ti propongo — rilascio e rientro in Presenza B (tre quarti)"
+   },
+   {
+    "t": 27.45,
+    "dur": 1.0,
+    "gesto": "v36b_due",
+    "nota": "04 Due possibilità — entrata (tre quarti)"
+   },
+   {
+    "t": 29.25,
+    "dur": 1.1,
+    "gesto": "v36b_due_rilascio",
+    "nota": "04 Due possibilità — rilascio e rientro in Presenza B (tre quarti)"
+   },
+   {
+    "t": 31.4,
+    "dur": 0.7,
+    "gesto": "v36b_dettaglio",
+    "nota": "05 Un dettaglio — entrata (tre quarti)"
+   },
+   {
+    "t": 32.9,
+    "dur": 0.85,
+    "gesto": "v36b_dettaglio_rilascio",
+    "nota": "05 Un dettaglio — rilascio e rientro in Presenza B (tre quarti)"
+   },
+   {
+    "t": 34.8,
+    "dur": 1.2,
+    "gesto": "v36b_pensa",
+    "nota": "06 Ci penso — entrata (tre quarti)"
+   },
+   {
+    "t": 37.0,
+    "dur": 0.9,
+    "gesto": "v36b_pensa_rilascio",
+    "nota": "06 Ci penso — rilascio e rientro in Presenza B (tre quarti)"
+   }
+  ],
+  "espressioni": [
+   {
+    "t": 0,
+    "dur": 0,
+    "ricetta": "riposo"
+   },
+   {
+    "t": 1.25,
+    "dur": 0.5,
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "ease": "morbida",
+    "nota": "lo sguardo si scalda mentre la mano sale"
+   },
+   {
+    "t": 2.85,
+    "dur": 0.7,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "il volto si scioglie con il rilascio"
+   },
+   {
+    "t": 4.7,
+    "dur": 0.5,
+    "preset": "LYRA_v36b_accenno_sorriso",
+    "ease": "morbida",
+    "nota": "accenno di sorriso con il palmo che si apre (catalogo muto)"
+   },
+   {
+    "t": 6.05,
+    "dur": 0.7,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "il sorriso si scioglie col rilascio"
+   },
+   {
+    "t": 9.6,
+    "dur": 0.4,
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "k": 0.7,
+    "ease": "morbida",
+    "nota": "il volto accompagna il rilascio"
+   },
+   {
+    "t": 10.5,
+    "dur": 0.6,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "riposo"
+   },
+   {
+    "t": 12.23,
+    "dur": 0.22,
+    "preset": "LYRA_v36b_sopracciglio",
+    "ease": "morbida",
+    "nota": "accento del sopracciglio quando la pinza si chiude (fine del gesto, dita +0,18 s)"
+   },
+   {
+    "t": 12.85,
+    "dur": 0.45,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "accento sciolto"
+   },
+   {
+    "t": 15.35,
+    "dur": 0.6,
+    "preset": "LYRA_v36b_pensa",
+    "ease": "morbida",
+    "nota": "sopracciglia della riflessione"
+   },
+   {
+    "t": 17.35,
+    "dur": 0.6,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "riposo col rilascio"
+   },
+   {
+    "t": 20.9,
+    "dur": 0.5,
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "ease": "morbida",
+    "nota": "lo sguardo si scalda mentre la mano sale"
+   },
+   {
+    "t": 22.5,
+    "dur": 0.7,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "il volto si scioglie con il rilascio"
+   },
+   {
+    "t": 24.35,
+    "dur": 0.5,
+    "preset": "LYRA_v36b_accenno_sorriso",
+    "ease": "morbida",
+    "nota": "accenno di sorriso con il palmo che si apre (catalogo muto)"
+   },
+   {
+    "t": 25.7,
+    "dur": 0.7,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "il sorriso si scioglie col rilascio"
+   },
+   {
+    "t": 29.25,
+    "dur": 0.4,
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "k": 0.7,
+    "ease": "morbida",
+    "nota": "il volto accompagna il rilascio"
+   },
+   {
+    "t": 30.15,
+    "dur": 0.6,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "riposo"
+   },
+   {
+    "t": 31.88,
+    "dur": 0.22,
+    "preset": "LYRA_v36b_sopracciglio",
+    "ease": "morbida",
+    "nota": "accento del sopracciglio quando la pinza si chiude (fine del gesto, dita +0,18 s)"
+   },
+   {
+    "t": 32.5,
+    "dur": 0.45,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "accento sciolto"
+   },
+   {
+    "t": 35.0,
+    "dur": 0.6,
+    "preset": "LYRA_v36b_pensa",
+    "ease": "morbida",
+    "nota": "sopracciglia della riflessione"
+   },
+   {
+    "t": 37.0,
+    "dur": 0.6,
+    "ricetta": "riposo",
+    "ease": "morbida",
+    "nota": "riposo col rilascio"
+   }
+  ],
+  "testa": [
+   {
+    "t": 0,
+    "dur": 0,
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 1.93,
+    "dur": 0.22,
+    "annuisce": 4,
+    "ease": "morbida",
+    "nota": "piccolo cenno all'arrivo della mano",
+    "incl": 0,
+    "gira": 0
+   },
+   {
+    "t": 2.2,
+    "dur": 0.35,
+    "ease": "morbida",
+    "nota": "ritorno dal cenno",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 4.45,
+    "dur": 0.4,
+    "annuisce": 2,
+    "incl": 3,
+    "ease": "morbida",
+    "nota": "la testa anticipa: appena inclinata verso l'interlocutore",
+    "gira": 0
+   },
+   {
+    "t": 6.05,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro col rilascio",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 8.35,
+    "dur": 0.3,
+    "gira": -2,
+    "ease": "morbida",
+    "nota": "la testa segue appena",
+    "incl": 0,
+    "annuisce": 0
+   },
+   {
+    "t": 8.85,
+    "dur": 0.4,
+    "ease": "morbida",
+    "nota": "testa al centro",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 11.6,
+    "dur": 0.35,
+    "incl": -2,
+    "annuisce": 1,
+    "ease": "morbida",
+    "nota": "la testa anticipa verso la mano",
+    "gira": 0
+   },
+   {
+    "t": 13.25,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro col rilascio",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 14.9,
+    "dur": 0.5,
+    "gira": 3,
+    "incl": 2,
+    "ease": "morbida",
+    "nota": "la testa segue appena lo sguardo",
+    "annuisce": 0
+   },
+   {
+    "t": 17.35,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 21.58,
+    "dur": 0.22,
+    "annuisce": 4,
+    "ease": "morbida",
+    "nota": "piccolo cenno all'arrivo della mano",
+    "incl": 0,
+    "gira": 0
+   },
+   {
+    "t": 21.85,
+    "dur": 0.35,
+    "ease": "morbida",
+    "nota": "ritorno dal cenno",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 24.1,
+    "dur": 0.4,
+    "annuisce": 2,
+    "incl": 3,
+    "ease": "morbida",
+    "nota": "la testa anticipa: appena inclinata verso l'interlocutore",
+    "gira": 0
+   },
+   {
+    "t": 25.7,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro col rilascio",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 28.0,
+    "dur": 0.3,
+    "gira": -2,
+    "ease": "morbida",
+    "nota": "la testa segue appena",
+    "incl": 0,
+    "annuisce": 0
+   },
+   {
+    "t": 28.5,
+    "dur": 0.4,
+    "ease": "morbida",
+    "nota": "testa al centro",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 31.25,
+    "dur": 0.35,
+    "incl": -2,
+    "annuisce": 1,
+    "ease": "morbida",
+    "nota": "la testa anticipa verso la mano",
+    "gira": 0
+   },
+   {
+    "t": 32.9,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro col rilascio",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 34.55,
+    "dur": 0.5,
+    "gira": 3,
+    "incl": 2,
+    "ease": "morbida",
+    "nota": "la testa segue appena lo sguardo",
+    "annuisce": 0
+   },
+   {
+    "t": 37.0,
+    "dur": 0.6,
+    "ease": "morbida",
+    "nota": "testa al centro",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   }
+  ],
+  "occhi": [
+   {
+    "t": 0,
+    "dur": 0,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 7.6,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 3,
+    "vert": -2,
+    "ease": "morbida",
+    "nota": "lo sguardo anticipa la prima mano (destra, palmo alto)"
+   },
+   {
+    "t": 8.1,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "torna sull'interlocutore",
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 8.35,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": -8,
+    "vert": -4,
+    "ease": "morbida",
+    "nota": "breve cambio di sguardo sulla seconda mano (sinistra, più bassa)"
+   },
+   {
+    "t": 8.85,
+    "dur": 0.25,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "di nuovo sull'interlocutore",
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 14.85,
+    "dur": 0.35,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 10,
+    "vert": 5,
+    "ease": "morbida",
+    "nota": "lo sguardo va di lato poco prima della salita"
+   },
+   {
+    "t": 17.35,
+    "dur": 0.3,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "lo sguardo torna all'interlocutore mentre la mano scende",
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 27.25,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 3,
+    "vert": -2,
+    "ease": "morbida",
+    "nota": "lo sguardo anticipa la prima mano (destra, palmo alto)"
+   },
+   {
+    "t": 27.75,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "torna sull'interlocutore",
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 28.0,
+    "dur": 0.2,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": -8,
+    "vert": -4,
+    "ease": "morbida",
+    "nota": "breve cambio di sguardo sulla seconda mano (sinistra, più bassa)"
+   },
+   {
+    "t": 28.5,
+    "dur": 0.25,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "di nuovo sull'interlocutore",
+    "oriz": 0,
+    "vert": 0
+   },
+   {
+    "t": 34.5,
+    "dur": 0.35,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 10,
+    "vert": 5,
+    "ease": "morbida",
+    "nota": "lo sguardo va di lato poco prima della salita"
+   },
+   {
+    "t": 37.0,
+    "dur": 0.3,
+    "tipo": "sguardo",
+    "camera": true,
+    "ease": "morbida",
+    "nota": "lo sguardo torna all'interlocutore mentre la mano scende",
+    "oriz": 0,
+    "vert": 0
+   }
+  ]
+ },
+ "nota_interp": "17/12: chiavi a 0 scritte esplicitamente. Nel lettore (headAt/eyesAt) una chiave assente nell'azione precedente prende subito il valore della nuova azione (salto in un fotogramma) invece di partire da 0: con lo 0 esplicito la transizione è morbida."
+}

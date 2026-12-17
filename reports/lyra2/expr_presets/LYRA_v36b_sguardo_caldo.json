@@ -1,0 +1,14 @@
+{
+  "name": "LYRA_v36b_sguardo_caldo",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "sguardo che si scalda: occhi appena socchiusi e zigomi su, NESSUN morph della bocca (adatto alle battute: la bocca resta al lip-sync) — 17/12/2026 regia postura+gesto+espressione",
+  "salvato": "2026-12-17T04:59:54.053649+00:00",
+  "pesi": {
+    "eyeSquintLeft": 0.22,
+    "eyeSquintRight": 0.2,
+    "cheekSquintLeft": 0.16,
+    "cheekSquintRight": 0.14,
+    "browInnerUp": 0.06
+  }
+}

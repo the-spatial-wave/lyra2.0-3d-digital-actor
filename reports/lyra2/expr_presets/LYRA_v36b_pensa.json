@@ -1,0 +1,13 @@
+{
+  "name": "LYRA_v36b_pensa",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "riflessione: sopracciglio interno appena su, sinistro un filo giù (asimmetria leggera), nessun morph della bocca — 17/12/2026 regia postura+gesto+espressione",
+  "salvato": "2026-12-17T04:59:54.053649+00:00",
+  "pesi": {
+    "browInnerUp": 0.14,
+    "browDownLeft": 0.12,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.06
+  }
+}

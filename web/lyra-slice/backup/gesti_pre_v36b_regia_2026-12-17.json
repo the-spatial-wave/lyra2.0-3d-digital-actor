@@ -1,0 +1,586 @@
+{
+  "nome": "Libreria dei gesti — L8 P01-2 Natural Motion",
+  "versione": 1,
+  "nota": "pose: stessi parametri delle pose FIXED della pagina di prova (swing, inward, elbow, roll, twist, wrist, curl, thumb); 'base' = posa FIXED da cui partire, l/r = solo i valori che cambiano. gesti: partenza = posa raggiunta dall'azione precedente della traccia corpo; chiavi = pose di controllo della curva (spinta > 1 = la curva passa più vicino alla posa di controllo); arrivo = posa finale; durata s; andamento minjerk (scatto minimo) | morbida | lineare; sfasamento = ritardo in s per gruppo (spalla, gomito, polso con torsioni, dita), comune o per lato { l: {...}, r: {...} }; lati = ritardo in s per lato (l, r); busto = picco in gradi su spine2 (avanti, gira + = verso la destra di Lyra), a campana, 0 all'inizio e alla fine del gesto.",
+  "pose": {
+    "G_B3_n": {
+      "base": "P01_B3_a",
+      "l": {
+        "swing": 0,
+        "inward": 70,
+        "elbow": 80,
+        "roll": 90
+      },
+      "nota": "B3_a con la mano sinistra più vicina al gomito destro (18,1 → 15,0 cm), braccio destro e contatto col mento invariati"
+    },
+    "G_mento_prep": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 24,
+        "elbow": 30,
+        "twist": 25,
+        "wrist": -4
+      },
+      "nota": "preparazione: la mano destra si stacca dalla gonna, appena verso l'esterno"
+    },
+    "G_mento_via": {
+      "base": "P01_B3_a",
+      "r": {
+        "swing": 5,
+        "inward": 20,
+        "elbow": 90,
+        "roll": 10,
+        "twist": 45,
+        "wrist": 0,
+        "curl": 38
+      },
+      "l": {
+        "swing": 15,
+        "inward": 20,
+        "elbow": 80,
+        "roll": 20,
+        "twist": -40,
+        "wrist": 6,
+        "curl": 25
+      },
+      "nota": "passaggio: mano destra davanti al petto, avanti rispetto alle ciocche; mano sinistra sollevata e staccata dalla gonna (0 contatti con l'abito lungo la curva, misurato)"
+    },
+    "G_rilascio_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 12,
+        "inward": 25,
+        "elbow": 60,
+        "roll": 5,
+        "twist": 25,
+        "wrist": 6,
+        "curl": 22
+      },
+      "l": {
+        "swing": 12,
+        "inward": 15,
+        "elbow": 60,
+        "roll": 0,
+        "twist": -30,
+        "wrist": 6,
+        "curl": 22
+      },
+      "nota": "rilascio: mani davanti alla vita, staccate dalla gonna, dita che si aprono (0 contatti con l'abito lungo la curva, misurato)"
+    },
+    "G36_presento": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 20,
+        "inward": 40,
+        "elbow": 105,
+        "roll": 35,
+        "twist": 80,
+        "wrist": -4,
+        "curl": 20,
+        "thumb": 12
+      },
+      "nota": "02 Mi presento: palmo verso lo sterno, dita morbide, gomito basso; la mano si ferma davanti alle ciocche (~4 cm prima del corpetto), sinistra in Presenza"
+    },
+    "G36_presento_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 22,
+        "inward": 20,
+        "elbow": 82,
+        "roll": 28,
+        "twist": 40,
+        "wrist": 0,
+        "curl": 16
+      },
+      "nota": "passaggio di salita: mano davanti alla vita, sopra il bordo del tutù"
+    },
+    "G36_presento_arco": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 20,
+        "inward": 12,
+        "elbow": 62,
+        "roll": 20,
+        "twist": 35,
+        "wrist": 4,
+        "curl": 18
+      },
+      "nota": "discesa ad arco davanti alla gonna"
+    },
+    "G36_propongo": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 15,
+        "inward": 0,
+        "elbow": 80,
+        "roll": 20,
+        "twist": 120,
+        "wrist": 0,
+        "curl": 10,
+        "thumb": 5
+      },
+      "nota": "03 Ti propongo: gomito piegato, palmo in su appena sopra la vita, davanti al bordo del tutù, mano un po' verso lo spettatore"
+    },
+    "G36_due": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 15,
+        "inward": 0,
+        "elbow": 84,
+        "roll": 20,
+        "twist": 120,
+        "wrist": 0,
+        "curl": 10,
+        "thumb": 5
+      },
+      "l": {
+        "swing": 5,
+        "inward": 0,
+        "elbow": 70,
+        "roll": 30,
+        "twist": -130,
+        "wrist": 0,
+        "curl": 12,
+        "thumb": 5
+      },
+      "nota": "04 Due possibilità: destra come 03 (un filo più alta), sinistra aperta palmo in su un po' più in basso"
+    },
+    "G36_dettaglio": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 20,
+        "inward": 0,
+        "elbow": 125,
+        "roll": -45,
+        "twist": 30,
+        "wrist": -5,
+        "curl": 30,
+        "casc": {
+          "index": 1.6,
+          "mid": 1.5,
+          "ring": 1.7,
+          "pinky": 1.8
+        },
+        "thumb": 15,
+        "thumbOp": 25
+      },
+      "nota": "05 Un dettaglio: mano accanto alla spalla, pollice e indice vicini con fessura (~14 mm), altre dita raccolte morbide, gomito basso"
+    },
+    "G36_pensa": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 0,
+        "inward": 64,
+        "elbow": 133,
+        "roll": 48,
+        "twist": 45,
+        "wrist": -40,
+        "curl": 60,
+        "casc": {
+          "index": 0.15,
+          "mid": 1.1,
+          "ring": 1.15,
+          "pinky": 1.2
+        },
+        "thumb": 20
+      },
+      "nota": "06 Ci penso (variante v36 di B3_a): indice destro di lato al mento (~2 cm), altre dita raccolte, bocca libera; sinistra resta in Presenza"
+    },
+    "G36_pensa_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 5,
+        "inward": 20,
+        "elbow": 90,
+        "roll": 10,
+        "twist": 45,
+        "wrist": 0,
+        "curl": 38
+      },
+      "nota": "passaggio: destra di G_mento_via (davanti alle ciocche), sinistra in Presenza"
+    },
+    "G36_pensa_rilascio_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 12,
+        "inward": 25,
+        "elbow": 60,
+        "roll": 5,
+        "twist": 25,
+        "wrist": 6,
+        "curl": 22
+      },
+      "nota": "rilascio: destra di G_rilascio_via, sinistra in Presenza"
+    },
+    "G36_pensa2": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": -1,
+        "inward": 49,
+        "elbow": 127,
+        "roll": 14,
+        "twist": 91,
+        "wrist": 3,
+        "curl": 60,
+        "casc": {
+          "index": 0.15,
+          "mid": 1.1,
+          "ring": 1.15,
+          "pinky": 1.2
+        },
+        "thumb": 20
+      },
+      "nota": "06 Ci penso v2 (17/12): gomito basso e avanti, avambraccio e mano DAVANTI alle ciocche (capelli: avambraccio 7, mano 11 punti, prima 168/0); dorso della mano verso la camera, indice teso di lato al mento (punta ~1,5 cm dalla pelle), bocca libera; sinistra in Presenza. G36_pensa intatta"
+    },
+    "G36_pensa2_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 8,
+        "inward": -4,
+        "elbow": 87,
+        "roll": 17,
+        "twist": 81,
+        "wrist": 7,
+        "curl": 38
+      },
+      "nota": "passaggio v2: gomito al fianco, avambraccio in avanti, mano a ~26 cm davanti al petto (davanti alle ciocche, che sporgono fino a ~18 cm)"
+    },
+    "G36_pensa2_rilascio_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 8,
+        "inward": -4,
+        "elbow": 80,
+        "roll": 17,
+        "twist": 70,
+        "wrist": 6,
+        "curl": 24
+      },
+      "nota": "rilascio v2: la mano scende davanti alle ciocche, dita che si aprono"
+    },
+    "G36_presento2": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 0,
+        "inward": 38,
+        "elbow": 97,
+        "roll": 27,
+        "twist": 95,
+        "wrist": 4,
+        "curl": 20,
+        "thumb": 12
+      },
+      "nota": "02 Mi presento v2 (17/12): gomito ~4,5 cm più avanti, avambraccio e mano DAVANTI alle ciocche anche in tenuta (capsule: avambraccio 0, mano 0, abito 0; prima 146/10/20); mano obliqua come G36_presento, ~3,7 cm più staccata dallo sterno. G36_presento intatta"
+    }
+  },
+  "gesti": {
+    "mano_al_mento": {
+      "durata": 1.3,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_mento_prep",
+          "spinta": 1
+        },
+        {
+          "posa": "G_mento_via",
+          "spinta": 1.6
+        }
+      ],
+      "arrivo": "G_B3_n",
+      "sfasamento": {
+        "r": {
+          "spalla": 0,
+          "gomito": 0.05,
+          "polso": 0.1,
+          "dita": 0.16
+        },
+        "l": {
+          "gomito": 0,
+          "spalla": 0.05,
+          "polso": 0.08,
+          "dita": 0.12
+        }
+      },
+      "lati": {
+        "l": 0.1
+      },
+      "busto": {
+        "avanti": 1.5,
+        "gira": 2
+      }
+    },
+    "rilascio_mento": {
+      "durata": 1.1,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_rilascio_via",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.07,
+        "spalla": 0.1
+      },
+      "lati": {
+        "l": 0.06
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1
+      }
+    },
+    "v36_presento": {
+      "durata": 0.6,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_via",
+          "spinta": 1.2
+        }
+      ],
+      "arrivo": "G36_presento",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.04,
+        "polso": 0.08,
+        "dita": 0.12
+      },
+      "busto": {
+        "avanti": 1
+      }
+    },
+    "v36_presento_rilascio": {
+      "durata": 0.75,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_arco",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.06,
+        "spalla": 0.08
+      }
+    },
+    "v36_propongo": {
+      "durata": 0.6,
+      "andamento": "minjerk",
+      "arrivo": "G36_propongo",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.03,
+        "polso": 0.08,
+        "dita": 0.12
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1.5
+      }
+    },
+    "v36_propongo_rilascio": {
+      "durata": 0.7,
+      "andamento": "minjerk",
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.05,
+        "gomito": 0.07,
+        "spalla": 0.09
+      }
+    },
+    "v36_due": {
+      "durata": 1.0,
+      "andamento": "minjerk",
+      "arrivo": "G36_due",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.03,
+        "polso": 0.08,
+        "dita": 0.12
+      },
+      "lati": {
+        "l": 0.35
+      }
+    },
+    "v36_due_rilascio": {
+      "durata": 1.1,
+      "andamento": "minjerk",
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.05,
+        "gomito": 0.07,
+        "spalla": 0.09
+      },
+      "lati": {
+        "l": 0.35
+      }
+    },
+    "v36_dettaglio": {
+      "durata": 0.7,
+      "andamento": "minjerk",
+      "arrivo": "G36_dettaglio",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.04,
+        "polso": 0.1,
+        "dita": 0.18
+      },
+      "busto": {
+        "avanti": 0.5
+      }
+    },
+    "v36_dettaglio_rilascio": {
+      "durata": 0.85,
+      "andamento": "minjerk",
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.14,
+        "gomito": 0.2,
+        "spalla": 0.24
+      }
+    },
+    "v36_pensa": {
+      "durata": 1.2,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_mento_prep",
+          "spinta": 1
+        },
+        {
+          "posa": "G36_pensa_via",
+          "spinta": 1.6
+        }
+      ],
+      "arrivo": "G36_pensa",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.05,
+        "polso": 0.1,
+        "dita": 0.16
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1.5
+      }
+    },
+    "v36_pensa_rilascio": {
+      "durata": 0.9,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_pensa_rilascio_via",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.07,
+        "spalla": 0.1
+      },
+      "busto": {
+        "avanti": 0.5
+      }
+    },
+    "v36_pensa2": {
+      "durata": 1.2,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_mento_prep",
+          "spinta": 1
+        },
+        {
+          "posa": "G36_pensa2_via",
+          "spinta": 1.6
+        }
+      ],
+      "arrivo": "G36_pensa2",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.05,
+        "polso": 0.1,
+        "dita": 0.16
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1.5
+      },
+      "nota": "Ci penso v2 (17/12): salita davanti alle ciocche"
+    },
+    "v36_pensa2_rilascio": {
+      "durata": 0.9,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_pensa2_rilascio_via",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.07,
+        "spalla": 0.1
+      },
+      "busto": {
+        "avanti": 0.5
+      },
+      "nota": "Ci penso v2: discesa davanti alle ciocche, ritorno a Presenza"
+    },
+    "v36_presento2": {
+      "durata": 0.6,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_via",
+          "spinta": 1.2
+        }
+      ],
+      "arrivo": "G36_presento2",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.04,
+        "polso": 0.08,
+        "dita": 0.12
+      },
+      "busto": {
+        "avanti": 1
+      },
+      "nota": "Mi presento v2 (17/12): stessa salita, arrivo davanti alle ciocche"
+    },
+    "v36_presento2_rilascio": {
+      "durata": 0.75,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_arco",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.06,
+        "spalla": 0.08
+      },
+      "nota": "Mi presento v2: stessa discesa ad arco (parte da G36_presento2)"
+    }
+  },
+  "nota_v36": "14/12 Gesture Library v36 (scheda di produzione, pagina 1): pose e gesti con prefisso G36_ / nomi v36_*, aggiunti senza toccare le voci precedenti. Presenza = P01_B1_R22 (riuso integrale). thumbOp = opposizione del pollice (thumb1), nuovo parametro facoltativo di pose(). Destra/sinistra = di Lyra. Gesto = preparazione/entrata verso la posa (arrivo); il ritorno a Presenza è un secondo gesto *_rilascio. Durate da adattare alla voce (dur nella scena)."
+}

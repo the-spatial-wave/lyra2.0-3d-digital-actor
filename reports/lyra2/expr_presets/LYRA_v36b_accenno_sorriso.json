@@ -1,0 +1,17 @@
+{
+  "name": "LYRA_v36b_accenno_sorriso",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "accenno di sorriso a bocca chiusa (Ti propongo, solo nel catalogo muto: contiene morph della bocca) — 17/12/2026 regia postura+gesto+espressione",
+  "salvato": "2026-12-17T04:59:54.053649+00:00",
+  "pesi": {
+    "mouthSmileLeft": 0.24,
+    "mouthSmileRight": 0.2,
+    "cheekSquintLeft": 0.18,
+    "cheekSquintRight": 0.16,
+    "eyeSquintLeft": 0.12,
+    "eyeSquintRight": 0.1,
+    "mouthDimpleLeft": 0.06,
+    "mouthDimpleRight": 0.06
+  }
+}
