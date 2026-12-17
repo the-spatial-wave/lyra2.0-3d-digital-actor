@@ -1,0 +1,66 @@
+{
+  "nome": "Ci penso v2 · clip di tre quarti (17/12)",
+  "versione": 1,
+  "riferimento": "clip di verifica del gesto v36_pensa2 (salita davanti alle ciocche, posa, rientro in Presenza). Stessa camera di tre quarti del catalogo v2 (az −35°). Nessuna voce.",
+  "durata": 5.2,
+  "formato": "9:16",
+  "modello": "v36",
+  "capelli": "v52",
+  "acconciatura": "v1_ok_rifinito",
+  "luce": "v41",
+  "uscita": "ultima",
+  "tracce": {
+    "camera": [
+      {
+        "t": 0,
+        "dur": 0,
+        "az": -35,
+        "dist": 1.6,
+        "h": 1.5,
+        "look": 1.38,
+        "fov": 40,
+        "nota": "tre quarti dal lato destro di Lyra, mezza figura"
+      }
+    ],
+    "corpo": [
+      {
+        "t": 0,
+        "dur": 0,
+        "posa": "P01_B1_R22",
+        "nota": "Presenza"
+      },
+      {
+        "t": 0.8,
+        "dur": 1.2,
+        "gesto": "v36_pensa2",
+        "nota": "Ci penso v2: salita davanti alle ciocche"
+      },
+      {
+        "t": 3.4,
+        "dur": 0.9,
+        "gesto": "v36_pensa2_rilascio",
+        "nota": "rientro in Presenza"
+      }
+    ],
+    "occhi": [
+      {
+        "t": 1.1,
+        "dur": 0.35,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "oriz": 10,
+        "vert": 5,
+        "nota": "sguardo appena di lato"
+      },
+      {
+        "t": 3.2,
+        "dur": 0.3,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "torna in camera prima che la mano scenda"
+      }
+    ]
+  }
+}

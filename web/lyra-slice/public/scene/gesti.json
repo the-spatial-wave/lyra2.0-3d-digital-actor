@@ -211,6 +211,52 @@
         "curl": 22
       },
       "nota": "rilascio: destra di G_rilascio_via, sinistra in Presenza"
+    },
+    "G36_pensa2": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": -1,
+        "inward": 49,
+        "elbow": 127,
+        "roll": 14,
+        "twist": 91,
+        "wrist": 3,
+        "curl": 60,
+        "casc": {
+          "index": 0.15,
+          "mid": 1.1,
+          "ring": 1.15,
+          "pinky": 1.2
+        },
+        "thumb": 20
+      },
+      "nota": "06 Ci penso v2 (17/12): gomito basso e avanti, avambraccio e mano DAVANTI alle ciocche (capelli: avambraccio 7, mano 11 punti, prima 168/0); dorso della mano verso la camera, indice teso di lato al mento (punta ~1,5 cm dalla pelle), bocca libera; sinistra in Presenza. G36_pensa intatta"
+    },
+    "G36_pensa2_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 8,
+        "inward": -4,
+        "elbow": 87,
+        "roll": 17,
+        "twist": 81,
+        "wrist": 7,
+        "curl": 38
+      },
+      "nota": "passaggio v2: gomito al fianco, avambraccio in avanti, mano a ~26 cm davanti al petto (davanti alle ciocche, che sporgono fino a ~18 cm)"
+    },
+    "G36_pensa2_rilascio_via": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 8,
+        "inward": -4,
+        "elbow": 80,
+        "roll": 17,
+        "twist": 70,
+        "wrist": 6,
+        "curl": 24
+      },
+      "nota": "rilascio v2: la mano scende davanti alle ciocche, dita che si aprono"
     }
   },
   "gesti": {
@@ -434,6 +480,53 @@
       "busto": {
         "avanti": 0.5
       }
+    },
+    "v36_pensa2": {
+      "durata": 1.2,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G_mento_prep",
+          "spinta": 1
+        },
+        {
+          "posa": "G36_pensa2_via",
+          "spinta": 1.6
+        }
+      ],
+      "arrivo": "G36_pensa2",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.05,
+        "polso": 0.1,
+        "dita": 0.16
+      },
+      "busto": {
+        "avanti": 1,
+        "gira": 1.5
+      },
+      "nota": "Ci penso v2 (17/12): salita davanti alle ciocche"
+    },
+    "v36_pensa2_rilascio": {
+      "durata": 0.9,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_pensa2_rilascio_via",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.07,
+        "spalla": 0.1
+      },
+      "busto": {
+        "avanti": 0.5
+      },
+      "nota": "Ci penso v2: discesa davanti alle ciocche, ritorno a Presenza"
     }
   },
   "nota_v36": "14/12 Gesture Library v36 (scheda di produzione, pagina 1): pose e gesti con prefisso G36_ / nomi v36_*, aggiunti senza toccare le voci precedenti. Presenza = P01_B1_R22 (riuso integrale). thumbOp = opposizione del pollice (thumb1), nuovo parametro facoltativo di pose(). Destra/sinistra = di Lyra. Gesto = preparazione/entrata verso la posa (arrivo); il ritorno a Presenza è un secondo gesto *_rilascio. Durate da adattare alla voce (dur nella scena)."
