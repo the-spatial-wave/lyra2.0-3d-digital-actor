@@ -29,7 +29,7 @@ Dimmi in poche righe dove siamo e proponimi il passo successivo fra i punti aper
 
 1. ~~Puntare i pulsanti 🎬 su catalogo B / R2 v4~~ ✅ fatto il 17/12 sera sul PC (anche nella scheda Scene del pannello VR; Quest ❓). Report `reports/lyra2/L8_lettore_interp_pulsanti_2026-12-17.md`.
 2. R2 su **Presenza B** invece di R22 (richiede nuova traiettoria di salita da Presenza B e nuova misura con Sara).
-3. **Difetto del lettore** — 17/12 sera: correzione fatta come PROVA A/B (`?interp=2`, predefinito invariato), misurata sul PC; attesa giudizio sul Quest. Report `L8_lettore_interp_pulsanti_2026-12-17.md`. Prima: `src/l8-scene-player.js` (`headAt`/`eyesAt`): una chiave assente nell'azione precedente salta subito al nuovo valore (scatto di un fotogramma; es. cenno della R2 v3 a 2,80). Correggerlo ammorbidisce anche le scene approvate: decisione separata, con backup e confronto A/B.
+3. ~~**Difetto del lettore**~~ ✅ 17/12 sera: correzione APPROVATA dopo la prova A/B sul Quest e resa predefinita (v1 solo con `?interp=1`). Report `L8_lettore_interp_pulsanti_2026-12-17.md`. Resta aperta la durata degli spostamenti di sguardo (lenta come scritta oppure saccade breve). Prima: `src/l8-scene-player.js` (`headAt`/`eyesAt`): una chiave assente nell'azione precedente salta subito al nuovo valore (scatto di un fotogramma; es. cenno della R2 v3 a 2,80). Correggerlo ammorbidisce anche le scene approvate: decisione separata, con backup e confronto A/B.
 4. FPS sul Quest della regia B non misurati.
 5. Le spalle non sono comandabili (rig senza clavicole nelle pose).
 
@@ -37,5 +37,5 @@ Dimmi in poche righe dove siamo e proponimi il passo successivo fra i punti aper
 
 - Server: `lyra-slice` (https 5173, Quest `https://192.168.0.23:5173`) e `lyra-slice-http` (http 5174, PC). Scena: `test-v33.html?scene=<nome>`.
 - Cattura deterministica senza fotogrammi persi: seek del lettore + orologio della pagina (`performance.now`) che avanza di 1/30 s per fotogramma, render 1080×1920, POST a `/__video`; montaggio con `tools/venv_stt` (PyAV). Tenere la scheda del pannello in primo piano (in secondo piano si ferma).
-- Nelle scene nuove scrivere sempre le chiavi a 0 in testa (incl/annuisce/gira) e occhi (oriz/vert) per evitare lo scatto del lettore.
+- Dal 17/12 sera il lettore interpreta da solo una chiave assente come 0 (niente più scatti); le chiavi a 0 scritte nelle scene restano valide.
 - Git: solo commit locali, nessun remote.

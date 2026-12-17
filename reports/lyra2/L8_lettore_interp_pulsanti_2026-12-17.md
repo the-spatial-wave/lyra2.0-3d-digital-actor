@@ -44,3 +44,8 @@ Catalogo v3 e R2 v3 restano raggiungibili con `?scene=`. ✅ Sul PC i quattro pu
 1. Giudizio A/B sul Quest: `https://192.168.0.23:5173/test-v33.html?interp=2` (poi 🎬 R2 · Mi presento v4 / Gesti · regia B), da confrontare con lo stesso indirizzo senza `?interp=2`.
 2. Se approvata: la v2 diventa predefinita (una riga) e la v1 resta disponibile con `?interp=1`.
 3. Durata degli spostamenti di sguardo: lenta come scritta oppure saccade breve.
+
+## 4. Esito (17/12/2026 sera)
+
+✅ **Correzione approvata dall'utente dopo la prova A/B sul Quest e resa predefinita.** Senza parametri il lettore usa la v2; la v1 resta disponibile solo per confronto con `?interp=1`, e in quel caso la barra mostra «interp v1» in arancione. Verifica sul PC: senza parametro il cenno a 2,80 sale in modo morbido (0,2 → 4,4° fra 2,80 e 3,03 s); con `?interp=1` torna il comportamento di prima.
+Da questo momento le scene elencate al §2 recitano con transizioni morbide, comprese quelle già approvate. La durata degli spostamenti di sguardo (§2, nota) resta una scelta artistica aperta. FPS del Quest non riferiti ❓.
