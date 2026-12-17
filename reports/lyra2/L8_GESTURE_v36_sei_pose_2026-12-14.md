@@ -133,3 +133,14 @@ Richiesta: gomito un po' più avanti, avambraccio davanti alle ciocche anche in 
 - ✅ Collisioni su tutto il catalogo v3 (36,7 s, campioni ogni 0,05 s, entrambe le braccia; escluso il tratto spalla–gomito sotto le ciocche della spalla): **0 per 02–05** (frontale e tre quarti); solo 06 Ci penso in tenuta avambraccio 10 · mano 13 (ciocche accanto alla guancia); abito e busto **0 ovunque**.
 - Pulsanti PC (`src/test-v33.jsx`, backup `backup/test-v33_pre_pulsanti_v3_2026-12-17.jsx`, pannello VR non toccato): **🎬 Gesti v36 → `gesti_v36_catalogo_v3`**, **🎬 R2 · Mi presento → `scena02_r2_sig_presento_v3`** ✅ verificati (aprono le scene giuste, console senza errori). Le versioni 14/12 restano con `?scene=gesti_v36_catalogo` / `?scene=scena02_r2_sig_presento`.
 - Quest: `https://192.168.0.23:5173/test-v33.html?scene=gesti_v36_catalogo_v3` · `…?scene=scena02_r2_sig_presento_v3` ❓ da provare.
+
+### 6.6 Confronto con la scheda di produzione (17/12)
+`L8_GESTURE_v36_confronto_scheda_2026-12-17.jpg` (copia `making_of/2026-12-17_pc_confronto_scheda_sei_pose.jpg`): per ogni posa la figura della scheda (immagine AI estratta dal PDF, pagina 1) accanto al fotogramma reale della v36 dal catalogo v3, camera frontale ritagliata dalla testa al ginocchio, volto a riposo. Il PDF ha 3 pagine: 1 pose, 2 tempi di «Ciao… sono Lyra», 3 modulo «La prossima ripresa» (stesse sei pose, nessuna posa in più).
+
+Differenze viste a confronto (💡 da giudicare):
+- **03 Ti propongo**: la più lontana. Nella scheda la mano è aperta di lato, all'altezza del petto e fuori dalla sagoma; nella v36 il palmo resta davanti alla vita, vicino al corpo.
+- **04 Due possibilità**: nella scheda entrambe le mani sono aperte e larghe all'altezza della vita; nella v36 la destra è davanti alla pancia e la sinistra più bassa, apertura più stretta.
+- **01 Presenza**: nella v36 mani più staccate e più avanti sulla gonna.
+- **02 Mi presento**: vicina; nella scheda le dita toccano il petto sotto la clavicola, nella v36 la mano resta un po' più bassa e staccata (davanti alle ciocche, scelta del 17/12).
+- **05 Un dettaglio** e **06 Ci penso**: vicine (in 06 le dita della v36 restano un po' più lontane dal mento).
+- In generale: la scheda ha volto sorridente e parlante, gonna più piena e simmetrica, capelli più voluminosi; la v36 ha volto a riposo (scelta del catalogo) e luce più scura.
