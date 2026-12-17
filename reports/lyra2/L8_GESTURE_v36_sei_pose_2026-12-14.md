@@ -90,18 +90,21 @@ Ricerca numerica nella pagina (capsule del braccio contro i capelli, distanza in
 | Gomito | sotto la spalla, chiuso (133°) | basso e avanti (127°), all'esterno delle ciocche |
 | Salita | il braccio attraversa le ciocche | gomito al fianco, mano ~26 cm davanti al petto (`G36_pensa2_via`), poi su verso il mento |
 | Posa: capelli (punti nelle capsule) | braccio 286 · avambraccio 168 · abito 18 | braccio 172 (parte vicino alla spalla, sotto le ciocche che cadono sulla spalla: inevitabile senza fisica dei capelli; R22 ne ha 55) · avambraccio 7 · mano 12 · **abito/busto 0** |
-| Salita e rientro | avambraccio fino a 209 | **avambraccio e mano 0** (campioni ogni 0,1 s); abito e busto 0 |
+| Salita e rientro | avambraccio fino a 209 | avambraccio e mano **0 fino all'ultimo decimo di secondo prima della posa** (4/4 a 0,1 s dall'arrivo, 4/12 alla partenza del rientro; campioni ogni 0,1 s); abito e busto 0 |
 | Mano | indice di lato al mento ~2 cm | dorso verso la camera, indice teso di lato al mento, punta a **~1,5 cm** dalla pelle (minimo misurato, anche con i movimenti di testa del catalogo); bocca libera |
 
 ✅ Clip di tre quarti (camera −35°, 5,2 s, senza voce): `reports/lyra2/video/L8_GESTURE_v36_ci_penso_v2_tre_quarti_2026-12-17.mp4` (scena `gesti_v36_pensa2_clip.json`); striscia di fotogrammi dal file `L8_GESTURE_v36_ci_penso_v2_striscia_2026-12-17.jpg` (salita davanti alle ciocche, posa, rientro in Presenza).
+✅ Passaggi visti a tutta immagine (tre quarti, salita 1,45–1,75 s e rientro 3,60–3,90 s): `L8_GESTURE_v36_ci_penso_v2_passaggi_2026-12-17.jpg`, avambraccio e mano sempre davanti alle ciocche.
+⚠️ Il **braccio** (tratto spalla–gomito) resta sotto le ciocche che cadono sulla spalla: davanti ci sono avambraccio e mano, non tutto il braccio.
+❓ Il PC rallenta registrando a 1080 px: per la fluidità vale il link dal vivo.
 ✅ Catalogo aggiornato: `gesti_v36_catalogo_v2.json` = catalogo 14/12 con 06 → v2 (tutto il resto identico).
 
 ### 6.2 R2 «Mi presento»: quando la mano arriva al petto
 - ✅ **Voce** (`scena02.wav`, inviluppo a 10 ms + timeline): «sono» 2,52 s scena · attacco di «Ly» **2,83 s** · vocale accentata «i» ~2,92–3,07 s · fine di «Lyra» ~3,38 s · «Sono un'attrice» 3,85 s.
 - ✅ **Lettore sul PC**: il tempo della scena è agganciato all'orologio dell'audio di Sara; con la latenza di uscita (48 ms) l'immagine sta sulla voce udita entro ~±15 ms. Lo scarto di ~0,15 s riguarda solo l'MP4. ❓ Latenza audio del Quest non misurata.
 - **Prova 14/12** (`scena02_r2_sig_presento`): mano ferma entro 1 cm a **2,70 s** (su «sono», ~0,13 s prima di «Ly»), ripartenza a 3,20 s (durante «-ra»).
-- **v2 17/12** (`scena02_r2_sig_presento_v2.json`, cambia solo la traccia corpo): entrata 2,33 s (moto visibile da ~2,40, nella pausa dopo «Ciao» e su «sono»), **mano ferma a 2,80–2,84 s = attacco di «Ly»**, tenuta per tutta la parola, rilascio 3,30 s (moto visibile da ~3,40, a parola finita), Presenza a 3,90 s.
-- ⚠️ Visto oggi di tre quarti: in posa l'**avambraccio di «Mi presento» passa sotto le ciocche del petto** (capsule: avambraccio 145, abito 19 in tenuta). Di fronte la mano resta davanti ai capelli e la cosa quasi non si vede; nel visore, girando attorno a Lyra, sì. Il «0 in posa» della tabella del 14/12 non è confermato da questa misura. Da decidere se correggerlo come per Ci penso.
+- **v2 17/12** (`scena02_r2_sig_presento_v2.json`, cambia solo la traccia corpo): (proposta) entrata 2,33 s (moto visibile da ~2,40, nella pausa dopo «Ciao» e su «sono»), **mano ferma a 2,80–2,84 s = attacco di «Ly»**, tenuta per tutta la parola, rilascio 3,30 s (moto visibile da ~3,40, a parola finita), Presenza a 3,90 s. Scostamento dalla scheda: rilascio 3,30 invece di 3,10 e Presenza a 3,90 invece di 3,85.
+- ⚠️ Visto oggi di tre quarti: in posa l'**avambraccio di «Mi presento» passa sotto le ciocche del petto** (capsule: avambraccio 145, abito 19 in tenuta). Di fronte la mano resta davanti ai capelli e la cosa quasi non si vede; nel visore, girando attorno a Lyra, sì. Il «0 in posa» della tabella del 14/12 non è confermato da questa misura. Controprova con gli ostacoli ricalcolati in R22 (`clearObstacles`), nel catalogo v2 in tenuta (1,5–2,1 s): avambraccio 151, mano 11, abito 21 (R22: 0) → dipende dal gesto, non dalla testa o dal busto della R2. Le capsule sono più larghe del braccio reale (il controllo sui vertici del 14/12 dava 2 mm con il corpetto). Da decidere se correggerlo come per Ci penso.
 
 ### 6.3 Link
 PC `http://localhost:5174/test-v33.html?scene=…` · Quest `https://192.168.0.23:5173/test-v33.html?scene=…` (indirizzo di rete cambiato: era 192.168.1.19), poi ▶ Play nel pannello VR:
