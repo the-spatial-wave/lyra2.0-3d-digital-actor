@@ -1,7 +1,7 @@
 # L8 — Gesture v36 · regia B: postura, gesto ed espressione insieme (17/12/2026)
 
 > Brief: «LYRA v36 — Dirigi insieme postura, gesto ed espressione». Punto di partenza: tavola comparativa del 17/12 (`L8_GESTURE_v36_confronto_scheda_2026-12-17.jpg`), scheda di produzione, catalogo v3.
-> **Verificato solo sul PC** (pagina di prova, http 5174, pannello Browser di Claude). Quest ❓ non provato.
+> Verificato sul PC (pagina di prova, http 5174, pannello Browser di Claude) e **provato dall'utente sul Quest il 17/12: APPROVATO** (FPS non riferiti).
 
 ## 1. File
 
@@ -64,10 +64,15 @@ PC (revisione artistica):
 - Catalogo B: `http://localhost:5174/test-v33.html?scene=gesti_v36b_regia_catalogo`
 - R2 v4 con Sara: `http://localhost:5174/test-v33.html?scene=scena02_r2_sig_presento_v4`
 
-Quest (❓ non provato): `https://192.168.0.23:5173/test-v33.html?scene=gesti_v36b_regia_catalogo` · `…?scene=scena02_r2_sig_presento_v4`
+Quest (provato dall'utente il 17/12): `https://192.168.0.23:5173/test-v33.html?scene=gesti_v36b_regia_catalogo` · `…?scene=scena02_r2_sig_presento_v4`
 
 ## 7. Da decidere
 
 1. Giudizio artistico sulle sei varianti e su Presenza B (il rig delle pose non comanda le clavicole: «spalle rilassate» = spalle a riposo, non abbassate).
 2. Se la R2 debba usare Presenza B (oggi R22).
 3. Se correggere l'interpolazione di testa/occhi nel lettore (migliora anche le scene approvate, ma le cambia).
+
+## 8. Esito (17/12/2026)
+
+✅ **Approvato dall'utente dopo la prova sul Quest**: catalogo regia B (Presenza B + cinque varianti `v36b_*`, preset `LYRA_v36b_*`) e R2 di prova v4 `scena02_r2_sig_presento_v4` così come sono (compresa l'inclinazione morbida a 11,15 s). FPS sul Quest non riferiti ❓.
+Restano aperti: R2 su Presenza B (oggi R22), correzione dell'interpolazione testa/occhi nel lettore, puntamento dei pulsanti 🎬 (oggi catalogo v3 / R2 v3), FPS sul Quest.
