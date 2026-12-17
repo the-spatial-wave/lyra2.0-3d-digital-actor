@@ -109,3 +109,21 @@ Ricerca numerica nella pagina (capsule del braccio contro i capelli, distanza in
 ### 6.3 Link
 PC `http://localhost:5174/test-v33.html?scene=…` · Quest `https://192.168.0.23:5173/test-v33.html?scene=…` (indirizzo di rete cambiato: era 192.168.1.19), poi ▶ Play nel pannello VR:
 `gesti_v36_catalogo_v2` · `scena02_r2_sig_presento_v2` · `gesti_v36_pensa2_clip`.
+
+### 6.4 R2 «Mi presento» v3: braccio destro davanti alle ciocche (17/12)
+Richiesta: gomito un po' più avanti, avambraccio davanti alle ciocche anche in tenuta; stessi tempi (arrivo su «Lyra», rilascio dopo il nome). Catalogo: resta `gesti_v36_catalogo_v2` con Ci penso v2.
+
+- **Posa** `G36_presento2` (solo aggiunta in `gesti.json`, backup `backup/gesti_pre_presento2_2026-12-17.json`): ricerca numerica con la mano tenuta come nell'originale (orientamento del palmo e direzione delle dita entro ~13°), scelta a vista fra tre varianti. Gomito ~4,5 cm più avanti (e ~6 cm più all'esterno, ~5 cm più alto), mano ~3,7 cm più staccata dallo sterno.
+- **Gesti** `v36_presento2` / `v36_presento2_rilascio`: stessa salita (`G36_presento_via`) e stessa discesa ad arco (`G36_presento_arco`) del 14/12, arrivo nella nuova posa.
+- **Scena** `scena02_r2_sig_presento_v3.json` = v2 con i nuovi gesti; tempi identici (entrata 2,33 · rilascio 3,30). v2 e prova 14/12 intatte.
+
+| Capsule (campioni ogni 20 ms, 2,30–4,00 s) | v2 (posa 14/12) | **v3** |
+|---|---|---|
+| Avambraccio ↔ capelli | fino a 145 in tenuta | **0 ovunque** |
+| Mano ↔ capelli | 8 | **0** |
+| Abito / busto | 19 / 6 | **0 / 0** |
+| Braccio (spalla–gomito) ↔ capelli | — | 56 in Presenza → max 146 in salita, 128 in tenuta (ciocche che cadono sulla spalla) |
+
+✅ Tempi (lettore, PC): mano entro 1 cm a 2,78 s, ferma a 2,82 s (attacco di «Ly» 2,83), tenuta fino a 3,38, moto di rientro visibile da ~3,42, Presenza a 3,88.
+✅ Clip di tre quarti con la voce di Sara: `reports/lyra2/video/L8_R2_mi_presento_v3_tre_quarti_2026-12-17.mp4` (480×852, 30 fps, 5,0 s; scena `scena02_r2_presento_v3_clip.json`). Il pannello del browser era nascosto e la registrazione dal vivo usciva a scatti (22 fotogrammi): la clip è stata **disegnata fotogramma per fotogramma** (posizioni del lettore a passi di 1/30 s) e montata con la voce (PyAV del `tools/venv_stt`, voce a 1,40 s come nella scena). Immagine e voce sono quindi esatte; **la bocca è ferma** (il lip-sync gira solo dal vivo). Striscia dal file: `L8_GESTURE_v36_R2_mi_presento_v3_tre_quarti_2026-12-17.jpg`.
+❓ Quest non provato. Link: `https://192.168.0.23:5173/test-v33.html?scene=scena02_r2_sig_presento_v3`.

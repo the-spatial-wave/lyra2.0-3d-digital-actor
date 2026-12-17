@@ -257,6 +257,20 @@
         "curl": 24
       },
       "nota": "rilascio v2: la mano scende davanti alle ciocche, dita che si aprono"
+    },
+    "G36_presento2": {
+      "base": "P01_B1_R22",
+      "r": {
+        "swing": 0,
+        "inward": 38,
+        "elbow": 97,
+        "roll": 27,
+        "twist": 95,
+        "wrist": 4,
+        "curl": 20,
+        "thumb": 12
+      },
+      "nota": "02 Mi presento v2 (17/12): gomito ~4,5 cm più avanti, avambraccio e mano DAVANTI alle ciocche anche in tenuta (capsule: avambraccio 0, mano 0, abito 0; prima 146/10/20); mano obliqua come G36_presento, ~3,7 cm più staccata dallo sterno. G36_presento intatta"
     }
   },
   "gesti": {
@@ -527,6 +541,45 @@
         "avanti": 0.5
       },
       "nota": "Ci penso v2: discesa davanti alle ciocche, ritorno a Presenza"
+    },
+    "v36_presento2": {
+      "durata": 0.6,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_via",
+          "spinta": 1.2
+        }
+      ],
+      "arrivo": "G36_presento2",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.04,
+        "polso": 0.08,
+        "dita": 0.12
+      },
+      "busto": {
+        "avanti": 1
+      },
+      "nota": "Mi presento v2 (17/12): stessa salita, arrivo davanti alle ciocche"
+    },
+    "v36_presento2_rilascio": {
+      "durata": 0.75,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36_presento_arco",
+          "spinta": 1.3
+        }
+      ],
+      "arrivo": "P01_B1_R22",
+      "sfasamento": {
+        "dita": 0,
+        "polso": 0.04,
+        "gomito": 0.06,
+        "spalla": 0.08
+      },
+      "nota": "Mi presento v2: stessa discesa ad arco (parte da G36_presento2)"
     }
   },
   "nota_v36": "14/12 Gesture Library v36 (scheda di produzione, pagina 1): pose e gesti con prefisso G36_ / nomi v36_*, aggiunti senza toccare le voci precedenti. Presenza = P01_B1_R22 (riuso integrale). thumbOp = opposizione del pollice (thumb1), nuovo parametro facoltativo di pose(). Destra/sinistra = di Lyra. Gesto = preparazione/entrata verso la posa (arrivo); il ritorno a Presenza è un secondo gesto *_rilascio. Durate da adattare alla voce (dur nella scena)."

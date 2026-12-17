@@ -1,0 +1,148 @@
+{
+  "nome": "R2 «Mi presento» v3 · clip di tre quarti con voce (17/12)",
+  "versione": 1,
+  "riferimento": "clip di verifica di scena02_r2_sig_presento_v3.json: stesse tracce fino a 5,0 s (voce, corpo, testa, occhi); solo la camera è di tre quarti (az −35°) e ferma.",
+  "durata": 5.0,
+  "formato": "9:16",
+  "modello": "v36",
+  "capelli": "v52",
+  "acconciatura": "v1_ok_rifinito",
+  "luce": "v41",
+  "voce": {
+    "bocca": "M",
+    "vita": "sobria"
+  },
+  "confronto": null,
+  "uscita": "ultima",
+  "nota": "Tempi dalla timeline effettiva di Sara (public/l7a/scene/scena02.timeline.json, 11,39 s) con il parlato che parte a 1,40 s: istante scena = 1,40 + istante audio. Voce udibile: Ciao 1,45–1,98 · sono Lyra 2,53–3,40 (Lyra 2,84) · Sono un'attrice digitale 3,85–5,66 · Mi piacciono … frase 6,21–10,52 (scene 6,98, uno 7,94, sguardo 8,13) · Facciamo una prova? 11,27–12,50. Testa: annuisce + = mento giù, gira + = verso la destra di Lyra, incl + = verso la spalla sinistra; chiave assente = 0. Occhi: oriz + = verso la destra di Lyra, vert + = su (scarto dalla camera, gradi). Durante le battute la bocca è del lip-sync (Mista) e della vita nel parlato (Sobria); il volto della scena resta 'riposo'. Ripresa 2: identica al provino 1 (voce, camera, testa, occhi) tranne il sorriso finale e la durata (14,3 s). Variante Signature (12/12): uguale alla ripresa 2 tranne modello v36 e preset LYRA_Signature_Smile. PROVA 14/12 (scheda di produzione, pagina 2): R22 fino a 2,25 s; nella pausa dopo «Ciao» la mano destra sale; dita davanti allo sterno su «Lyra» a 2,84 s (parola «Lyra» nella timeline di Sara: 1,443 s audio + 1,40 = 2,843 s); da 3,10 s discesa ad arco davanti alla gonna, in R22 a 3,85 s (prima di «Sono un'attrice», 3,82 s scena). · v2 (17/12): misurato nel lettore sul PC (tempo della scena agganciato all'audio, latenza di uscita 48 ms): nella prova 14/12 la mano era ferma a 2,72–2,76 («sono») e ripartiva a 3,20 (durante «-ra»); v2 entra 0,08 s più tardi e rilascia a 3,30.",
+  "tracce": {
+    "parlato": [
+      {
+        "t": 1.4,
+        "clip": "scene:scena02",
+        "nota": "copione approvato, Sara locale (Kokoro if_sara, tempi del motore + correzioni misurate, pause di regia)"
+      }
+    ],
+    "camera": [
+      {
+        "t": 0,
+        "dur": 0,
+        "az": -35,
+        "dist": 1.5,
+        "h": 1.52,
+        "look": 1.4,
+        "fov": 40,
+        "nota": "tre quarti dal lato destro di Lyra, mezza figura, ferma"
+      }
+    ],
+    "corpo": [
+      {
+        "t": 0,
+        "dur": 0,
+        "posa": "P01_B1_R22",
+        "nota": "01 Presenza (R22) ferma fino a 2,25 s"
+      },
+      {
+        "t": 2.33,
+        "dur": 0.59,
+        "gesto": "v36_presento2",
+        "nota": "02 Mi presento v2: parte nella pausa dopo «Ciao» (moto visibile da ~2,38), mano ferma al petto a 2,80–2,84 = attacco di «Ly» (2,83), accento «i» 2,92"
+      },
+      {
+        "t": 3.3,
+        "dur": 0.6,
+        "gesto": "v36_presento2_rilascio",
+        "nota": "rilascio v2: parte a fine «Lyra» (voce fino a ~3,38), in Presenza a 3,90, sull'inizio di «Sono un'attrice» (3,85)"
+      }
+    ],
+    "espressioni": [
+      {
+        "t": 0,
+        "dur": 0,
+        "ricetta": "riposo",
+        "nota": "volto a riposo; la bocca durante le battute è del lip-sync"
+      },
+      {
+        "t": 12.55,
+        "dur": 0.7,
+        "ease": "morbida",
+        "preset": "LYRA_Signature_Smile_70",
+        "k": 1,
+        "nota": "S2: sorriso E + LYRA_Signature_Smile_Corrective 0,70 (scelta 12/12), a voce finita (12,55), completo a 13,25; il correttivo sale insieme al sorriso e torna a 0 a riposo"
+      }
+    ],
+    "testa": [
+      {
+        "t": 0,
+        "dur": 0,
+        "gira": 6,
+        "annuisce": 1,
+        "nota": "testa appena girata verso lo sguardo fuori asse"
+      },
+      {
+        "t": 0.75,
+        "dur": 0.6,
+        "ease": "morbida",
+        "nota": "la testa segue gli occhi verso l'obiettivo"
+      },
+      {
+        "t": 2.8,
+        "dur": 0.22,
+        "ease": "morbida",
+        "annuisce": 5,
+        "nota": "piccolo cenno sul nome «Lyra»"
+      },
+      {
+        "t": 3.05,
+        "dur": 0.35,
+        "ease": "morbida",
+        "nota": "ritorno dal cenno"
+      },
+      {
+        "t": 11.15,
+        "dur": 0.5,
+        "ease": "morbida",
+        "incl": 4,
+        "annuisce": 2,
+        "nota": "«Facciamo una prova?» intenzione complice: testa appena inclinata, mento un filo giù"
+      }
+    ],
+    "occhi": [
+      {
+        "t": 0,
+        "dur": 0,
+        "tipo": "sguardo",
+        "camera": true,
+        "oriz": 12,
+        "vert": -3,
+        "nota": "appena fuori asse"
+      },
+      {
+        "t": 0.6,
+        "dur": 0.35,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "incontra l'obiettivo prima di «Ciao»"
+      },
+      {
+        "t": 6.75,
+        "dur": 0.3,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "oriz": -9,
+        "vert": 3,
+        "nota": "su «le scene» sposta appena lo sguardo"
+      },
+      {
+        "t": 7.85,
+        "dur": 0.28,
+        "ease": "morbida",
+        "tipo": "sguardo",
+        "camera": true,
+        "nota": "torna in obiettivo su «uno sguardo» (in camera a 8,13)"
+      }
+    ]
+  }
+}
