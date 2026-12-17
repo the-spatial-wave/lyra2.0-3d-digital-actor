@@ -127,3 +127,9 @@ Richiesta: gomito un po' più avanti, avambraccio davanti alle ciocche anche in 
 ✅ Tempi (lettore, PC): mano entro 1 cm a 2,78 s, ferma a 2,82 s (attacco di «Ly» 2,83), tenuta fino a 3,38, moto di rientro visibile da ~3,42, Presenza a 3,88.
 ✅ Clip di tre quarti con la voce di Sara: `reports/lyra2/video/L8_R2_mi_presento_v3_tre_quarti_2026-12-17.mp4` (480×852, 30 fps, 5,0 s; scena `scena02_r2_presento_v3_clip.json`). Il pannello del browser era nascosto e la registrazione dal vivo usciva a scatti (22 fotogrammi): la clip è stata **disegnata fotogramma per fotogramma** (posizioni del lettore a passi di 1/30 s) e montata con la voce (PyAV del `tools/venv_stt`, voce a 1,40 s come nella scena). Immagine e voce sono quindi esatte; **la bocca è ferma** (il lip-sync gira solo dal vivo). Striscia dal file: `L8_GESTURE_v36_R2_mi_presento_v3_tre_quarti_2026-12-17.jpg`.
 ❓ Quest non provato. Link: `https://192.168.0.23:5173/test-v33.html?scene=scena02_r2_sig_presento_v3`.
+
+### 6.5 Catalogo v3 e pulsanti (17/12)
+- `gesti_v36_catalogo_v3.json` = catalogo v2 con 02 Mi presento → `v36_presento2` / `_rilascio` (stessi tempi). v1 e v2 intatti.
+- ✅ Collisioni su tutto il catalogo v3 (36,7 s, campioni ogni 0,05 s, entrambe le braccia; escluso il tratto spalla–gomito sotto le ciocche della spalla): **0 per 02–05** (frontale e tre quarti); solo 06 Ci penso in tenuta avambraccio 10 · mano 13 (ciocche accanto alla guancia); abito e busto **0 ovunque**.
+- Pulsanti PC (`src/test-v33.jsx`, backup `backup/test-v33_pre_pulsanti_v3_2026-12-17.jsx`, pannello VR non toccato): **🎬 Gesti v36 → `gesti_v36_catalogo_v3`**, **🎬 R2 · Mi presento → `scena02_r2_sig_presento_v3`** ✅ verificati (aprono le scene giuste, console senza errori). Le versioni 14/12 restano con `?scene=gesti_v36_catalogo` / `?scene=scena02_r2_sig_presento`.
+- Quest: `https://192.168.0.23:5173/test-v33.html?scene=gesti_v36_catalogo_v3` · `…?scene=scena02_r2_sig_presento_v3` ❓ da provare.
