@@ -24,6 +24,10 @@ export default function staticPresets() {
         fs.writeFileSync(path.join(dst, '_elenco.json'), JSON.stringify({ names: names.map((f) => f.slice(0, -5)) }));
       }
       for (const f of fs.readdirSync(outDir)) if (f.endsWith('.glb') && !SITE_GLB.includes(f)) fs.rmSync(path.join(outDir, f));
+      // 18/12: nel sito online la home (/) è la pagina delle riprese v36; il vecchio viewer v32 resta su /viewer-v32.
+      // Solo nella build: in sviluppo index.html resta il viewer ufficiale e test-v33.html la pagina di prova.
+      fs.renameSync(path.join(outDir, 'index.html'), path.join(outDir, 'viewer-v32.html'));
+      fs.copyFileSync(path.join(outDir, 'test-v33.html'), path.join(outDir, 'index.html'));
     },
   };
 }
