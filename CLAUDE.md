@@ -85,7 +85,7 @@ Lyra è il personaggio digitale principale di **XR Reset**, **Lyra Hub** e **Lyr
 | Impostazioni DAZ Importer | `Documents\DAZ Importer\import_daz_settings.json` (scale 0.01, `skinMethod: IRAY`, `useHighDef: false`). **Da non modificare senza approvazione** |
 | Blender MCP | Funzionante. `get_addon_status` restituisce un errore (`No module named 'blender_mcp.config'`). **Non toccare la configurazione MCP** |
 | Disco C: | ~355 GB liberi ✅ |
-| Versionamento | **Repository Git locale dal 2026-12-12** (branch `main`, nessun remote, GLB/.blend/video esclusi): vedi `docs/GIT_E_BACKUP.md`. 💡 Remote GitHub + LFS da decidere |
+| Versionamento | **Repository Git dal 2026-12-12**, remote **pubblico** dal 2026-12-18: `github.com/the-spatial-wave/lyra2.0-3d-digital-actor` (branch `main`; .blend/video e GLB storici esclusi, versionati solo i GLB del sito). **Sito Vercel** `lyra2-3d-digital-actor.vercel.app` (deploy automatico a ogni push su `main`): vedi `docs/GIT_E_BACKUP.md`. ⚠️ Ogni push è pubblico |
 
 **Hardware e stabilità** (dalla guida Notion del 19–20/11, ✅ documentato): GPU **NVIDIA GTX 1650 Max-Q**, CPU i5-11400H, **8 GB di RAM**.
 - Crash già osservati con **Vulkan** e con il **viewport EEVEE** (Material Preview) su capelli pesanti.
