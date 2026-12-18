@@ -3,12 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lyra 2.0 — prova GLB v33 (catena ossa)</title>
+    <title>Lyra 2.0 — attrice digitale (v36)</title>
     <style>
       html, body, #root { margin: 0; height: 100%; background: #111; color: #eee; font: 13px system-ui, sans-serif; }
-      #panel { position: absolute; top: 8px; left: 8px; width: 270px; background: rgba(0,0,0,.7); padding: 10px; border-radius: 8px; z-index: 10; }
-      #panel button { margin: 3px 3px 3px 0; padding: 5px 8px; }
+      body { overflow: hidden; }
+      /* 18/12 (sito pubblico): pannello accanto a Lyra, mai sopra. Desktop = barra laterale; cellulare = metà inferiore. */
+      #root { display: flex; flex-direction: row; }
+      #root > div:not(#panel) { flex: 1 1 0; min-width: 0; min-height: 0; width: 100%; }
+      #panel { order: 0; flex: 0 0 310px; box-sizing: border-box; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+        background: #14181e; border-right: 1px solid #26313c; padding: 0 10px 12px; z-index: 10; }
+      #panel .head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 10px 0 8px; background: #14181e; border-bottom: 1px solid #26313c; margin-bottom: 6px; }
+      #panel .head b { font-size: 15px; white-space: nowrap; }
+      #panel .head .sub { color: #8aa; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      #panel .head .sp { flex: 1; }
+      #panel .head button { margin: 0; }
+      #panel .head .vr { background: #0a6; color: #fff; border: 0; font-weight: bold; white-space: nowrap; }
+      #panel button { margin: 3px 4px 3px 0; padding: 6px 10px; border-radius: 6px; border: 1px solid #3a4654; background: #232b35; color: #eef; font: inherit; cursor: pointer; }
+      #panel button:hover { background: #2e3a47; }
+      #panel .row { margin: 8px 0 2px; }
+      #panel .row .lbl { color: #7ff; font-weight: bold; font-size: 12px; margin-bottom: 2px; }
+      #panel .btns { display: flex; flex-wrap: wrap; }
+      #panel .ctl { margin-top: 2px; }
+      #panel .status { color: #7ff; font-size: 12px; margin: 2px 0 4px; }
+      #panel .hint { font-size: 11px; color: #8a96a3; margin: 6px 0; }
+      #panel details { margin-top: 10px; }
+      #panel details > summary { cursor: pointer; color: #7ff; padding: 4px 0; }
+      #panel.closed { position: absolute; top: 8px; left: 8px; height: auto; width: auto; overflow: visible; padding: 0 8px; border: 1px solid #26313c; border-radius: 8px; background: rgba(20,24,30,.85); }
+      #panel.closed .head { border: 0; margin: 0; padding: 6px 0; background: transparent; }
+      #panel.closed .body, #panel.closed .head .sub { display: none; }
       #info { white-space: pre; font: 12px ui-monospace, monospace; margin-top: 6px; }
+      @media (min-width: 761px) {
+        body.panel-open #scene-bar { left: 320px !important; flex-wrap: wrap; }
+        body.panel-open #scene-bar #sc-sl { width: auto !important; flex: 1 1 140px; }
+      }
+      @media (max-width: 760px) {
+        #root { flex-direction: column; }
+        #panel { order: 1; flex: 0 0 auto; height: auto; max-height: 46vh; width: 100%; border-right: 0; border-top: 1px solid #26313c; font-size: 14px; }
+        #panel button { padding: 9px 12px; }
+        #panel.closed { position: static; flex: 0 0 auto; width: 100%; border-radius: 0; border: 0; border-top: 1px solid #26313c; }
+        #panel { padding-bottom: 64px; }
+        #panel.closed { padding-bottom: 0; }
+        #scene-bar { left: 6px !important; right: 6px !important; bottom: 6px !important; flex-wrap: nowrap; gap: 4px !important; }
+        #scene-bar b, #scene-bar label, #scene-bar #sc-rl, #scene-bar #sc-ab { display: none; }
+        #scene-bar #sc-sl { width: auto !important; flex: 1 1 80px; min-width: 0; }
+        #scene-bar button { padding: 6px 10px; }
+        body:not(.panel-open) #scene-bar { bottom: 56px !important; }
+      }
     </style>
   </head>
   <body>

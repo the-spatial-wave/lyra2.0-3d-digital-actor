@@ -495,11 +495,7 @@ initScenePlayer({
   speechT: (id) => (speechState.active && speechState.id === id && speechState.freezeT == null ? speechState.t : null),
   silence: () => { stopSpeech(); stopLip(); state.speech = null; recSilence(); },
   stop: () => setLife('off'),
-  frame: (on) => {   // inquadratura verticale 9:16 (solo PC): si restringe il contenitore del canvas, R3F aggiorna dimensioni e aspetto
-    const wrap = window.__glr?.domElement?.parentElement?.parentElement; if (!wrap) return;
-    if (on && !window.__glr.xr.isPresenting) { const w = Math.round(innerHeight * 9 / 16); Object.assign(wrap.style, { width: w + 'px', marginLeft: Math.round((innerWidth - w) / 2) + 'px' }); }
-    else Object.assign(wrap.style, { width: '100%', marginLeft: '' });
-  },
+  frame: frameCanvas,
 });
 // L8 Expression Editor (EE-1): sorgenti = COPIE delle ricette esistenti (E0–E7 di App.jsx, sorrisi P01 con il correttivo v34)
 initExprEditor({
@@ -943,7 +939,7 @@ function Lyra({ which }) {
     window.__t33.faceCam = (on, dx = -0.09) => {   // dx: spostamento laterale del punto inquadrato (EE-1: volto nella zona libera a sinistra dell'editor)
       const p = head ? wpos(head) : new THREE.Vector3(0, 1.62, -1.8);
       const tgt = on ? p.clone().add(new THREE.Vector3(dx, 0.02, 0)) : new THREE.Vector3(0, 1.0, -1.8);
-      camera.position.copy(on ? tgt.clone().add(new THREE.Vector3(0, 0, 0.55)) : new THREE.Vector3(0, 1.2, 0.6));
+      camera.position.copy(on ? tgt.clone().add(new THREE.Vector3(0, 0, 0.55)) : new THREE.Vector3(0, 1.15, 1.0));
       if (controls) { controls.target.copy(tgt); controls.update(); } else camera.lookAt(tgt);
     };
     // L7-A: mosaico varianti vocali (fermo immagine, render fuori schermo 1200x900, ritaglio della bocca)
@@ -1149,29 +1145,59 @@ function MicPanel({ btn }) {
   </div>;
 }
 
+// 18/12: pannello aperto/chiuso (ricordato nel browser; predefinito aperto)
+const panelOpen = () => { try { return localStorage.getItem('lyra_panel') !== '0'; } catch { return true; } };
+// inquadratura verticale 9:16 (solo PC): si restringe il contenitore del canvas, R3F aggiorna dimensioni e aspetto.
+// 18/12: centrata nello spazio libero accanto al pannello (barra laterale su desktop, pannello sotto sul cellulare)
+function frameCanvas(on) {
+  const wrap = window.__glr?.domElement?.parentElement?.parentElement; if (!wrap) return;
+  const root = wrap.parentElement, panel = document.getElementById('panel');
+  const side = panel && getComputedStyle(root).flexDirection === 'row' && getComputedStyle(panel).position !== 'absolute';
+  const availW = root.clientWidth - (side ? panel.offsetWidth : 0);
+  const column = getComputedStyle(root).flexDirection === 'column';   // cellulare: lo schermo è già verticale, niente 9:16
+  if (on && !column && !window.__glr.xr.isPresenting) {
+    const w = Math.min(availW, Math.round(wrap.clientHeight * 9 / 16));
+    Object.assign(wrap.style, { flex: `0 0 ${w}px`, width: w + 'px', marginLeft: Math.round((availW - w) / 2) + 'px' });
+  } else Object.assign(wrap.style, { flex: '', width: '', marginLeft: '' });
+}
+const reframe = () => frameCanvas(SCENE.on && SCENE.frame916);
+if (typeof window !== 'undefined') window.addEventListener('resize', () => setTimeout(reframe, 50));
+
 function Panel() {
   const [, force] = useState(0);
   useEffect(() => { const id = setInterval(() => force((x) => x + 1), 500); return () => clearInterval(id); }, []);
   const T = () => window.__t33;
   const btn = (label, fn, on = false, title) => <button title={title} style={on ? { outline: '2px solid #7ff' } : undefined} onClick={() => { fn(); force((x) => x + 1); }}>{label}</button>;
   const H = ({ children }) => <div style={{ margin: '10px 0 3px', color: '#7ff', fontWeight: 'bold' }}>{children}</div>;
-  return <div id="panel">
-    <b>Lyra 2.0 — riprese {state.model}</b> ({lightTag()})
-    <div style={{ margin: '4px 0 8px', padding: 6, border: '1px solid #7ff', borderRadius: 6 }}>
-      <div>Scene: {RIP_SCENES.map(([n, l]) => <span key={n}>{btn(l, () => ripSelect(n), SCENE.on && SCENE.name === n)}</span>)}
-        {' '}{btn(ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing)}{btn('⏮ Riparti', ripRestart)}{btn('✕ Chiudi scena', closeScene)}
-        <span style={{ color: '#7ff' }}> {ripStatus()}</span></div>
-      <div>Espressioni: {RIP_EXPR.map(([k, l]) => <span key={k}>{btn(l, () => ripExpr(k), ripExprOn(k))}</span>)}</div>
-      <div>Pose: {RIP_POSES.map(([p, l]) => <span key={l}>{btn(l, () => ripPose(p), !SCENE.on && RIP.pose === p)}</span>)}
-        <span style={{ fontSize: 11, color: '#999' }}> · espressioni e pose si provano a scena chiusa</span></div>
-      <div>Strumenti: {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
+  // 18/12 (sito pubblico, cellulare): barra laterale su desktop, metà inferiore sul cellulare, richiudibile (stato in localStorage)
+  const toggle = () => { const v = !panelOpen(); try { localStorage.setItem('lyra_panel', v ? '1' : '0'); } catch {} force((x) => x + 1); setTimeout(reframe, 50); };
+  if (typeof document !== 'undefined') document.body.classList.toggle('panel-open', panelOpen());   // la barra della scena si sposta accanto al pannello
+  const row = (label, children) => <div className="row"><div className="lbl">{label}</div><div className="btns">{children}</div></div>;
+  return <div id="panel" className={panelOpen() ? 'open' : 'closed'}>
+    <div className="head">
+      <b>Lyra 2.0</b> <span className="sub" title={lightTag()}>{lightTag()}</span>
+      <span className="sp" />
+      {VR && <button className="vr" onClick={() => store.enterVR()} title="entra nella scena con il visore (Quest)">🥽 VR</button>}
+      <button className="tog" onClick={toggle} title={panelOpen() ? 'nascondi i comandi' : 'mostra i comandi'}>{panelOpen() ? '✕' : '☰ Comandi'}</button>
+    </div>
+    <div className="body">
+      {row('Scene', <>{RIP_SCENES.map(([n, l]) => <span key={n}>{btn(l, () => ripSelect(n), SCENE.on && SCENE.name === n)}</span>)}</>)}
+      <div className="btns ctl">{btn(ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing)}{btn('⏮ Riparti', ripRestart)}{btn('✕ Chiudi', closeScene)}</div>
+      <div className="status">{ripStatus()}</div>
+      {row('Espressioni', <>{RIP_EXPR.map(([k, l]) => <span key={k}>{btn(l, () => ripExpr(k), ripExprOn(k))}</span>)}</>)}
+      {row('Pose', <>{RIP_POSES.map(([p, l]) => <span key={l}>{btn(l, () => ripPose(p), !SCENE.on && RIP.pose === p)}</span>)}</>)}
+      <div className="hint">Espressioni e pose si provano a scena chiusa. Trascina per ruotare, rotellina o due dita per lo zoom.</div>
+      <details className="sec"><summary>🛠 Strumenti di produzione</summary>
+      <div className="btns">
+      {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
         {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36b_regia_catalogo_saccadi'); }, SCENE.on && SCENE.name === 'gesti_v36b_regia_catalogo_saccadi', 'REGIA B con sguardi rapidi (saccadi 0,08 s, approvate 18/12; senza saccadi con ?scene=gesti_v36b_regia_catalogo, catalogo v3 con ?scene=gesti_v36_catalogo_v3): Presenza B + cinque gesti v36b con sguardo, testa e volto, frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
         {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento_v6'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento_v6', 'R2 v6 = v5 su Presenza B + sguardi rapidi (saccadi 0,08 s), approvata 18/12 (v5 con ?scene=scena02_r2_sig_presento_v5, v4 con ?scene=scena02_r2_sig_presento_v4): copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
         {btn('⏺ Esporta video', () => exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'registra la scena aperta dall’inizio alla fine (9:16, voce Sara)')}
         {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
-        {VR && <button onClick={() => store.enterVR()} style={{ marginLeft: 8, fontWeight: 'bold' }}>Entra in VR</button>}
-        <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} /></div>
-    </div>
+        <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
+      </div>
+      <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>
+      </details>
     <details><summary style={{ cursor: 'pointer', color: '#7ff' }}>🗄 Archivio: modelli, scene, provini e strumenti precedenti (i GLB storici si caricano solo quando li scegli)</summary>
     <div style={{ fontSize: 12, margin: '4px 0' }}>Link diretti: {[['v32', '?glb=v32'], ['v33', '?glb=v33'], ['v34', '?glb=v34' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35b', '?glb=v35b' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'],
       ['SCENA 01', '?glb=v34&light=v41&scene=scena01'], ['SCENA 02 provino 1', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02'], ['SCENA 02 R2', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_r2'],
@@ -1259,6 +1285,7 @@ function Panel() {
     </details>
     <div id="info">{state.info}</div>
     </details>
+    </div>
   </div>;
 }
 
@@ -1451,7 +1478,7 @@ function Scene() {
 
 createRoot(document.getElementById('root')).render(<StrictMode>
   <Panel />
-  <Canvas camera={{ position: [0, 1.2, 0.6], fov: 40 }} gl={{ antialias: true }}>
+  <Canvas camera={{ position: [0, 1.15, 1.0], fov: 40 }} gl={{ antialias: true }}>
     {VR ? <XR store={store}><Scene /></XR> : <Scene />}
   </Canvas>
 </StrictMode>);
