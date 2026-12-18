@@ -52,3 +52,7 @@
 
 
 Video sorgente non archiviati qui: `Desktop\VARIEEE\20…29-com.oculus.vrshell-*.mp4` (29/11–05/12), riferimenti dell'utente `references/moodboard/video/lyra2_ref_video1…5.mp4`.
+
+## 18/12/2026 — Saccadi, sito pubblico, pannello di produzione
+
+- Nessuna nuova immagine: voce testuale nel Making of su Notion (saccadi, sito online, menu a tendina). Da raccogliere: screenshot del sito su cellulare/desktop e registrazione della scelta di un gesto.

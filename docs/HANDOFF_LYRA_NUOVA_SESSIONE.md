@@ -1,5 +1,8 @@
 # Lyra 2.0 — Handoff per una nuova sessione (aggiornato il 2026-12-05)
 
+> ## ▶ AGGIORNAMENTO 18/12 — sito pubblico, pannello e menu a tendina
+> **Ripartenza: `docs/PROMPT_RIPARTENZA_LYRA_PRODUZIONE_2026-12-18.md`** (supera il prompt Gesture del 17/12). Regia B, R2 v6 e saccadi approvate sul Quest; FPS misurati. Repository **pubblico** `github.com/the-spatial-wave/lyra2.0-3d-digital-actor` + sito **https://lyra2-3d-digital-actor.vercel.app** (home v36, deploy a ogni push). Camera senza inquadrature dal basso, pannello responsive (desktop/cellulare), editor sul cellulare, Espressioni/Pose/Gesti a tendina con la regia B. Report `reports/lyra2/L8_sito_pubblico_pannello_2026-12-18.md`. **In attesa di scelta**: scheda di produzione (P1/P2) o archivio a parte (P3), proposta `docs/L8_SCHEDA_PRODUZIONE_proposta_2026-12-18.md`.
+
 > ## ▶ AGGIORNAMENTO 14/12 — sei pose della scheda realizzate (PC)
 > Repertorio v36 in `public/scene/gesti.json` (pose `G36_*`, gesti `v36_*`, solo aggiunte; nuovo parametro `thumbOp` del pollice), catalogo `gesti_v36_catalogo.json`, copia di prova `scena02_r2_sig_presento.json` («Mi presento» su «Lyra» a 2,84 s; R2 Signature originale intatta), pulsanti PC 🎬 Gesti v36 / 🎬 R2 · Mi presento. Tavole e video: report `reports/lyra2/L8_GESTURE_v36_sei_pose_2026-12-14.md`. **Da approvare artisticamente; Quest non provato; pannello VR non toccato.** Sessione chiusa il 14/12 con «per adesso va bene» dell'utente (giudizio provvisorio, nessuna approvazione formale). Corretto anche l'esportatore video (voce ~1,4 s in anticipo nei vecchi MP4). Ripartenza: `docs/PROMPT_RIPARTENZA_LYRA_GESTURE_2026-12-12.md` § Aggiornamento 14/12.
 >
