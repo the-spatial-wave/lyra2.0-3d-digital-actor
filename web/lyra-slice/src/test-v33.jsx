@@ -504,9 +504,8 @@ initExprEditor({
     const fix = (k) => ({ ...SMILES[k], ...(state.model === 'v34' && V34_SMILE_FIX[k] != null ? { LYRA_V3_sorriso_angoli: V34_SMILE_FIX[k] } : {}) });
     return { ...EXPRESSIONS, 'riposo (P01)': fix('riposo'), 'Sorriso D (d_denti)': fix('d_denti'), 'Sorriso E (d_denti2)': fix('d_denti2'), 'E-occhi (e_occhi)': fix('e_occhi') };
   },
-  // volto centrato nella parte della finestra non coperta dall'editor (380 px a destra), a 0,55 m
-  faceCam: (on) => { const c = window.__t33?.camera, W = innerWidth, h = c ? 2 * 0.55 * Math.tan(THREE.MathUtils.degToRad(c.fov / 2)) : 0.4;
-    window.__t33?.faceCam?.(on, on ? (190 / W) * h * (W / innerHeight) : undefined); },
+  // volto a 0,55 m, centrato: dal 18/12 l'editor non copre più il canvas (Lyra si restringe accanto all'editor, o sopra sul cellulare)
+  faceCam: (on) => window.__t33?.faceCam?.(on),
   // all'apertura: niente parlato, cicli o sorrisi P01 in corso (altrimenti in contesto si sommerebbero due espressioni)
   onOpen: () => { speakStop(); window.__p01f?.reset(); setTimeout(() => ED.on && document.getElementById('ed-face')?.click(), 50); },
   onMode: () => { speakStop(); window.__p01f?.reset(); },
@@ -936,7 +935,7 @@ function Lyra({ which }) {
   useEffect(() => {   // L7-A: inquadratura del volto (solo camera, nessuna posa)
     const head = scene.getObjectByName('head');
     window.__t33.controls = controls;   // HE-1: viste della testa
-    window.__t33.faceCam = (on, dx = -0.09) => {   // dx: spostamento laterale del punto inquadrato (EE-1: volto nella zona libera a sinistra dell'editor)
+    window.__t33.faceCam = (on, dx = 0) => {   // 18/12: volto al centro (con un editor aperto Lyra ha già il suo spazio, accanto o sopra; prima dx −0,09)   // dx: spostamento laterale del punto inquadrato (EE-1: volto nella zona libera a sinistra dell'editor)
       const p = head ? wpos(head) : new THREE.Vector3(0, 1.62, -1.8);
       const tgt = on ? p.clone().add(new THREE.Vector3(dx, 0.02, 0)) : new THREE.Vector3(0, 1.0, -1.8);
       camera.position.copy(on ? tgt.clone().add(new THREE.Vector3(0, 0, 0.55)) : new THREE.Vector3(0, 1.15, 1.0));
@@ -1153,7 +1152,7 @@ function frameCanvas(on) {
   const wrap = window.__glr?.domElement?.parentElement?.parentElement; if (!wrap) return;
   const root = wrap.parentElement, panel = document.getElementById('panel');
   const side = panel && getComputedStyle(root).flexDirection === 'row' && getComputedStyle(panel).position !== 'absolute';
-  const availW = root.clientWidth - (side ? panel.offsetWidth : 0);
+  const cs = getComputedStyle(root), availW = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (side ? panel.offsetWidth : 0);
   const column = getComputedStyle(root).flexDirection === 'column';   // cellulare: lo schermo è già verticale, niente 9:16
   if (on && !column && !window.__glr.xr.isPresenting) {
     const w = Math.min(availW, Math.round(wrap.clientHeight * 9 / 16));
@@ -1171,7 +1170,8 @@ function Panel() {
   const H = ({ children }) => <div style={{ margin: '10px 0 3px', color: '#7ff', fontWeight: 'bold' }}>{children}</div>;
   // 18/12 (sito pubblico, cellulare): barra laterale su desktop, metà inferiore sul cellulare, richiudibile (stato in localStorage)
   const toggle = () => { const v = !panelOpen(); try { localStorage.setItem('lyra_panel', v ? '1' : '0'); } catch {} force((x) => x + 1); setTimeout(reframe, 50); };
-  if (typeof document !== 'undefined') document.body.classList.toggle('panel-open', panelOpen());   // la barra della scena si sposta accanto al pannello
+  if (typeof document !== 'undefined') document.body.classList.toggle('panel-open', panelOpen());
+  if (typeof document !== 'undefined') document.body.classList.toggle('ed-open', !!(ED.on || HE.on));   // cellulare: editor nella metà inferiore, Lyra sopra   // la barra della scena si sposta accanto al pannello
   const row = (label, children) => <div className="row"><div className="lbl">{label}</div><div className="btns">{children}</div></div>;
   return <div id="panel" className={panelOpen() ? 'open' : 'closed'}>
     <div className="head">

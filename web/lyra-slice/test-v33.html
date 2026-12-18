@@ -27,14 +27,22 @@
       #panel .status { color: #7ff; font-size: 12px; margin: 2px 0 4px; }
       #panel .hint { font-size: 11px; color: #8a96a3; margin: 6px 0; }
       #panel details { margin-top: 10px; }
+      #panel a { color: #7cf; } #panel a:visited { color: #b9f; }
       #panel details > summary { cursor: pointer; color: #7ff; padding: 4px 0; }
       #panel.closed { position: absolute; top: 8px; left: 8px; height: auto; width: auto; overflow: visible; padding: 0 8px; border: 1px solid #26313c; border-radius: 8px; background: rgba(20,24,30,.85); }
       #panel.closed .head { border: 0; margin: 0; padding: 6px 0; background: transparent; }
       #panel.closed .body, #panel.closed .head .sub { display: none; }
       #info { white-space: pre; font: 12px ui-monospace, monospace; margin-top: 6px; }
       @media (min-width: 761px) {
+        /* editor aperto (a destra, 380 px): Lyra si restringe fra pannello ed editor; sotto 1100 px il pannello si nasconde */
+        body.ed-open #root { box-sizing: border-box; padding-right: 380px; }
+        body.ed-open #scene-bar { right: 390px !important; }
         body.panel-open #scene-bar { left: 320px !important; flex-wrap: wrap; }
         body.panel-open #scene-bar #sc-sl { width: auto !important; flex: 1 1 140px; }
+      }
+      @media (min-width: 761px) and (max-width: 1100px) {
+        body.ed-open #panel { display: none !important; }
+        body.ed-open #scene-bar { left: 10px !important; }
       }
       @media (max-width: 760px) {
         #root { flex-direction: column; }
@@ -48,6 +56,13 @@
         #scene-bar #sc-sl { width: auto !important; flex: 1 1 80px; min-width: 0; }
         #scene-bar button { padding: 6px 10px; }
         body:not(.panel-open) #scene-bar { bottom: 56px !important; }
+        /* editor (Expression / Hair) sul cellulare: metà inferiore dello schermo, Lyra visibile nella metà superiore */
+        body.ed-open #root { height: 50vh; }
+        body.ed-open #panel { display: none !important; }
+        body.ed-open #ed, body.ed-open #he { top: auto !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 50vh !important;
+          border-top: 1px solid #26313c; font-size: 13px !important; padding-bottom: 24px !important; }
+        body.ed-open #ed button, body.ed-open #he button { padding: 6px 9px; }
+        body.ed-open #scene-bar { bottom: calc(50vh + 6px) !important; }
       }
     </style>
   </head>
