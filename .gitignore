@@ -35,8 +35,11 @@ web/lyra-slice/dist/
 *.pyc
 .vite/
 
-# texture sorgente dei capelli servite dal viewer (pesanti, rigenerabili dagli script)
-web/lyra-slice/public/v5/
+# 18/12: sito online (Vercel, build dal repository): versionati SOLO i file che il sito usa —
+# GLB v36 (riprese), v32 (viewer ufficiale), idle, texture dei capelli V5.2 (public/v5). Gli altri GLB restano sul PC.
+!web/lyra-slice/public/lyra2_quest3_v36_L8_signature.glb
+!web/lyra-slice/public/lyra2_quest3_v32_L4_scarpe_asse.glb
+!web/lyra-slice/public/lyra2_anim_idle_mixamo_v01.glb
 
 # configurazioni locali e segreti
 .claude/settings.local.json

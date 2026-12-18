@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/__preset", "has": [{ "type": "query", "key": "name", "value": "(?<n>.+)" }], "destination": "/presets/expr/:n.json" },
+    { "source": "/__preset", "destination": "/presets/expr/_elenco.json" },
+    { "source": "/__hairpreset", "has": [{ "type": "query", "key": "name", "value": "(?<n>.+)" }], "destination": "/presets/hair/:n.json" },
+    { "source": "/__hairpreset", "destination": "/presets/hair/_elenco.json" }
+  ],
+  "headers": [
+    { "source": "/(.*)\\.glb", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}

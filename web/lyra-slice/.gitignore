@@ -1,3 +1,7 @@
 node_modules
 dist
 public/*.glb
+# 18/12: i tre GLB del sito online sono versionati (vedi .gitignore principale)
+!public/lyra2_quest3_v36_L8_signature.glb
+!public/lyra2_quest3_v32_L4_scarpe_asse.glb
+!public/lyra2_anim_idle_mixamo_v01.glb

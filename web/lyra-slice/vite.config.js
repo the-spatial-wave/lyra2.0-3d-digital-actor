@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import diagSave from './diag-save.js';
+import staticPresets from './static-presets.js';
 
 // HTTPS (certificato autofirmato) + host 0.0.0.0: necessario per WebXR sul Quest 3 via Wi-Fi.
 export default defineConfig({
-  plugins: [basicSsl(), diagSave()],
+  plugins: [basicSsl(), diagSave(), staticPresets()],
+  // 18/12: due pagine nel sito online: viewer ufficiale (index.html) e pagina delle riprese (test-v33.html)
+  build: { rollupOptions: { input: { main: 'index.html', riprese: 'test-v33.html' } } },
   server: {
     host: true, port: 5173, strictPort: true,
     // L7 C0 (sperimentale): servizio locale "Sara dal vivo" (docs/scripts/L7C0_sara_server.py) in ascolto SOLO su
