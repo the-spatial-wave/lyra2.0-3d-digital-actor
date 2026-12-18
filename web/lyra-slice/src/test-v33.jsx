@@ -428,6 +428,9 @@ const GLB = FILES[WHICH];
 const VR = params.get('vr') === '1' || START;
 const store = createXRStore({ emulate: false });
 const LYRA_POS = [0, 0.08, -1.8];
+// 18/12 (sito pubblico): se il pan porta il punto inquadrato sotto i fianchi, alzo insieme punto e camera (stessa vista, solo più in alto)
+const CAM_MIN_TGT_Y = LYRA_POS[1] + 0.9;
+function camGuard(e) { const c = e?.target; if (!c || c.target.y >= CAM_MIN_TGT_Y) return; const d = CAM_MIN_TGT_Y - c.target.y; c.target.y += d; c.object.position.y += d; }
 // 12/12: in VR Lyra può avvicinarsi (volto a ~0,85 m) per leggere le espressioni; la camera della scena esiste solo sul PC
 const VRVIEW = { near: false, zNear: -0.85 };
 const VIS =['viseme_sil', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH', 'viseme_SS',
@@ -1431,7 +1434,8 @@ function Scene() {
     <PerfMeter />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, LYRA_POS[1] - 0.001, LYRA_POS[2]]}><circleGeometry args={[1.5, 48]} /><meshStandardMaterial color="#333a44" /></mesh>
     <Suspense fallback={null}><Lyra key={model} which={model} /></Suspense>
-    <OrbitControls makeDefault target={[0, 1.0, -1.8]} />
+    {/* 18/12: camera mai sotto l'altezza del punto inquadrato (niente inquadrature dal basso sotto la gonna), punto inquadrato mai sotto i fianchi */}
+    <OrbitControls makeDefault target={[0, 1.0, -1.8]} maxPolarAngle={Math.PI / 2} minDistance={0.3} onChange={camGuard} />
   </>;
 }
 

@@ -11,6 +11,9 @@ const GLB = '/lyra2_quest3_v32_L4_scarpe_asse.glb';
 const T0 = performance.now();
 // posizione di Lyra nella scena (VR: davanti all'utente). Feedback Quest 2026-11-24: era troppo vicina e un po' bassa.
 const LYRA_POS = [0, 0.08, -1.8];
+// 18/12 (sito pubblico): se il pan porta il punto inquadrato sotto i fianchi, alzo insieme punto e camera (stessa vista, solo più in alto)
+const CAM_MIN_TGT_Y = LYRA_POS[1] + 0.9;
+function camGuard(e) { const c = e?.target; if (!c || c.target.y >= CAM_MIN_TGT_Y) return; const d = CAM_MIN_TGT_Y - c.target.y; c.target.y += d; c.object.position.y += d; }
 // rotazione di Lyra (pulsanti "Ruota"): angolo obiettivo, raggiunto con una rotazione morbida
 export const lyraRot = { target: 0, now: 0 };
 export const rotateLyra = (deg) => { lyraRot.target += THREE.MathUtils.degToRad(deg); };
@@ -339,7 +342,8 @@ export default function App() {
           <StatsBoard />
           <VRControls />
           <Stats />
-          <OrbitControls target={[0, 1.3 + LYRA_POS[1], LYRA_POS[2]]} />
+          {/* 18/12: camera mai sotto l'altezza del punto inquadrato, punto inquadrato mai sotto i fianchi */}
+          <OrbitControls target={[0, 1.3 + LYRA_POS[1], LYRA_POS[2]]} maxPolarAngle={Math.PI / 2} minDistance={0.3} onChange={camGuard} />
         </XR>
       </Canvas>
     </>
