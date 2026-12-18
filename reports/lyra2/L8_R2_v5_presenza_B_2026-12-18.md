@@ -37,3 +37,11 @@ PC: `http://localhost:5174/test-v33.html?scene=scena02_r2_sig_presento_v5` · Qu
 
 1. Giudizio sul Quest, in A/B con la v4.
 2. Se approvata, la v5 diventa la R2 «Mi presento» di riferimento e prende il posto della v4 nel pulsante 🎬 «R2 · Mi presento».
+
+## 5. Esito (18/12/2026)
+
+✅ **Approvata dall'utente sul Quest.** La v5 prende il posto della v4 come R2 «Mi presento» di riferimento:
+- il pulsante 🎬 «R2 · Mi presento» del PC apre la v5;
+- nella riga Scene e nel pannello VR la voce «🎬 R2 · Mi presento» apre la v5 (la voce v4 è stata tolta).
+
+v4 e v3 restano intatte e raggiungibili con `?scene=scena02_r2_sig_presento_v4` / `_v3`. FPS del Quest non riferiti ❓.

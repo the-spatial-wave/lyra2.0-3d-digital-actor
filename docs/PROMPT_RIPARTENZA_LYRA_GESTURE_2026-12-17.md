@@ -28,7 +28,7 @@ Dimmi in poche righe dove siamo e proponimi il passo successivo fra i punti aper
 ## Punti aperti (decide l'utente)
 
 1. ~~Puntare i pulsanti 🎬 su catalogo B / R2 v4~~ ✅ fatto il 17/12 sera (anche nella scheda Scene del pannello VR), approvato sul Quest il 18/12. Report `reports/lyra2/L8_lettore_interp_pulsanti_2026-12-17.md`.
-2. R2 su **Presenza B** — 18/12: R2 v5 `scena02_r2_sig_presento_v5.json` fatta e verificata sul PC (stessi tempi della v4), voce «🎬 R2 · v5 Presenza B» anche nel pannello VR; attesa prova sul Quest. Report `L8_R2_v5_presenza_B_2026-12-18.md`. Prima: R2 su Presenza B invece di R22 (richiede nuova traiettoria di salita da Presenza B e nuova misura con Sara).
+2. ~~R2 su **Presenza B**~~ ✅ 18/12: R2 v5 `scena02_r2_sig_presento_v5.json` (stessi tempi della v4) APPROVATA sul Quest; sostituisce la v4 nei pulsanti 🎬 del PC e del pannello VR (v4 con `?scene=`). Report `L8_R2_v5_presenza_B_2026-12-18.md`. Prima: R2 su Presenza B invece di R22 (richiede nuova traiettoria di salita da Presenza B e nuova misura con Sara).
 3. ~~**Difetto del lettore**~~ ✅ 17/12 sera: correzione APPROVATA dopo la prova A/B sul Quest e resa predefinita (riprovata e approvata sul Quest il 18/12) (v1 solo con `?interp=1`). Report `L8_lettore_interp_pulsanti_2026-12-17.md`. Resta aperta la durata degli spostamenti di sguardo (lenta come scritta oppure saccade breve). Prima: `src/l8-scene-player.js` (`headAt`/`eyesAt`): una chiave assente nell'azione precedente salta subito al nuovo valore (scatto di un fotogramma; es. cenno della R2 v3 a 2,80). Correggerlo ammorbidisce anche le scene approvate: decisione separata, con backup e confronto A/B.
 4. FPS sul Quest della regia B non misurati.
 5. Le spalle non sono comandabili (rig senza clavicole nelle pose).
