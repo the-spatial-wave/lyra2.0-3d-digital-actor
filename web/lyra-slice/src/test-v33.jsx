@@ -25,6 +25,7 @@ import { EXPRESSIONS } from './App.jsx';
 import { LIFE_MODES, LIFE_ORDER, createExpressions, writeFace, buildLife, evalLife, createLife, createLifeRig } from './speech-life.js';
 import { createP01Face, asymSmile, SMILES } from './l8-p01-face.js';
 import { SCENE, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB } from './l8-scene-player.js';   // L8 SCENA 01
+import { SchedaP1 } from './l8-scheda-panel.jsx';   // L8 scheda di produzione P1 (18/12): solo server del PC
 import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';   // L8 12/12: esportazione video della scena (solo PC)
 import { ED, initExprEditor, setEditorNames, openExprEditor, closeExprEditor, editorStats } from './l8-expr-editor.js';
 import { HE, initHairEditor, attachHair, openHairEditor, closeHairEditor, setHairStyle, fetchHairPreset, headCenterWorld, hairIsOriginal } from './l8-hair-editor.js';   // L8 HE-1   // L8 EE-1   // L8 P01-1: volto su comando (sperimentale)
@@ -1237,6 +1238,7 @@ function Panel() {
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
       </div>
       <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>
+      {!SITE_ONLY && <SchedaP1 onOpen={(n) => { window.__sceneGlb = null; ripFree(); SCENE.data = null; openScene(n); force((x) => x + 1); }} />}
       </details>
     <details><summary style={{ cursor: 'pointer', color: '#7ff' }}>🗄 Archivio: modelli, scene, provini e strumenti precedenti (i GLB storici si caricano solo quando li scegli)</summary>
     <div style={{ fontSize: 12, margin: '4px 0' }}>Link diretti: {[['v32', '?glb=v32'], ['v33', '?glb=v33'], ['v34', '?glb=v34' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35b', '?glb=v35b' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'],

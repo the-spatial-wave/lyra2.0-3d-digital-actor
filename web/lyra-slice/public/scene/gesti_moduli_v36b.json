@@ -1,0 +1,108 @@
+{
+ "nome": "Moduli dei gesti v36b per la scheda di produzione (P1, 18/12)",
+ "versione": 1,
+ "nota": "Ogni gesto della regia B come modulo agganciabile a una parola. Ancore: A = inizio entrata, arrivo = A + durata entrata (mano in posa), R = inizio rilascio, fine = R + durata rilascio, parola = attacco della parola d'aggancio. Regole di aggancio calibrate sulla R2 v6 approvata (18/12): la mano ARRIVA 0,08 s dopo l'attacco della parola; il rilascio parte 0,14 s prima della fine della parola nei fonemi di Sara (= fine udibile − 0,08 s); tenuta minima 0,30 s. «presento» ha i tempi del parlato (R2 v6); gli altri quattro hanno i tempi del catalogo regia B con saccadi (muto, 17–18/12): nel parlato non sono ancora stati provati. volto_parlato = volto usato quando il gesto cade durante la voce (la bocca resta al lip-sync: niente preset con morph della bocca).",
+ "regole": {
+  "arrivo_dopo_attacco": 0.08,
+  "rilascio_prima_fine_parola": 0.14,
+  "tenuta_minima": 0.3,
+  "posa_base": "G36b_presenza",
+  "preset_con_bocca": ["LYRA_v36b_accenno_sorriso", "LYRA_Signature_Smile_70", "LYRA_Signature_Smirk"]
+ },
+ "apertura": {
+  "nota": "R2 v6: Lyra parte appena fuori asse e incontra l'obiettivo con una saccade prima della prima parola; la testa la segue.",
+  "occhi": [
+   { "rif": "inizio", "dt": 0, "dur": 0, "tipo": "sguardo", "camera": true, "oriz": 12, "vert": -3, "nota": "appena fuori asse" },
+   { "rif": "prima_parola", "dt": -0.715, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0, "nota": "saccade sull'obiettivo prima della prima parola" }
+  ],
+  "testa": [
+   { "rif": "inizio", "dt": 0, "dur": 0, "gira": 6, "annuisce": 1, "incl": 0, "nota": "testa appena girata verso lo sguardo fuori asse" },
+   { "rif": "prima_parola", "dt": -0.7, "dur": 0.6, "ease": "morbida", "gira": 0, "annuisce": 0, "incl": 0, "nota": "la testa segue gli occhi verso l'obiettivo" }
+  ]
+ },
+ "finale": {
+  "nota": "R2 v6: sorriso Signature a voce finita (fine dell'ultima parola), scena chiusa 1,05 s dopo il sorriso completo.",
+  "preset": "LYRA_Signature_Smile_70", "k": 1, "dt": 0, "dur": 0.7, "ease": "morbida", "coda": 1.05
+ },
+ "accenti": {
+  "sguardo_via": { "etichetta": "Sguardo di lato", "traccia": "occhi", "dt": -0.12, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": -9, "vert": 3 },
+  "sguardo_camera": { "etichetta": "Sguardo in camera", "traccia": "occhi", "dt": 0.01, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0 },
+  "testa_complice": { "etichetta": "Testa complice", "traccia": "testa", "dt": -0.08, "dur": 0.5, "ease": "morbida", "incl": 4, "annuisce": 2, "gira": 0 }
+ },
+ "gesti": {
+  "presento": {
+   "etichetta": "Mi presento",
+   "fonte": "R2 v6 (parlato, approvata 18/12)",
+   "entrata": { "gesto": "v36b_presento", "dur": 0.59 },
+   "rilascio": { "gesto": "v36b_presento_rilascio", "dur": 0.6 },
+   "volto": { "rif": "A", "dt": 0.03, "dur": 0.45, "ease": "morbida", "preset": "LYRA_v36b_sguardo_caldo", "k": 1 },
+   "volto_fine": { "rif": "R", "dt": 0.12, "dur": 0.5, "ease": "morbida" },
+   "testa": [
+    { "rif": "arrivo", "dt": -0.22, "dur": 0.22, "ease": "morbida", "annuisce": 5, "incl": 0, "gira": 0, "nota": "cenno: tocca il fondo all'arrivo della mano" },
+    { "rif": "arrivo", "dt": 0.03, "dur": 0.35, "ease": "morbida", "annuisce": 0, "incl": 0, "gira": 0, "nota": "ritorno dal cenno" }
+   ],
+   "occhi": []
+  },
+  "propongo": {
+   "etichetta": "Ti propongo",
+   "fonte": "catalogo regia B con saccadi (muto)",
+   "entrata": { "gesto": "v36b_propongo", "dur": 0.6 },
+   "rilascio": { "gesto": "v36b_propongo_rilascio", "dur": 0.7 },
+   "volto": { "rif": "A", "dt": 0.05, "dur": 0.5, "ease": "morbida", "preset": "LYRA_v36b_accenno_sorriso", "k": 1 },
+   "volto_parlato": { "preset": "LYRA_v36b_sguardo_caldo", "k": 0.7 },
+   "volto_fine": { "rif": "R", "dt": 0, "dur": 0.7, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": -0.2, "dur": 0.4, "ease": "morbida", "annuisce": 2, "incl": 3, "gira": 0, "nota": "la testa anticipa: appena inclinata verso l'interlocutore" },
+    { "rif": "R", "dt": 0, "dur": 0.6, "ease": "morbida", "annuisce": 0, "incl": 0, "gira": 0, "nota": "testa al centro col rilascio" }
+   ],
+   "occhi": []
+  },
+  "due": {
+   "etichetta": "Due possibilità",
+   "fonte": "catalogo regia B con saccadi (muto)",
+   "entrata": { "gesto": "v36b_due", "dur": 1.0 },
+   "rilascio": { "gesto": "v36b_due_rilascio", "dur": 1.1 },
+   "volto": { "rif": "R", "dt": 0, "dur": 0.4, "ease": "morbida", "preset": "LYRA_v36b_sguardo_caldo", "k": 0.7 },
+   "volto_fine": { "rif": "R", "dt": 0.9, "dur": 0.6, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": 0.55, "dur": 0.3, "ease": "morbida", "gira": -2, "annuisce": 0, "incl": 0, "nota": "la testa segue appena" },
+    { "rif": "A", "dt": 1.05, "dur": 0.4, "ease": "morbida", "gira": 0, "annuisce": 0, "incl": 0, "nota": "testa al centro" }
+   ],
+   "occhi": [
+    { "rif": "A", "dt": -0.14, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 3, "vert": -2 },
+    { "rif": "A", "dt": 0.36, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0 },
+    { "rif": "A", "dt": 0.61, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": -8, "vert": -4 },
+    { "rif": "A", "dt": 1.135, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0 }
+   ]
+  },
+  "dettaglio": {
+   "etichetta": "Un dettaglio",
+   "fonte": "catalogo regia B con saccadi (muto)",
+   "entrata": { "gesto": "v36b_dettaglio", "dur": 0.7 },
+   "rilascio": { "gesto": "v36b_dettaglio_rilascio", "dur": 0.85 },
+   "volto": { "rif": "A", "dt": 0.48, "dur": 0.22, "ease": "morbida", "preset": "LYRA_v36b_sopracciglio", "k": 1 },
+   "volto_fine": { "rif": "A", "dt": 1.1, "dur": 0.45, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": -0.15, "dur": 0.35, "ease": "morbida", "incl": -2, "annuisce": 1, "gira": 0, "nota": "la testa anticipa verso la mano" },
+    { "rif": "R", "dt": 0, "dur": 0.6, "ease": "morbida", "incl": 0, "annuisce": 0, "gira": 0, "nota": "testa al centro col rilascio" }
+   ],
+   "occhi": []
+  },
+  "pensa": {
+   "etichetta": "Ci penso",
+   "fonte": "catalogo regia B con saccadi (muto)",
+   "entrata": { "gesto": "v36b_pensa", "dur": 1.2 },
+   "rilascio": { "gesto": "v36b_pensa_rilascio", "dur": 0.9 },
+   "volto": { "rif": "A", "dt": 0.2, "dur": 0.6, "ease": "morbida", "preset": "LYRA_v36b_pensa", "k": 1 },
+   "volto_fine": { "rif": "R", "dt": 0, "dur": 0.6, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": -0.25, "dur": 0.5, "ease": "morbida", "gira": 3, "incl": 2, "annuisce": 0, "nota": "la testa segue appena lo sguardo" },
+    { "rif": "R", "dt": 0, "dur": 0.6, "ease": "morbida", "gira": 0, "incl": 0, "annuisce": 0, "nota": "testa al centro" }
+   ],
+   "occhi": [
+    { "rif": "A", "dt": -0.165, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 10, "vert": 5, "nota": "lo sguardo va di lato poco prima della salita" },
+    { "rif": "R", "dt": 0.11, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0, "nota": "torna all'interlocutore mentre la mano scende" }
+   ]
+  }
+ }
+}

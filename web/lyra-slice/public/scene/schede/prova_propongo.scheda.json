@@ -1,0 +1,16 @@
+{
+ "id": "prova_propongo",
+ "nome": "Scheda P1 · «Oggi ti propongo una prova» (battuta nuova)",
+ "nota": "Prova P1: gesto «Ti propongo» agganciato a «propongo», poi spostato su «prova» con la stessa voce. La voce si genera una volta sola con docs/scripts/L8_SP_sara_scheda.py.",
+ "voce": { "clip": "scene:prova_propongo", "bocca": "M", "vita": "sobria" },
+ "inizio_parlato": 1.4,
+ "posa": "G36b_presenza",
+ "ripresa": { "modello": "v36", "capelli": "v52", "acconciatura": "v1_ok_rifinito", "luce": "v41", "formato": "9:16" },
+ "camera": [
+  { "t": 0, "dur": 0, "az": 0, "dist": 1.25, "h": 1.66, "look": 1.45, "fov": 40, "nota": "mezzo busto, camera ferma all'altezza degli occhi (come R2)" }
+ ],
+ "battute": [
+  { "testo": "Oggi ti propongo una prova.", "pausa_dopo": 0, "gesto": "propongo", "parola": "propongo", "espressione": "gesto" }
+ ],
+ "finale": "LYRA_Signature_Smile_70"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "r2_presento",
+ "nome": "Scheda P1 · copia di prova della R2 v6 «Mi presento» (stessa voce, gesto agganciato a «Lyra»)",
+ "nota": "Confronto con scena02_r2_sig_presento_v6.json (approvata 18/12): stessa voce (scene:scena02), stessi gesti e accenti, ma i secondi li calcola la scheda dalla timeline di Sara.",
+ "voce": { "clip": "scene:scena02", "bocca": "M", "vita": "sobria" },
+ "inizio_parlato": 1.4,
+ "posa": "G36b_presenza",
+ "ripresa": { "modello": "v36", "capelli": "v52", "acconciatura": "v1_ok_rifinito", "luce": "v41", "formato": "9:16" },
+ "camera": [
+  { "t": 0, "dur": 0, "az": 0, "dist": 1.25, "h": 1.66, "look": 1.45, "fov": 40, "nota": "mezzo busto, camera ferma all'altezza degli occhi" },
+  { "battuta": 4, "parola": "Mi", "dt": 0.01, "dur": 4.3, "ease": "morbida", "dist": 0.74, "h": 1.66, "look": 1.57, "nota": "su «Mi piacciono le scene» lento avvicinamento (come R2 v6)" }
+ ],
+ "battute": [
+  { "testo": "Ciao…", "pausa_dopo": 0.22 },
+  { "testo": "sono Lyra.", "pausa_dopo": 0.14, "gesto": "presento", "parola": "Lyra", "espressione": "gesto" },
+  { "testo": "Sono un'attrice digitale.", "pausa_dopo": 0.21 },
+  { "testo": "Mi piacciono le scene in cui basta uno sguardo per cambiare il senso di una frase.", "pausa_dopo": 0.38,
+    "accenti": [ { "tipo": "sguardo_via", "parola": "scene" }, { "tipo": "sguardo_camera", "parola": "uno" } ] },
+  { "testo": "Facciamo una prova?", "pausa_dopo": 0,
+    "accenti": [ { "tipo": "testa_complice", "parola": "Facciamo" } ] }
+ ],
+ "finale": "LYRA_Signature_Smile_70"
+}

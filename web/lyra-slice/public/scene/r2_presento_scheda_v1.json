@@ -1,0 +1,297 @@
+{
+ "nome": "Scheda P1 · copia di prova della R2 v6 «Mi presento» (stessa voce, gesto agganciato a «Lyra») · v1",
+ "versione": 1,
+ "riferimento": "compilata dalla scheda «r2_presento» con Moduli dei gesti v36b per la scheda di produzione (P1, 18/12) (v1); voce scene:scena02",
+ "durata": 14.3,
+ "formato": "9:16",
+ "modello": "v36",
+ "capelli": "v52",
+ "acconciatura": "v1_ok_rifinito",
+ "luce": "v41",
+ "voce": {
+  "bocca": "M",
+  "vita": "sobria"
+ },
+ "confronto": null,
+ "uscita": "ultima",
+ "nota": "Tempi dalla timeline di Sara con il parlato che parte a 1.4 s (istante scena = 1.4 + istante audio). Regole: mano in posa 0.08 s dopo l'attacco della parola, rilascio 0.14 s prima della fine della parola, tenuta minima 0.3 s. Testa: annuisce + = mento giù, gira + = verso la destra di Lyra, incl + = verso la spalla sinistra. Occhi: oriz + = verso la destra di Lyra, vert + = su.",
+ "scheda": {
+  "id": "r2_presento",
+  "nome": "Scheda P1 · copia di prova della R2 v6 «Mi presento» (stessa voce, gesto agganciato a «Lyra»)",
+  "nota": "Confronto con scena02_r2_sig_presento_v6.json (approvata 18/12): stessa voce (scene:scena02), stessi gesti e accenti, ma i secondi li calcola la scheda dalla timeline di Sara.",
+  "voce": {
+   "clip": "scene:scena02",
+   "bocca": "M",
+   "vita": "sobria"
+  },
+  "inizio_parlato": 1.4,
+  "posa": "G36b_presenza",
+  "ripresa": {
+   "modello": "v36",
+   "capelli": "v52",
+   "acconciatura": "v1_ok_rifinito",
+   "luce": "v41",
+   "formato": "9:16"
+  },
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 1.25,
+    "h": 1.66,
+    "look": 1.45,
+    "fov": 40,
+    "nota": "mezzo busto, camera ferma all'altezza degli occhi"
+   },
+   {
+    "battuta": 4,
+    "parola": "Mi",
+    "dt": 0.01,
+    "dur": 4.3,
+    "ease": "morbida",
+    "dist": 0.74,
+    "h": 1.66,
+    "look": 1.57,
+    "nota": "su «Mi piacciono le scene» lento avvicinamento (come R2 v6)"
+   }
+  ],
+  "battute": [
+   {
+    "testo": "Ciao…",
+    "pausa_dopo": 0.22
+   },
+   {
+    "testo": "sono Lyra.",
+    "pausa_dopo": 0.14,
+    "gesto": "presento",
+    "parola": "Lyra",
+    "espressione": "gesto"
+   },
+   {
+    "testo": "Sono un'attrice digitale.",
+    "pausa_dopo": 0.21
+   },
+   {
+    "testo": "Mi piacciono le scene in cui basta uno sguardo per cambiare il senso di una frase.",
+    "pausa_dopo": 0.38,
+    "accenti": [
+     {
+      "tipo": "sguardo_via",
+      "parola": "scene"
+     },
+     {
+      "tipo": "sguardo_camera",
+      "parola": "uno"
+     }
+    ]
+   },
+   {
+    "testo": "Facciamo una prova?",
+    "pausa_dopo": 0,
+    "accenti": [
+     {
+      "tipo": "testa_complice",
+      "parola": "Facciamo"
+     }
+    ]
+   }
+  ],
+  "finale": "LYRA_Signature_Smile_70"
+ },
+ "compilazione": {
+  "agganci": [
+   {
+    "battuta": 2,
+    "gesto": "presento",
+    "parola": "Lyra",
+    "attacco": 2.84,
+    "entrata": 2.33,
+    "arrivo": 2.92,
+    "rilascio": 3.3,
+    "fine": 3.9
+   }
+  ],
+  "avvisi": [],
+  "regole": {
+   "arrivo_dopo_attacco": 0.08,
+   "rilascio_prima_fine_parola": 0.14,
+   "tenuta_minima": 0.3,
+   "posa_base": "G36b_presenza",
+   "preset_con_bocca": [
+    "LYRA_v36b_accenno_sorriso",
+    "LYRA_Signature_Smile_70",
+    "LYRA_Signature_Smirk"
+   ]
+  },
+  "salvata": "2026-12-18T07:43:01.456Z"
+ },
+ "tracce": {
+  "parlato": [
+   {
+    "t": 1.4,
+    "clip": "scene:scena02",
+    "nota": "voce di Sara della scheda «r2_presento» (Kokoro if_sara, tempi del motore + correzioni misurate)"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 1.25,
+    "h": 1.66,
+    "look": 1.45,
+    "fov": 40,
+    "nota": "mezzo busto, camera ferma all'altezza degli occhi"
+   },
+   {
+    "t": 6.2,
+    "dur": 4.3,
+    "ease": "morbida",
+    "dist": 0.74,
+    "h": 1.66,
+    "look": 1.57,
+    "nota": "su «Mi piacciono le scene» lento avvicinamento (come R2 v6)"
+   }
+  ],
+  "corpo": [
+   {
+    "t": 0,
+    "dur": 0,
+    "posa": "G36b_presenza",
+    "nota": "posa di partenza (scheda)"
+   },
+   {
+    "t": 2.33,
+    "dur": 0.59,
+    "gesto": "v36b_presento",
+    "nota": "Mi presento → «Lyra» (battuta 2): la mano arriva a 2.92 s (attacco della parola 2.84 + 0.08)"
+   },
+   {
+    "t": 3.3,
+    "dur": 0.6,
+    "gesto": "v36b_presento_rilascio",
+    "nota": "Mi presento → «Lyra» (battuta 2): rilascio a fine «Lyra» (3.44 − 0.14), rientro in posa"
+   }
+  ],
+  "espressioni": [
+   {
+    "t": 0,
+    "dur": 0,
+    "ricetta": "riposo",
+    "nota": "volto a riposo; la bocca durante le battute è del lip-sync"
+   },
+   {
+    "t": 2.36,
+    "dur": 0.45,
+    "ease": "morbida",
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "k": 1,
+    "nota": "volto di Mi presento → «Lyra» (battuta 2)"
+   },
+   {
+    "t": 3.42,
+    "dur": 0.5,
+    "ease": "morbida",
+    "ricetta": "riposo",
+    "nota": "volto a riposo dopo Mi presento → «Lyra» (battuta 2)"
+   },
+   {
+    "t": 12.55,
+    "dur": 0.7,
+    "ease": "morbida",
+    "preset": "LYRA_Signature_Smile_70",
+    "k": 1,
+    "nota": "finale a voce finita (fine dell’ultima parola)"
+   }
+  ],
+  "testa": [
+   {
+    "t": 0,
+    "dur": 0,
+    "gira": 6,
+    "annuisce": 1,
+    "incl": 0,
+    "nota": "testa appena girata verso lo sguardo fuori asse"
+   },
+   {
+    "t": 0.75,
+    "dur": 0.6,
+    "ease": "morbida",
+    "gira": 0,
+    "annuisce": 0,
+    "incl": 0,
+    "nota": "la testa segue gli occhi verso l'obiettivo"
+   },
+   {
+    "t": 2.7,
+    "dur": 0.22,
+    "ease": "morbida",
+    "annuisce": 5,
+    "incl": 0,
+    "gira": 0,
+    "nota": "Mi presento → «Lyra» (battuta 2): cenno: tocca il fondo all'arrivo della mano"
+   },
+   {
+    "t": 2.95,
+    "dur": 0.35,
+    "ease": "morbida",
+    "annuisce": 0,
+    "incl": 0,
+    "gira": 0,
+    "nota": "Mi presento → «Lyra» (battuta 2): ritorno dal cenno"
+   },
+   {
+    "t": 11.15,
+    "dur": 0.5,
+    "ease": "morbida",
+    "incl": 4,
+    "annuisce": 2,
+    "gira": 0,
+    "nota": "Testa complice su «Facciamo» (battuta 5)"
+   }
+  ],
+  "occhi": [
+   {
+    "t": 0,
+    "dur": 0,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 12,
+    "vert": -3,
+    "nota": "appena fuori asse"
+   },
+   {
+    "t": 0.735,
+    "dur": 0.08,
+    "ease": "uscita",
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 0,
+    "vert": 0,
+    "nota": "saccade sull'obiettivo prima della prima parola"
+   },
+   {
+    "t": 6.86,
+    "dur": 0.08,
+    "ease": "uscita",
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": -9,
+    "vert": 3,
+    "nota": "Sguardo di lato su «scene» (battuta 4)"
+   },
+   {
+    "t": 7.95,
+    "dur": 0.08,
+    "ease": "uscita",
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 0,
+    "vert": 0,
+    "nota": "Sguardo in camera su «uno» (battuta 4)"
+   }
+  ]
+ }
+}
