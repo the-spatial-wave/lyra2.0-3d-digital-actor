@@ -1,0 +1,186 @@
+{
+ "id": "prova_propongo",
+ "scheda": "prova_propongo",
+ "text": "Oggi ti propongo una prova.",
+ "copione": "Oggi ti propongo una prova.",
+ "voice": "Kokoro v1.0 if_sara (export timestamped fp16)",
+ "sampleRate": 24000,
+ "timing_source": "engine:kokoro durations per battuta + correzioni misurate (L7C0 synth) + pause di regia inserite",
+ "battute": [
+  {
+   "testo": "Oggi ti propongo una prova.",
+   "inizio": 0.0,
+   "durata": 2.121,
+   "pausa_dopo": 0.0,
+   "sessione": "all",
+   "misure": {
+    "truncatedBeforePause": 0,
+    "shiftMs": -70,
+    "shiftRangeMs": [
+     -110,
+     -30
+    ],
+    "underdetermined": true,
+    "vowelsInVoiceBest": 1.0
+   },
+   "non_mappati": [
+    "ɪ"
+   ]
+  }
+ ],
+ "phonemes": [
+  {
+   "t": 0.032,
+   "d": 0.1656,
+   "ph": "ɔ"
+  },
+  {
+   "t": 0.1976,
+   "d": 0.0871,
+   "ph": "d"
+  },
+  {
+   "t": 0.2847,
+   "d": 0.1016,
+   "ph": "ʒ"
+  },
+  {
+   "t": 0.3863,
+   "d": 0.0498,
+   "ph": "ɪ"
+  },
+  {
+   "t": 0.4361,
+   "d": 0.051,
+   "ph": ""
+  },
+  {
+   "t": 0.4872,
+   "d": 0.0501,
+   "ph": "t"
+  },
+  {
+   "t": 0.5372,
+   "d": 0.05,
+   "ph": "ɪ"
+  },
+  {
+   "t": 0.5873,
+   "d": 0.05,
+   "ph": ""
+  },
+  {
+   "t": 0.6373,
+   "d": 0.0501,
+   "ph": "p"
+  },
+  {
+   "t": 0.6873,
+   "d": 0.0501,
+   "ph": "r"
+  },
+  {
+   "t": 0.7374,
+   "d": 0.0752,
+   "ph": "o"
+  },
+  {
+   "t": 0.8126,
+   "d": 0.0505,
+   "ph": "p"
+  },
+  {
+   "t": 0.863,
+   "d": 0.1003,
+   "ph": "o"
+  },
+  {
+   "t": 0.9634,
+   "d": 0.05,
+   "ph": "ŋ"
+  },
+  {
+   "t": 1.0134,
+   "d": 0.0465,
+   "ph": "ɡ"
+  },
+  {
+   "t": 1.06,
+   "d": 0.0252,
+   "ph": "o"
+  },
+  {
+   "t": 1.0851,
+   "d": 0.025,
+   "ph": ""
+  },
+  {
+   "t": 1.1101,
+   "d": 0.0553,
+   "ph": "ʊ"
+  },
+  {
+   "t": 1.1654,
+   "d": 0.0501,
+   "ph": "n"
+  },
+  {
+   "t": 1.2155,
+   "d": 0.0432,
+   "ph": "a"
+  },
+  {
+   "t": 1.2587,
+   "d": 0.0497,
+   "ph": ""
+  },
+  {
+   "t": 1.3085,
+   "d": 0.0502,
+   "ph": "p"
+  },
+  {
+   "t": 1.3586,
+   "d": 0.05,
+   "ph": "r"
+  },
+  {
+   "t": 1.4087,
+   "d": 0.1709,
+   "ph": "ɔ"
+  },
+  {
+   "t": 1.5795,
+   "d": 0.0801,
+   "ph": "v"
+  },
+  {
+   "t": 1.6597,
+   "d": 0.2117,
+   "ph": "a"
+  }
+ ],
+ "words": [
+  {
+   "t": 0.032,
+   "w": "Oggi"
+  },
+  {
+   "t": 0.4872,
+   "w": "ti"
+  },
+  {
+   "t": 0.6373,
+   "w": "propongo"
+  },
+  {
+   "t": 1.1101,
+   "w": "una"
+  },
+  {
+   "t": 1.3085,
+   "w": "prova"
+  }
+ ],
+ "phonemes_espeak": "ˈɔdʒːɪ tɪ propˈoŋɡo ˌʊna prˈɔva."
+}
