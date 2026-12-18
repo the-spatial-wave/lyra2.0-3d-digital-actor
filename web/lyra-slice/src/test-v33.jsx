@@ -301,7 +301,7 @@ const lipLabel = () => LIP[state.lipMode];
 // Scene: una alla volta, un solo gruppo Play/Pausa · Riparti · Chiudi. Espressioni e pose: prove a scena CHIUSA
 // (il lettore di scene comanda volto e braccia finché la scena è aperta), quindi ogni prova chiude prima la scena.
 const RIP = { scene: 'scena02_r2_sig', expr: 'neutra', pose: null, debug: false, winkMeter: false };
-const RIP_SCENES = [['scena02_r2_sig', '★ R2 Signature'], ['gesti_v36b_regia_catalogo', '🎬 Gesti · regia B'], ['scena02_r2_sig_presento_v4', '🎬 R2 · Mi presento v4']];   // 17/12 sera: + catalogo regia B e R2 v4 (approvati 17/12), anche nel pannello VR   // SCENA 02 · ripresa 2 Signature (v36)
+const RIP_SCENES = [['scena02_r2_sig', '★ R2 Signature'], ['gesti_v36b_regia_catalogo', '🎬 Gesti · regia B'], ['scena02_r2_sig_presento_v4', '🎬 R2 · Mi presento v4'], ['scena02_r2_sig_presento_v5', '🎬 R2 · v5 Presenza B']];   // 17/12 sera: + catalogo regia B e R2 v4 (approvati 17/12), anche nel pannello VR; 18/12: + R2 v5 su Presenza B (prova)   // SCENA 02 · ripresa 2 Signature (v36)
 const RIP_EXPR = [['neutra', 'Neutra'], ['smile70', 'Signature Smile 70%'], ['smirk', 'Signature Smirk'], ['wink', 'Signature Wink']];
 const RIP_POSES = [['P01_B1_R22', 'Presenza (R22)'], ['P01_B3_a', 'Pensierosa (B3 a)'], ['A2', 'A2 naturale'], ['A3', 'A3 presentatrice'], [null, 'Riposo']];
 const ripPreset = async (n) => { try { return (await (await fetch('/__preset?name=' + encodeURIComponent(n))).json()).pesi || {}; } catch { return {}; } };
