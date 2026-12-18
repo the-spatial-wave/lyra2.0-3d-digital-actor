@@ -13,7 +13,17 @@ const T0 = performance.now();
 const LYRA_POS = [0, 0.08, -1.8];
 // 18/12 (sito pubblico): se il pan porta il punto inquadrato sotto i fianchi, alzo insieme punto e camera (stessa vista, solo più in alto)
 const CAM_MIN_TGT_Y = LYRA_POS[1] + 0.9;
-function camGuard(e) { const c = e?.target; if (!c || c.target.y >= CAM_MIN_TGT_Y) return; const d = CAM_MIN_TGT_Y - c.target.y; c.target.y += d; c.object.position.y += d; }
+// e la camera non entra nella gonna: sotto 1,3 m resta ad almeno 0,65 m dall'asse di Lyra (gonna misurata: raggio 0,47, orlo a 0,69 m)
+const CAM_SKIRT_TOP = LYRA_POS[1] + 1.3, CAM_SKIRT_R = 0.65;
+function camGuard(e) {
+  const c = e?.target; if (!c) return; const cam = c.object;
+  if (c.target.y < CAM_MIN_TGT_Y) { const d = CAM_MIN_TGT_Y - c.target.y; c.target.y += d; cam.position.y += d; }
+  if (cam.position.y >= CAM_SKIRT_TOP) return;
+  let dx = cam.position.x - LYRA_POS[0], dz = cam.position.z - LYRA_POS[2], r = Math.hypot(dx, dz);
+  if (r >= CAM_SKIRT_R) return;
+  if (r < 1e-4) { dx = 0; dz = 1; r = 1; }
+  cam.position.x = LYRA_POS[0] + (dx / r) * CAM_SKIRT_R; cam.position.z = LYRA_POS[2] + (dz / r) * CAM_SKIRT_R;
+}
 // rotazione di Lyra (pulsanti "Ruota"): angolo obiettivo, raggiunto con una rotazione morbida
 export const lyraRot = { target: 0, now: 0 };
 export const rotateLyra = (deg) => { lyraRot.target += THREE.MathUtils.degToRad(deg); };
