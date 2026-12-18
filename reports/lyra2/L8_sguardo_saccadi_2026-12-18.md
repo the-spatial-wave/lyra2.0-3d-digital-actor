@@ -37,3 +37,10 @@ Nuove voci nella riga Scene del PC e nella scheda 🎬 Scene del pannello VR: **
 1. Giudizio A/B sul Quest: v6 contro v5, catalogo saccadi contro catalogo B.
 2. Se approvate, le saccadi diventano la regola per i nuovi spostamenti di sguardo (0,08 s, `uscita`). Le copie v6 e catalogo saccadi prendono il posto degli originali nei pulsanti.
 3. 💡 Variante da valutare in seguito, non fatta: un blink accompagna gli spostamenti di sguardo più ampi (oltre ~15°), come fanno spesso le persone.
+
+## 5. Esito (18/12/2026)
+
+✅ **Saccadi approvate dall'utente sul Quest.**
+- **Regola per le scene nuove:** uno spostamento di sguardo è una saccade di `dur` 0,08 s con `ease` «uscita»; la testa resta più lenta e segue lo sguardo.
+- **Pulsanti (PC e pannello VR):** «🎬 R2 · Mi presento» apre la **R2 v6**; «🎬 Gesti · regia B» e «🎬 Gesti v36» aprono il **catalogo con saccadi**. Le voci separate di prova sono state tolte.
+- **Restano raggiungibili con `?scene=`:** R2 v5 e catalogo B senza saccadi, intatti. FPS del Quest non riferiti ❓.
