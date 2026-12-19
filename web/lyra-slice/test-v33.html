@@ -139,7 +139,31 @@
       #info { white-space: pre; font: 12px ui-monospace, monospace; margin-top: 6px; overflow-x: auto; }
       /* un solo gruppo di comandi: la barra dello Scene Player resta nascosta (la comanda la Sala di ripresa) */
       #scene-bar { display: none !important; }
+      /* 19/12 notte: Sala di ripresa a griglia (desktop). Sinistra monitor fisso (più largo), destra tre schede con linguette fisse
+         e contenuto che scorre, in basso la timeline a tutta larghezza (scorre in orizzontale al suo interno se serve). */
+      .st-hdr-title { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--line2); font-weight: 700; font-size: 15px; color: #dfe7fb; }
+      .st-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+      .st-side-tabs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); background: #0a1124; border-radius: 14px 14px 0 0; }
+      .st-side-tabs button { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 9px 4px; font-weight: 700; color: var(--mut); white-space: nowrap; }
+      .st-side-tabs button.on { background: #12334a; border-color: #2a6a85; color: #fff; }
+      .st-side-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px 16px; overscroll-behavior: contain; }
+      .st-pane[hidden] { display: none; }
+      .st-h3 { margin: 14px 0 4px; font-size: 13px; color: #fff; border-top: 1px solid var(--line); padding-top: 10px; }
+      .st-pane .st-vk { margin: 0; padding: 0; border: 0; background: none; }
+      .st-pane .st-vk-row { grid-template-columns: 1fr 96px 50px; }
+      .st-blk.c { cursor: pointer; } .st-blk.c.on { background: rgba(217,70,239,.45); box-shadow: 0 0 0 1px #fff inset; }
       @media (min-width: 761px) {
+        .studio { max-width: none; padding: 0 16px 12px; }
+        .st-top { padding: 8px 0; }
+        .st-cols { height: calc(100vh - 74px); margin-top: 10px; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; align-items: stretch; }
+        .st-monitor { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-height: 0; }
+        .st-stage { flex: 1 1 auto; height: auto; min-height: 0; }
+        .st-transport { flex: 0 0 auto; padding: 8px 12px; gap: 8px; }
+        #panel { grid-column: 2; grid-row: 1; }
+        .st-tl { grid-column: 1 / -1; grid-row: 2; padding: 8px 12px 10px; max-height: 34vh; overflow: auto; }
+        .st-tl > * { min-width: 760px; }
+        .st-tl .st-tl-head { margin-bottom: 4px; } .st-tl .st-tl-head h2 { font-size: 14px; } .st-tl .st-scn { display: inline; margin-left: 8px; }
+        .st-tl .st-words { margin-top: 6px; }
         /* editor aperto (a destra, 380 px): il repertorio si nasconde, Lyra resta visibile */
         body.ed-open .studio { padding-right: 400px; max-width: none; }
         body.ed-open #panel { display: none !important; }
@@ -151,8 +175,8 @@
         .st-title h1 { font-size: 28px; margin-top: 14px; }
         .st-title p { margin-bottom: 12px; }
         .st-cols { grid-template-columns: 1fr; gap: 14px; }
-        .st-main { display: contents; }   /* telefono: monitor, poi repertorio, poi timeline */
-        .st-monitor { order: 1; } #panel { order: 2; } .st-tl { order: 3; } .st-vk { order: 4; } .st-words { margin-left: 0; }
+        .st-monitor { order: 1; } #panel { order: 2; } .st-tl { order: 3; } .st-words { margin-left: 0; }   /* telefono: monitor, schede, timeline */
+        .st-hdr-title { display: none; }
         .st-stage { height: 62vh; }
         .st-hud-title { display: none; }
         .st-transport { flex-wrap: wrap; } .st-seek { flex: 1 1 100%; order: 5; } .st-fmt, .st-zoom { display: none; }   /* sul telefono il monitor resta a tutta larghezza */

@@ -1232,9 +1232,17 @@ const hudTitle = () => {
 };
 const fmtDur = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '');
 
-function Panel({ part = 'side' }) {
+// 19/12 notte: colonna destra della Sala a tre schede (Produzione, Volto, Repertorio), linguette fisse e contenuto che scorre.
+// Le tre schede restano montate (quella chiusa è solo nascosta): scena aperta, punto della timeline e modifiche non si perdono.
+// La timeline chiede di aprire una scheda con l'evento 'lyra-sala' (clic su una chiave → Volto, su un gesto → Produzione).
+const SALA_TABS = [['prod', '🎬 Produzione'], ['volto', '🙂 Volto'], ['rep', '📚 Repertorio']];
+const SALA = { tab: 'rep' };
+function Panel({ part = 'side', voltoOpen }) {
   const [, force] = useState(0);
   const [tab, setTab] = useState('scene');
+  const [sala, setSala] = useState(SALA.tab);
+  const vaiA = (k) => { SALA.tab = k; setSala(k); };
+  useEffect(() => { const h = (e) => vaiA(e.detail); window.addEventListener('lyra-sala', h); return () => window.removeEventListener('lyra-sala', h); }, []);
   useEffect(() => { const id = setInterval(() => force((x) => x + 1), 500); return () => clearInterval(id); }, []);
   const T = () => window.__t33;
   const btn = (label, fn, on = false, title) => <button title={title} style={on ? { outline: '2px solid #7ff' } : undefined} onClick={() => { fn(); force((x) => x + 1); }}>{label}</button>;
@@ -1330,9 +1338,28 @@ function Panel({ part = 'side' }) {
   if (typeof document !== 'undefined') document.body.classList.toggle('ed-open', !!(ED.on || HE.on));   // editor aperto: il repertorio si nasconde, Lyra resta visibile
   const item = (key, on, titolo, sotto, extra, onClick) => <button key={key} className={'st-item' + (on ? ' on' : '')} onClick={() => { onClick(); setTimeout(() => force((x) => x + 1), 120); }}>
     <span className="st-thumb">{titolo.slice(0, 1)}</span><span className="st-item-txt"><b>{titolo}</b>{sotto && <small>{sotto}</small>}</span>{extra && <span className="st-item-x">{extra}</span>}</button>;
-  return <aside id="panel">
-    <div className="card st-rep">
-      <h2>Repertorio</h2>
+  const produzione = <>
+      {!SITE_ONLY && <SchedaP1 onOpen={(n) => { window.__sceneGlb = null; ripFree(); SCENE.data = null; openScene(n); force((x) => x + 1); }} />}
+      <h3 className="st-h3">Riprese, export e strumenti</h3>
+      <div className="btns">
+      {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
+        {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36b_regia_catalogo_saccadi'); }, SCENE.on && SCENE.name === 'gesti_v36b_regia_catalogo_saccadi', 'REGIA B con sguardi rapidi (saccadi 0,08 s, approvate 18/12; senza saccadi con ?scene=gesti_v36b_regia_catalogo, catalogo v3 con ?scene=gesti_v36_catalogo_v3): Presenza B + cinque gesti v36b con sguardo, testa e volto, frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
+        {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento_v6'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento_v6', 'R2 v6 = v5 su Presenza B + sguardi rapidi (saccadi 0,08 s), approvata 18/12 (v5 con ?scene=scena02_r2_sig_presento_v5, v4 con ?scene=scena02_r2_sig_presento_v4): copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
+        {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
+          : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
+        {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
+        <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
+      </div>
+      <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>
+      <details className="sec"><summary>Configurazione di ripresa</summary>
+        <div className="hint" style={{ marginTop: 2 }}>{lightTag()}</div>
+        <div className="btns">
+          {btn('↻ Rileggi il file', () => SCENE.on && sceneReload(), false, 'rilegge il file della scena aperta (tempi e azioni modificati)')}
+          {SCENE.on && SCENE.data?.confronto !== null && btn('A/B', sceneAB, false, 'confronto A/B: scena originale ↔ alternativa, stessa posizione')}
+        </div>
+      </details>
+    </>;
+  const repertorio = <>
       <div className="st-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'scene' && <div className="st-list">{SC_ORDER.map((n) => item(n, SCENE.on && SCENE.name === n, SC_INFO[n][0], SC_INFO[n][1], fmtDur(SC_DUR[n]), () => ripSelect(n)))}
         {RIPRESE.list.length > 0 && <div className="st-sub">Riprese con il volto ritoccato</div>}
@@ -1344,46 +1371,37 @@ function Panel({ part = 'side' }) {
         <div className="hint">Le pose si provano a scena chiusa.</div></div>}
       {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l]) => item(k, SCENE.on && SCENE.name === RIP_CAT && RIP.gestureLast === k, l, 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
         {btn('↻ Rifai l’ultimo gesto', () => RIP.gestureLast && ripGesture(RIP.gestureLast))}</div>}
-      <div className="hint">Trascina su Lyra per ruotare; rotellina o due dita per lo zoom.</div>
+      <div className="hint">A scena chiusa: trascina su Lyra per ruotare, rotellina o due dita per lo zoom. Con una scena aperta la camera si regola sotto il monitor.</div>
 
-      <details className="sec"><summary>Configurazione di ripresa</summary>
-        <div className="hint" style={{ marginTop: 2 }}>{lightTag()}</div>
-        <div className="btns">
-
-          {btn('↻ Rileggi il file', () => SCENE.on && sceneReload(), false, 'rilegge il file della scena aperta (tempi e azioni modificati)')}
-          {SCENE.on && SCENE.data?.confronto !== null && btn('A/B', sceneAB, false, 'confronto A/B: scena originale ↔ alternativa, stessa posizione')}
-        </div>
-      </details>
-      <details className="sec"><summary>🎬 Produzione</summary>
-      <div className="btns">
-      {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
-        {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36b_regia_catalogo_saccadi'); }, SCENE.on && SCENE.name === 'gesti_v36b_regia_catalogo_saccadi', 'REGIA B con sguardi rapidi (saccadi 0,08 s, approvate 18/12; senza saccadi con ?scene=gesti_v36b_regia_catalogo, catalogo v3 con ?scene=gesti_v36_catalogo_v3): Presenza B + cinque gesti v36b con sguardo, testa e volto, frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
-        {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento_v6'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento_v6', 'R2 v6 = v5 su Presenza B + sguardi rapidi (saccadi 0,08 s), approvata 18/12 (v5 con ?scene=scena02_r2_sig_presento_v5, v4 con ?scene=scena02_r2_sig_presento_v4): copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
-        {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
-          : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
-        {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
-        <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
-      </div>
-      <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>
-      {!SITE_ONLY && <SchedaP1 onOpen={(n) => { window.__sceneGlb = null; ripFree(); SCENE.data = null; openScene(n); force((x) => x + 1); }} />}
-      </details>
+    </>;
+  return <aside id="panel" className="card st-side">
+    <div className="st-side-tabs" role="tablist">{SALA_TABS.filter(([k]) => k !== 'volto' || !SITE_ONLY).map(([k, l]) => <button key={k} role="tab" aria-selected={sala === k} className={sala === k ? 'on' : ''} onClick={() => vaiA(k)}>{l}</button>)}</div>
+    <div className="st-side-body">
+      <div hidden={sala !== 'prod'} className="st-pane">{produzione}</div>
+      {!SITE_ONLY && <div hidden={sala !== 'volto'} className="st-pane">
+        <VoltoEditor onOpen={voltoOpen} />{!(SCENE.on && SCENE.data) && <div className="hint">Apri una scena (Repertorio o Produzione): qui compaiono i cursori delle microespressioni e i comandi della chiave selezionata. Clic su un rombo della traccia Volto per sceglierla.</div>}
+      </div>}
+      <div hidden={sala !== 'rep'} className="st-pane">{repertorio}</div>
     </div>
   </aside>;
 }
 
 function Studio() {
   const [, force] = useState(0);
+  useEffect(() => {   // 19/12 notte: il monitor cambia misura con la griglia (timeline, finestra): si reinquadra il formato
+    const st = document.querySelector('.st-stage'); if (!st || !window.ResizeObserver) return;
+    const ro = new ResizeObserver(() => reframe()); ro.observe(st); return () => ro.disconnect();
+  }, []);
   const arch = () => { ARCH.open = !ARCH.open; force((x) => x + 1); if (ARCH.open) setTimeout(() => document.getElementById('archivio')?.scrollIntoView({ behavior: 'smooth' }), 60); };
   return <div className="studio">
     <header className="st-top">
       <span className="st-logo"><span className="st-mark">L</span><b>Lyra</b><span>Digital Actor</span></span>
+      <span className="st-hdr-title">Sala di ripresa</span>
       <span className="sp" />
       <button className="st-ghost" onClick={arch} aria-expanded={ARCH.open} title="modelli, scene, provini e strumenti precedenti">🗄 Archivio</button>
       {VR && <button className="st-vr" onClick={() => store.enterVR()} title="entra nella scena con il visore (Quest)">🥽 VR</button>}
     </header>
-    <div className="st-title"><h1>Sala di ripresa</h1><p>Scegli una scena o prova un’espressione di Lyra.</p></div>
     <div className="st-cols">
-      <main className="st-main">
         <section className="card st-monitor">
           <div className="st-stage">
             <Canvas camera={{ position: [0, 1.15, 1.0], fov: 40 }} gl={{ antialias: true }}>
@@ -1393,10 +1411,8 @@ function Studio() {
           </div>
           <Transport onFormato={(f) => { SCENE.formato = f; reframe(); force((x) => x + 1); }} onPlay={() => { ripPlay(); force((x) => x + 1); }} onRestart={() => { ripRestart(); force((x) => x + 1); }} onClose={() => { closeScene(); force((x) => x + 1); }} />
         </section>
-        <SceneTimeline pronta={() => !SCENE.on && SC_INFO[RIP.scene]?.[0]} modifica={!SITE_ONLY} />
-        {!SITE_ONLY && <VoltoEditor onOpen={async (n) => { await RIPRESE.carica(); ripSelect(n); for (let i = 0; i < 50 && !(SCENE.on && SCENE.name === n); i++) await sleep(100); force((x) => x + 1); }} />}
-      </main>
-      <Panel />
+      <Panel voltoOpen={async (n) => { await RIPRESE.carica(); ripSelect(n); for (let i = 0; i < 50 && !(SCENE.on && SCENE.name === n); i++) await sleep(100); force((x) => x + 1); }} />
+      <SceneTimeline pronta={() => !SCENE.on && SC_INFO[RIP.scene]?.[0]} modifica={!SITE_ONLY} />
     </div>
     {ARCH.open && <section id="archivio" className="card st-archive">
       <div className="st-arch-head"><h2>🗄 Archivio</h2><span className="hint">modelli, scene, provini e strumenti precedenti (i GLB storici si caricano solo quando li scegli)</span><span className="sp" /><button className="st-ghost" onClick={arch}>✕ Chiudi archivio</button></div>

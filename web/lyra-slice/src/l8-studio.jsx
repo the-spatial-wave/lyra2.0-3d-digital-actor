@@ -59,6 +59,14 @@ export function MonitorHud({ info }) {
   </div>;
 }
 
+// 19/12 notte: la timeline apre la scheda giusta a destra (evento 'lyra-sala', ascoltato dal pannello) e porta in vista
+// i comandi (scorre solo il contenuto della colonna, non la pagina)
+export function sala(scheda, sel) {
+  window.dispatchEvent(new CustomEvent('lyra-sala', { detail: scheda }));
+  if (sel) setTimeout(() => { const el = document.querySelector(sel), box = el?.closest('.st-side-body'); if (!el || !box) return;
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - 12; }, 260);
+}
+
 /** Timeline della scena aperta (sola lettura, clic = vai a quel punto). */
 export function SceneTimeline({ pronta, modifica = false }) {
   tick(100);
@@ -82,7 +90,7 @@ export function SceneTimeline({ pronta, modifica = false }) {
   cp.forEach((a, i) => {
     if (!a.gesto || a.gesto.endsWith('_rilascio') || !a.dur) return;
     const r = cp.slice(i + 1).find((b) => b.gesto === a.gesto + '_rilascio');
-    corpo.push({ t: a.t, fine: r ? r.t + (r.dur || 0) : a.t + a.dur, nome: nomeGesto(a.gesto) });
+    corpo.push({ t: a.t, fine: r ? r.t + (r.dur || 0) : a.t + a.dur, arrivo: a.t + a.dur, nome: nomeGesto(a.gesto), gesto: a.gesto });
   });
   const es = tr.espressioni || [], volto = [];
   es.forEach((a, i) => { if (!a.preset) return; const nx = es.slice(i + 1).find((b) => b.t > a.t); volto.push({ t: a.t, fine: nx ? nx.t + (nx.preset ? 0 : nx.dur || 0) : D, nome: nomePreset(a.preset) }); });   // fino al cambio successivo (se torna a riposo, fino alla fine del ritorno)
@@ -98,7 +106,8 @@ export function SceneTimeline({ pronta, modifica = false }) {
     const track = e.currentTarget.parentElement, r = track.getBoundingClientRect(); scenePause(); VOLTO.sel = c; VOLTO.ctl = null;
     let mosso = false;
     const mv = (ev) => { const t = Math.round(Math.min(D - 0.05, Math.max(0, ((ev.clientX - r.left) / r.width) * D)) * 100) / 100; if (Math.abs(t - c.t) >= 0.01) { c.t = t; mosso = true; VOLTO.dirty = true; sceneSeek(t + (c.entrata ?? DEF.entrata)); } };
-    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (!mosso) sceneSeek(c.t + (c.entrata ?? DEF.entrata)); VOLTO.fineTrascina = performance.now(); VOLTO.v++; };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (!mosso) sceneSeek(c.t + (c.entrata ?? DEF.entrata)); VOLTO.fineTrascina = performance.now(); VOLTO.v++;
+      sala('volto', '.st-vk-sel'); };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
   };
   const parole = voci.flatMap((v) => v.parole.map((t, j) => ({ t, w: v.testi[j] })));
@@ -109,7 +118,8 @@ export function SceneTimeline({ pronta, modifica = false }) {
     <div className="st-tl-row st-tl-ruler"><span className="st-tl-name" /><div className="st-tl-track">{segni.map((s) => <span key={s} style={{ left: X(s) }}>{tc(s).slice(0, 5)}</span>)}</div></div>
     {voci.length > 0 && riga('Voce Sara', 'v', voci.map((v, i) => <span key={i} className="st-blk v" style={{ left: X(v.t), width: v.fine > v.t ? W(v.t, v.fine) : '0.6%' }}>
       {v.parole.map((w, j) => <i key={j} style={{ left: `${((w - v.t) / Math.max(0.01, v.fine - v.t)) * 100}%` }} />)}</span>))}
-    {riga('Corpo', 'c', corpo.map((b, i) => <span key={i} className="st-blk c" style={{ left: X(b.t), width: W(b.t, b.fine) }} title={`${b.nome} · ${num(b.t, 2)}–${num(b.fine, 2)} s`}>{b.nome}</span>))}
+    {riga('Corpo', 'c', corpo.map((b, i) => <span key={i} className={'st-blk c' + (VOLTO.gesto === b.t ? ' on' : '')} style={{ left: X(b.t), width: W(b.t, b.fine) }} title={`${b.nome} · ${num(b.t, 2)}–${num(b.fine, 2)} s · clic = Lyra con la mano in posa e i comandi del gesto in Produzione`}
+      onClick={(e) => { e.stopPropagation(); scenePause(); sceneSeek(b.arrivo); VOLTO.gesto = b.t; window.dispatchEvent(new CustomEvent('lyra-gesto', { detail: { t: b.t, gesto: b.gesto } })); sala('prod', '.st-batt.on'); }}>{b.nome}</span>))}
     {riga('Volto', 'f', <>{volto.map((b, i) => <span key={i} className="st-blk f" style={{ left: X(b.t), width: W(b.t, b.fine) }} title={`${b.nome} · da ${num(b.t, 2)} s`}>{b.nome}</span>)}
       {chiavi.map((c, i) => <span key={'k' + i} className={'st-key-env' + (VOLTO.sel === c ? ' on' : '')} style={{ left: X(c.t), width: W(c.t, fineChiave(c)) }} />)}
       {chiavi.map((c, i) => <b key={'d' + i} className={'st-key' + (VOLTO.sel === c ? ' on' : '')} style={{ left: X(c.t) }} onPointerDown={trascina(c)} onClick={(e) => e.stopPropagation()}
@@ -123,7 +133,7 @@ export function SceneTimeline({ pronta, modifica = false }) {
 // VOLTO.bozza = pesi dei cursori non ancora fissati (si vedono SOLO a scena ferma e mai nell'export); VOLTO.sel = chiave selezionata
 // (i cursori modificano direttamente lei). Le chiavi vivono in SCENE.data.tracce.volto_chiavi: la riproduzione le usa subito,
 // il file su disco non cambia finché non si salva una nuova ripresa.
-export const VOLTO = { bozza: null, ctl: null, sel: null, iv: [], ivDi: null, dirty: false, base: false, v: 0, sorriso: null };
+export const VOLTO = { bozza: null, ctl: null, sel: null, iv: [], ivDi: null, dirty: false, base: false, v: 0, sorriso: null, gesto: null };   // gesto = inizio del blocco Corpo cliccato
 function ivSync() {
   const d = SCENE.data; if (!d || VOLTO.ivDi === d) return;
   VOLTO.ivDi = d; VOLTO.iv = [];

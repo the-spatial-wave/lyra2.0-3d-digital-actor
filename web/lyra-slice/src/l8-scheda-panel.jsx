@@ -43,6 +43,7 @@ export function SchedaP1({ onOpen }) {
   const [res, setRes] = useState(null);
   const [msg, setMsg] = useState('');
   const [mod_, setMod_] = useState(0);   // contatore delle modifiche: ognuna ricompila (con un breve ritardo)
+  const [batt, setBatt] = useState(-1);   // 19/12 notte: battuta del gesto cliccato nella timeline (evidenziata)
   const busy = useRef(false), again = useRef(false), origine = useRef(null);   // origine = scheda o ripresa da cui si parte (↺)
   const elenco = () => fetch('/__scheda').then((r) => r.json()).then(setEl).catch(() => setMsg('server del PC non raggiungibile'));
   useEffect(() => { elenco(); fetch('/scene/gesti_moduli_v36b.json').then((r) => r.json()).then(setMod).catch(() => {}); }, []);
@@ -53,6 +54,19 @@ export function SchedaP1({ onOpen }) {
     window.addEventListener('lyra-ripresa-salvata', h); return () => window.removeEventListener('lyra-ripresa-salvata', h);
   }, []);
 
+  useEffect(() => {   // 19/12 notte: clic su un gesto nella timeline → la scheda della scena aperta (se non è già qui) e la sua battuta
+    const h = async (e) => {
+      const d = SCENE.data, ag = d?.compilazione?.agganci || [];
+      if (!d?.scheda) { setBatt(-1); setMsg('questa scena non viene da una scheda: i gesti si regolano solo nelle scene di produzione (es. «Visita allo studio»)'); return; }
+      const a = ag.reduce((m, x) => (Math.abs(x.entrata - e.detail.t) < Math.abs((m?.entrata ?? 1e9) - e.detail.t) ? x : m), null);
+      if (sch?.id !== d.scheda.id || res?.nome !== SCENE.name) {
+        if (/_scheda_v\d+$/.test(SCENE.name)) origine.current = { ripresa: SCENE.name }; else if (!origine.current) origine.current = { id: d.scheda.id };
+        await carica(d.scheda); setRes({ nome: SCENE.name, agganci: ag, avvisi: d.compilazione?.avvisi || [] });
+      }
+      setBatt(a && Math.abs(a.entrata - e.detail.t) < 0.05 ? a.battuta - 1 : -1);
+    };
+    window.addEventListener('lyra-gesto', h); return () => window.removeEventListener('lyra-gesto', h);
+  });
   const carica = async (s) => {
     setSch(s); setRes(null); setMsg(''); setMod_(0);
     try { const tl = await (await fetch(`/l7a/scene/${s.voce.clip.slice(6)}.timeline.json?t=${Date.now()}`)).json(); setParole(paroleDellaVoce(tl)); }
@@ -113,7 +127,7 @@ export function SchedaP1({ onOpen }) {
       {sch.battute.map((b, i) => {
         const pw = parole.filter((p) => p.b === i), occ = (p) => pw.filter((q) => q.n === p.n).indexOf(p) + 1;
         const ag = aggancio(i + 1), su = (p) => b.gesto && p.n === norm(b.parola) && occ(p) === (b.occorrenza || 1);
-        return <div key={i} style={S.row}>
+        return <div key={i} className={'st-batt' + (batt === i ? ' on' : '')} style={batt === i ? { ...S.row, borderColor: '#d946ef', boxShadow: '0 0 0 1px rgba(217,70,239,.45)' } : S.row}>
           <span style={{ color: '#9ab' }}>{i + 1}.</span> «{b.testo}»{b.pausa_dopo ? <span className="hint"> · pausa {String(b.pausa_dopo).replace('.', ',')} s</span> : null}
           <div style={{ marginTop: 3 }}>
             <select style={S.sel} value={b.gesto || ''} title="gesto della battuta" onChange={(e) => imposta(i, e.target.value
