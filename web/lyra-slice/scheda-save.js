@@ -26,8 +26,9 @@ export function elenco() {
 
 /** Compila la scheda e scrive la ripresa. Errore leggibile se la voce non è stata generata.
  *  chiavi (19/12 sera): chiavi del volto da mettere nella scheda (quelle della scena aperta, anche non ancora salvate);
- *  firma: 'nuova' = le chiavi sono state appena posate/riviste sulla voce attuale (salvataggio dal Volto), altrimenti si
- *  conserva la firma che la scheda aveva già. ripresa: {base} per l'elenco «Riprese con il volto ritoccato». */
+ *  firma: 'nuova' = le chiavi sono state appena posate/riviste sulla voce attuale (salvataggio dal Volto); un oggetto =
+ *  impronta della voce su cui le chiavi sono state posate (dalla scena aperta: { firma } oppure { clip, inizio_parlato }
+ *  se non hanno ancora un'impronta); assente = quella che la scheda aveva già. ripresa: {base} per l'elenco «Riprese con il volto ritoccato». */
 export function compilaESalva(scheda, { salva = false, chiavi, firma, base } = {}) {
   scheda = JSON.parse(JSON.stringify(scheda));
   const id = safe(scheda?.id); if (!id) throw new Error('scheda senza id');
@@ -38,7 +39,14 @@ export function compilaESalva(scheda, { salva = false, chiavi, firma, base } = {
   const tl = readJ(tlf);
   if (chiavi !== undefined) {
     const ch = pulisci(chiavi);
-    if (ch.length) scheda.volto = { chiavi: ch, firma: firma === 'nuova' || !scheda.volto?.firma ? firmaVoce(scheda, tl) : scheda.volto.firma };
+    let f = scheda.volto?.firma;
+    if (firma === 'nuova') f = firmaVoce(scheda, tl);
+    else if (firma?.impronta) f = firma;
+    else if (firma?.clip) {   // chiavi posate su una voce ancora senza impronta: si calcola su QUELLA voce, non sulla nuova
+      const vf = path.join(DIRS.voce, safe(String(firma.clip).slice(6)) + '.timeline.json');
+      f = fs.existsSync(vf) ? firmaVoce({ voce: { clip: firma.clip }, inizio_parlato: firma.inizio_parlato }, readJ(vf)) : { clip: firma.clip, impronta: 'sconosciuta' };
+    }
+    if (ch.length) scheda.volto = { chiavi: ch, firma: f || firmaVoce(scheda, tl) };
     else delete scheda.volto;
   }
   const { scena, avvisi, agganci } = compila(scheda, tl, moduli);
@@ -66,7 +74,7 @@ export default function schedaSave() {
       if (req.method !== 'POST') return send({}, 405);
       let body = ''; req.on('data', (c) => { body += c; if (body.length > 1e6) req.destroy(); });
       req.on('end', () => {
-        try { const j = JSON.parse(body); send(compilaESalva(j.scheda, { salva: !!j.salva, chiavi: j.chiavi, base: j.base })); } catch (e) { send({ errore: String(e.message || e) }, 400); }
+        try { const j = JSON.parse(body); send(compilaESalva(j.scheda, { salva: !!j.salva, chiavi: j.chiavi, firma: j.firma, base: j.base })); } catch (e) { send({ errore: String(e.message || e) }, 400); }
       });
     });
   } };

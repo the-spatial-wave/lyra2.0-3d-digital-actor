@@ -56,7 +56,7 @@ export function salvaRipresa(base, chiavi) {
 export function elencoRiprese() {
   const r = [];
   for (const f of fs.readdirSync(DIR)) {
-    if (!f.endsWith('.json')) continue;
+    if (!f.endsWith('.json') || f.endsWith('_scheda_prova.json')) continue;   // le prove non salvate non sono riprese
     try { const s = fs.readFileSync(path.join(DIR, f), 'utf8'); if (!s.includes('"ripresa_volto"')) continue;
       const j = JSON.parse(s); r.push({ nome: f.slice(0, -5), base: j.ripresa_volto.base, chiavi: j.tracce?.volto_chiavi?.length || 0, durata: j.durata, titolo: j.scheda ? String(j.nome || '').split(' · ')[0] : null }); } catch { /* file non leggibile */ }
   }

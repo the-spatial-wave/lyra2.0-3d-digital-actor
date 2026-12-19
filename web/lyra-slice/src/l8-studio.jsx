@@ -212,7 +212,7 @@ export function VoltoEditor({ onOpen }) {
     <div className="st-vk-act">
       <button className="st-play" onClick={aggiungi} disabled={!!sel} title={sel ? 'deseleziona la chiave (↩ Volto di base) per crearne un’altra' : 'fissa i cursori come chiave al tempo del cursore'}>＋ Aggiungi chiave a {num(SCENE.t, 2)} s</button>
       <button className="st-ghost" onClick={base}>↩ Volto di base</button>
-      <button className="st-ghost" onClick={salva} disabled={busy || !VOLTO.dirty}>💾 Salva come nuova ripresa</button>
+      <button className="st-ghost" onClick={salva} disabled={busy || (!VOLTO.dirty && !voceCambiata)} title={voceCambiata && !VOLTO.dirty ? 'conferma le chiavi sulla voce attuale (dopo averle riviste)' : undefined}>💾 Salva come nuova ripresa</button>
       <button className="st-ghost" onClick={annulla} disabled={!VOLTO.dirty}>↺ Annulla modifiche</button>
     </div>
     {sel && <div className="st-vk-sel">

@@ -16,7 +16,10 @@ const leggiScena = async (n) => {   // un file appena salvato in public/ per un 
   for (let i = 0; i < 40; i++) { const r = await fetch(`/scene/${n}.json?t=${Date.now()}`); if ((r.headers.get('content-type') || '').includes('json')) return r.json(); await new Promise((x) => setTimeout(x, 150)); }
   throw new Error('ripresa non leggibile: ' + n);
 };
-const chiaviAperte = (scheda) => (SCENE.on && SCENE.data?.scheda?.id === scheda.id ? SCENE.data.tracce?.volto_chiavi || [] : scheda.volto?.chiavi || []);
+const aperta = (scheda) => SCENE.on && SCENE.data?.scheda?.id === scheda.id;
+const chiaviAperte = (scheda) => (aperta(scheda) ? SCENE.data.tracce?.volto_chiavi || [] : scheda.volto?.chiavi || []);
+// impronta della voce su cui le chiavi sono state posate: se la scheda ora ha un'altra voce (testo nuovo) arriva l'avviso
+const firmaAperta = (scheda) => { const s = aperta(scheda) ? SCENE.data.scheda : scheda; return s?.volto?.firma || (s ? { clip: s.voce?.clip, inizio_parlato: s.inizio_parlato ?? 1.4 } : undefined); };
 
 const S = {
   sel: { background: '#111822', color: '#dde', border: '1px solid #345', borderRadius: 4, padding: '2px 4px', maxWidth: '100%' },
@@ -75,11 +78,13 @@ export function SchedaP1({ onOpen }) {
     busy.current = true;
     setMsg(salva ? 'salvo…' : 'compilo…');
     try {
-      const r = await (await fetch('/__scheda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scheda, salva, chiavi, base: origine.current?.ripresa || scheda.id }) })).json();
+      const r = await (await fetch('/__scheda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scheda, salva, chiavi, firma: firmaAperta(scheda), base: origine.current?.ripresa || scheda.id }) })).json();
       if (r.avvisi?.some((a) => a.includes('voce è cambiata'))) window.dispatchEvent(new CustomEvent('lyra-volto-avviso'));
       if (r.errore) { setMsg('❌ ' + r.errore); return false; }
       setRes(r); setSch((x) => (x && chiavi.length ? { ...x, volto: { ...x.volto, chiavi } } : x));
-      const vk = r.chiavi ? (r.chiavi === 1 ? ' · la chiave del volto resta al suo posto' : ` · le ${r.chiavi} chiavi del volto restano al loro posto`) : '';
+      const vc = r.avvisi?.some((a) => a.includes('voce è cambiata'));
+      const vk = !r.chiavi ? '' : vc ? ` · ⚠ ${r.chiavi === 1 ? 'la chiave del volto è rimasta allo stesso istante' : `le ${r.chiavi} chiavi del volto sono rimaste agli stessi istanti`}, ma la voce è cambiata: rivedile`
+        : r.chiavi === 1 ? ' · la chiave del volto resta al suo posto' : ` · le ${r.chiavi} chiavi del volto restano al loro posto`;
       setMsg(salva ? `💾 salvata: ${r.nome}${vk} · si riapre con ?scene=${r.nome}` : `prova ricompilata (${r.durata} s)${vk}: ▶ Play per vederla`);
       if (salva) { elenco(); origine.current = { ripresa: r.nome }; } onOpen(r.nome); return true;
     } catch { setMsg('❌ server del PC non raggiungibile'); return false; }
