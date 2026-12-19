@@ -11,7 +11,7 @@ import { createExpressions } from './speech-life.js';
 const LS_DRAFT = 'lyra_ed_draft', LS_PRESETS = 'lyra_ed_presets';
 const clone = (o) => JSON.parse(JSON.stringify(o || {}));
 const nz = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => Math.abs(v) > 1e-4).map(([k, v]) => [k, +(+v).toFixed(4)]));
-const GROUPS = [['Occhi', /^eye/], ['Sopracciglia', /^brow/], ['Guance e naso', /^(cheek|nose)/], ['Bocca', /^mouth/], ['Mandibola', /^jaw/],
+export const GROUPS = [['Occhi', /^eye/], ['Sopracciglia', /^brow/], ['Guance e naso', /^(cheek|nose)/], ['Bocca', /^mouth/], ['Mandibola', /^jaw/],
   ['Lingua', /^tongue/], ['Correttivi Lyra', /^LYRA_/], ['Visemi', /^viseme_/], ['Altro', /./]];
 
 export const ED = {

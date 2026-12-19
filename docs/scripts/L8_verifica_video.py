@@ -1,7 +1,7 @@
 """L8 (19/12) — controllo di un video esportato dalla Sala di ripresa (sola lettura). PyAV + numpy.
 Uso: tools/venv_stt/Scripts/python.exe -I docs/scripts/L8_verifica_video.py <video> <scena.json> <timeline.json> [--wav <voce.wav>] [--bocca x0 y0 x1 y1 t0 t1]
 --wav: confronta i tratti di voce del file con quelli della voce originale spostati all'istante del parlato (stesso metodo, nessun errore di soglia).
---bocca: movimento della bocca (differenza tra fotogrammi nel riquadro, frazioni 0–1) contro l'inviluppo dell'audio fra t0 e t1: ritardo stimato.
+--bocca: apertura della bocca (quanto è scuro l'interno della bocca nel riquadro, frazioni 0–1) contro l'inviluppo dell'audio fra t0 e t1: ritardo stimato.
 Stampa: formato e durata (video e audio), inizio dei tratti di voce nel file confrontato con l'inizio atteso delle battute
 (istante del parlato nella scena + inizio della battuta nella timeline di Sara)."""
 import sys, json
@@ -72,8 +72,7 @@ if b:
         if t < ta - 0.2 or t > tb + 0.2: continue
         g = f.to_ndarray(format='gray').astype(np.float32); H, W = g.shape
         r = g[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]
-        if prev is not None: ts.append(t); mv.append(np.abs(r - prev).mean())
-        prev = r
+        ts.append(t); mv.append(np.clip(np.percentile(r, 50) - r, 0, None).mean())   # parti più scure della mediana del riquadro = bocca aperta
     ts, mv = np.array(ts), np.array(mv)
     env = np.interp(ts, t0 + np.arange(len(rms)) * 0.01, rms)
     best = None
