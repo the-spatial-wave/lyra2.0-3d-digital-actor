@@ -41,4 +41,34 @@ const bad = compila({ ...scheda, battute: [{ ...scheda.battute[0], testo: 'Oggi 
 ok(bad.avvisi.some((x) => x.includes('rigenera la voce')), 'testo cambiato → avviso «rigenera la voce»');
 const miss = compila({ ...scheda, battute: [{ ...scheda.battute[0], parola: 'viaggio' }] }, tl, moduli);
 ok(miss.avvisi.some((x) => x.includes('non trovata')) && miss.agganci.length === 0, 'parola assente → avviso, nessun gesto');
+
+// 3) P2 (19/12): la ripresa v2 APPROVATA (gesto su «prova», voce vera di Sara) si ricompila identica
+const tlv = J('l7a/scene/prova_propongo.timeline.json'), v2 = J('scene/prova_propongo_scheda_v2.json');
+const rv2 = compila(v2.scheda, tlv, moduli);
+ok(uguali(v2.tracce, rv2.scena.tracce) && uguali(rv2.scena.tracce, v2.tracce), 'ripresa prova_propongo_scheda_v2 (approvata) ricompilata identica');
+const z = structuredClone(v2.scheda); Object.assign(z.battute[0], { gesto_dt: 0, rilascio_dt: 0 });
+ok(JSON.stringify(compila(z, tlv, moduli).scena.tracce) === JSON.stringify(rv2.scena.tracce), 'gesto_dt = rilascio_dt = 0 → scena identica');
+
+// 4) P2: ±0,1 s sposta solo il gesto (corpo + volto/testa/occhi agganciati), non la voce né la camera
+const sposta = (patch) => { const s = structuredClone(v2.scheda); Object.assign(s.battute[0], patch); return compila(s, tlv, moduli); };
+const base = rv2.agganci[0], pg = sposta({ gesto_dt: -0.1 }), pr = sposta({ rilascio_dt: 0.1 });
+const d = (x, y) => Math.round((x - y) * 100) / 100;
+ok(d(pg.agganci[0].entrata, base.entrata) === -0.1 && d(pg.agganci[0].arrivo, base.arrivo) === -0.1 && pg.agganci[0].rilascio === base.rilascio,
+  `mano −0,1 s: entrata ${base.entrata} → ${pg.agganci[0].entrata}, arrivo ${base.arrivo} → ${pg.agganci[0].arrivo}, rilascio invariato`);
+ok(d(pr.agganci[0].rilascio, base.rilascio) === 0.1 && pr.agganci[0].arrivo === base.arrivo,
+  `rilascio +0,1 s: ${base.rilascio} → ${pr.agganci[0].rilascio}, arrivo invariato`);
+for (const [nome, r] of [['mano −0,1', pg], ['rilascio +0,1', pr]])
+  ok(['parlato', 'camera'].every((k) => JSON.stringify(r.scena.tracce[k]) === JSON.stringify(rv2.scena.tracce[k])), `${nome}: voce e camera identiche`);
+const occhiG = (r) => r.scena.tracce.testa.filter((x) => x.nota?.includes('Ti propongo')).map((x) => x.t);
+ok(occhiG(pg).length > 0 && occhiG(pg).some((t, i) => d(t, occhiG(rv2)[i]) === -0.1) && occhiG(pg).every((t, i) => d(t, occhiG(rv2)[i]) === -0.1 || d(t, occhiG(rv2)[i]) === 0), 'la testa del gesto segue la mano (ancora A) e resta sul rilascio (ancora R)');
+const corta = sposta({ rilascio_dt: -1 });
+ok(corta.avvisi.some((x) => x.includes('tenuta')) && d(corta.agganci[0].rilascio, corta.agganci[0].arrivo) === 0.3, 'rilascio troppo anticipato → tenuta minima 0,30 s con avviso');
+// 5) P2: espressione per battuta (solo con un gesto) e salvataggio con le regolazioni
+const espr = (e) => sposta({ espressione: e }).scena.tracce.espressioni.filter((x) => x.nota?.startsWith('volto di'));
+const sc = espr('LYRA_v36b_sopracciglio'), vg = rv2.scena.tracce.espressioni.filter((x) => x.nota?.startsWith('volto di'));
+ok(sc.length === 1 && sc[0].preset === 'LYRA_v36b_sopracciglio' && sc[0].t === vg[0].t && sc[0].dur === vg[0].dur, `espressione scelta (Sopracciglio) con i tempi del gesto: ${sc[0]?.t} s`);
+ok(espr('neutra').length === 0, 'espressione «neutra» → nessun volto per il gesto');
+ok(sposta({ espressione: 'LYRA_Signature_Smile_70' }).avvisi.some((x) => x.startsWith('⚠') && x.includes('bocca')), 'preset con bocca durante la voce → avviso ⚠');
+const salvata = sposta({ gesto_dt: 0.1, rilascio_dt: -0.1 }).scena, riap = compila(salvata.scheda, tlv, moduli).scena;
+ok(salvata.scheda.battute[0].gesto_dt === 0.1 && JSON.stringify(riap.tracce) === JSON.stringify(salvata.tracce), 'la ripresa salvata conserva le regolazioni e si ricompila identica');
 process.exit(ko ? 1 : 0);

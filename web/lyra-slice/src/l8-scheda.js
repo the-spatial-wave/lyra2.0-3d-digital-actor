@@ -82,11 +82,16 @@ export function compila(scheda, tl, moduli) {
     if (!p) { avvisi.push(`⚠ battuta ${i + 1}: parola d'aggancio «${b.parola}» non trovata`); return; }
     const pr = b.rilascio_parola ? trova(parole, i, b.rilascio_parola, b.rilascio_occorrenza) : p;
     if (b.rilascio_parola && !pr) avvisi.push(`⚠ battuta ${i + 1}: parola di rilascio «${b.rilascio_parola}» non trovata: rilascio sulla parola d'aggancio`);
-    const at = r2(S(p.t0)), A = r2(at + R.arrivo_dopo_attacco - G.entrata.dur), arrivo = r2(A + G.entrata.dur);
-    let Rr = r2(S((pr || p).t1) - R.rilascio_prima_fine_parola);
+    // P2 (19/12): regolazioni fini della scheda, ±0,1 s dal pannello. gesto_dt sposta tutta l'entrata (mano in posa),
+    // rilascio_dt il rilascio; volto, testa e occhi seguono tramite le ancore A/arrivo/R/fine. L'attacco della parola
+    // (ancora «parola») non si sposta. Assenti = 0 → stessa scena di prima (R2 v6 e v2 approvata invariate).
+    const gd = +(b.gesto_dt || 0), rd = +(b.rilascio_dt || 0);
+    const at = r2(S(p.t0)), A = r2(at + R.arrivo_dopo_attacco - G.entrata.dur + gd), arrivo = r2(A + G.entrata.dur);
+    let Rr = r2(S((pr || p).t1) - R.rilascio_prima_fine_parola + rd);
     if (Rr < arrivo + R.tenuta_minima) { Rr = r2(arrivo + R.tenuta_minima); avvisi.push(`💡 battuta ${i + 1}: parola breve, tenuta allungata al minimo (${R.tenuta_minima} s): rilascio a ${Rr.toFixed(2)} s`); }
     const fine = r2(Rr + G.rilascio.dur), rif = { A, arrivo, R: Rr, fine, parola: at };
-    const tag = `${G.etichetta} → «${p.w}» (battuta ${i + 1})`;
+    const fmt = (x) => (x > 0 ? '+' : '') + x.toFixed(2).replace('.', ',') + ' s';
+    const tag = `${G.etichetta} → «${p.w}» (battuta ${i + 1})${gd ? ` · mano ${fmt(gd)}` : ''}${rd ? ` · rilascio ${fmt(rd)}` : ''}`;
     const prev = tracce.corpo.filter((x) => x.gesto).at(-1);
     if (prev && A < prev.t + (prev.dur || 0) - 1e-3) avvisi.push(`⚠ battuta ${i + 1}: ${G.etichetta} parte a ${A.toFixed(2)} s, prima che finisca il gesto precedente (${(prev.t + prev.dur).toFixed(2)} s)`);
     if (A < 0.2) avvisi.push(`⚠ battuta ${i + 1}: ${G.etichetta} dovrebbe partire a ${A.toFixed(2)} s: aumenta inizio_parlato`);
@@ -108,7 +113,7 @@ export function compila(scheda, tl, moduli) {
       else tracce.espressioni.push({ t: tf, dur: vf.dur, ease: vf.ease, ricetta: 'riposo', nota: `volto a riposo dopo ${tag}` });
     }
     for (const k of ['testa', 'occhi']) for (const a of G[k]) tracce[k].push({ t: r3(rif[a.rif] + a.dt), ...strip(a), nota: `${tag}${a.nota ? ': ' + a.nota : ''}` });
-    agganci.push({ battuta: i + 1, gesto: b.gesto, parola: p.w, attacco: at, entrata: A, arrivo, rilascio: Rr, fine });
+    agganci.push({ battuta: i + 1, gesto: b.gesto, parola: p.w, attacco: at, entrata: A, arrivo, rilascio: Rr, fine, ...(gd ? { gesto_dt: gd } : {}), ...(rd ? { rilascio_dt: rd } : {}) });
   });
   if (fin) tracce.espressioni.push(fin);
 

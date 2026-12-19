@@ -51,3 +51,6 @@ web/lyra-slice/dist/
 
 # schermate di lavoro (343 MB): restano solo sul PC
 reports/lyra2/screens/
+
+# scheda di produzione: file di prova riscritto a ogni modifica nel pannello (resta solo sul PC)
+web/lyra-slice/public/scene/*_scheda_prova.json
