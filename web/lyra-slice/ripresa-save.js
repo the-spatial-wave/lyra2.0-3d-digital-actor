@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compilaESalva } from './scheda-save.js';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public/scene');
 const safe = (n) => String(n || '').replace(/[^\w\-]/g, '_').slice(0, 80);
@@ -24,12 +25,12 @@ export function pulisci(chiavi, durata = 600) {
   }).sort((a, b) => a.t - b.t);
 }
 
-/** Nome della nuova ripresa (primo numero libero). <scena>_vN → <scena>_v(N+1)… · riprese delle schede (<id>_scheda_vN o
- *  _scheda_prova) → <id>_scheda_vN_volto_v1…, fuori dalla numerazione delle schede · <x>_volto_vN → <x>_volto_v(N+1)… */
+/** Nome della nuova ripresa di una scena scritta a mano (primo numero libero): <scena>_vN → <scena>_v(N+1)…
+ *  Le scene compilate da una scheda non passano da qui: si salvano come <id>_scheda_vN (numerazione delle schede). */
 export function prossimoNome(b, esiste) {
   let radice, n;
-  const mv = b.match(/^(.*_volto)_v(\d+)$/), ms = /_scheda_(v\d+|prova)$/.test(b), m = b.match(/^(.*)_v(\d+)$/);
-  if (mv) { radice = mv[1]; n = +mv[2] + 1; } else if (ms) { radice = b + '_volto'; n = 1; } else if (m) { radice = m[1]; n = +m[2] + 1; } else { radice = b; n = 2; }
+  const m = b.match(/^(.*)_v(\d+)$/);
+  if (m) { radice = m[1]; n = +m[2] + 1; } else { radice = b; n = 2; }
   while (esiste(`${radice}_v${n}`)) n++;
   return `${radice}_v${n}`;
 }
@@ -39,6 +40,9 @@ export function salvaRipresa(base, chiavi) {
   if (!b || !fs.existsSync(fb)) throw new Error('scena di partenza non trovata: ' + b);
   const src = JSON.parse(fs.readFileSync(fb, 'utf8')), out = JSON.parse(JSON.stringify(src));
   const ch = pulisci(chiavi, src.durata || 600);
+  // 19/12 sera: scena compilata da una scheda → le chiavi entrano NELLA SCHEDA e la ripresa si ricompila e si salva come
+  // <id>_scheda_vN, con il gesto della base (anche la prova con ±0,1 non salvati) e la firma della voce attuale.
+  if (src.scheda) { const r = compilaESalva(src.scheda, { salva: true, chiavi: ch, firma: 'nuova', base: b }); return { nome: r.nome, chiavi: r.chiavi, base: b, avvisi: r.avvisi }; }
   out.tracce = out.tracce || {};
   if (ch.length) out.tracce.volto_chiavi = ch; else delete out.tracce.volto_chiavi;
   const nome = prossimoNome(b, (x) => fs.existsSync(path.join(DIR, x + '.json'))), n = +nome.match(/_v(\d+)$/)[1];
@@ -54,7 +58,7 @@ export function elencoRiprese() {
   for (const f of fs.readdirSync(DIR)) {
     if (!f.endsWith('.json')) continue;
     try { const s = fs.readFileSync(path.join(DIR, f), 'utf8'); if (!s.includes('"ripresa_volto"')) continue;
-      const j = JSON.parse(s); r.push({ nome: f.slice(0, -5), base: j.ripresa_volto.base, chiavi: j.tracce?.volto_chiavi?.length || 0, durata: j.durata }); } catch { /* file non leggibile */ }
+      const j = JSON.parse(s); r.push({ nome: f.slice(0, -5), base: j.ripresa_volto.base, chiavi: j.tracce?.volto_chiavi?.length || 0, durata: j.durata, titolo: j.scheda ? String(j.nome || '').split(' · ')[0] : null }); } catch { /* file non leggibile */ }
   }
   return r.sort((a, b) => a.nome.localeCompare(b.nome, undefined, { numeric: true }));
 }

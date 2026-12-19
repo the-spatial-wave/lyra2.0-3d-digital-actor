@@ -136,3 +136,27 @@ export function compila(scheda, tl, moduli) {
   };
   return { scena, avvisi, agganci };
 }
+
+// ---------- Volto (19/12 sera): chiavi di microespressione dentro la scheda ----------
+// Le chiavi della traccia Volto (Sala di ripresa) stanno in scheda.volto = { chiavi, firma }. compila() non le tocca: le
+// riaggancia conVolto() dopo, IDENTICHE (stessi istanti di scena, intensità, pesi, durate), così spostare un gesto non
+// sposta il sopracciglio. La firma è l'impronta della voce su cui le chiavi sono state posate (clip, inizio del parlato,
+// ogni parola con il suo istante): se cambia, le chiavi restano ma arriva l'avviso di rivederne la posizione.
+const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+export function firmaVoce(scheda, tl) {
+  const W = (tl?.words || []).map((w) => `${norm(w.w)}@${(+w.t).toFixed(3)}`).join(' ');
+  return { clip: scheda?.voce?.clip || '', inizio_parlato: scheda?.inizio_parlato ?? 1.4, parole: tl?.words?.length || 0, impronta: hash(W) };
+}
+export const stessaFirma = (a, b) => !!a && !!b && a.clip === b.clip && a.inizio_parlato === b.inizio_parlato && a.parole === b.parole && a.impronta === b.impronta;
+
+/** Aggiunge alla scena compilata le chiavi del volto della sua scheda (copia esatta). Restituisce gli avvisi. */
+export function conVolto(scena, tl) {
+  const v = scena.scheda?.volto, ch = v?.chiavi || [], avvisi = [];
+  if (!ch.length) { delete scena.tracce.volto_chiavi; return avvisi; }
+  scena.tracce.volto_chiavi = JSON.parse(JSON.stringify(ch)).sort((a, b) => a.t - b.t);
+  const ora = firmaVoce(scena.scheda, tl);
+  if (!stessaFirma(v.firma, ora)) avvisi.push(`⚠ la voce è cambiata (testo, tempi delle parole o inizio del parlato) da quando hai posato ${ch.length === 1 ? 'la chiave' : `le ${ch.length} chiavi`} del volto: rivedi la posizione sulla timeline e salva di nuovo dal Volto`);
+  const fuori = ch.filter((c) => c.t >= scena.durata);
+  if (fuori.length) avvisi.push(`⚠ ${fuori.length} chiave/i del volto oltre la fine della scena (${scena.durata} s)`);
+  return avvisi;
+}

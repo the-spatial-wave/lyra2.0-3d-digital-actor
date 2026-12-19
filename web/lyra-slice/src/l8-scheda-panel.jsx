@@ -8,6 +8,15 @@
 // Il sorgente public/scene/schede/<id>.scheda.json non viene mai scritto dal pannello.
 import { useEffect, useRef, useState } from 'react';
 import { paroleDellaVoce, norm } from './l8-scheda.js';
+import { SCENE } from './l8-scene-player.js';
+import { VOLTO } from './l8-studio.jsx';
+// 19/12 sera: le chiavi del volto viaggiano con la scheda. Si mandano quelle della scena aperta (anche non salvate) se è della
+// stessa scheda, altrimenti quelle della scheda caricata: ricompilando per un ±0,1 il sopracciglio diretto resta dov'è.
+const leggiScena = async (n) => {   // un file appena salvato in public/ per un attimo arriva come pagina HTML: si riprova
+  for (let i = 0; i < 40; i++) { const r = await fetch(`/scene/${n}.json?t=${Date.now()}`); if ((r.headers.get('content-type') || '').includes('json')) return r.json(); await new Promise((x) => setTimeout(x, 150)); }
+  throw new Error('ripresa non leggibile: ' + n);
+};
+const chiaviAperte = (scheda) => (SCENE.on && SCENE.data?.scheda?.id === scheda.id ? SCENE.data.tracce?.volto_chiavi || [] : scheda.volto?.chiavi || []);
 
 const S = {
   sel: { background: '#111822', color: '#dde', border: '1px solid #345', borderRadius: 4, padding: '2px 4px', maxWidth: '100%' },
@@ -34,6 +43,12 @@ export function SchedaP1({ onOpen }) {
   const busy = useRef(false), again = useRef(false), origine = useRef(null);   // origine = scheda o ripresa da cui si parte (↺)
   const elenco = () => fetch('/__scheda').then((r) => r.json()).then(setEl).catch(() => setMsg('server del PC non raggiungibile'));
   useEffect(() => { elenco(); fetch('/scene/gesti_moduli_v36b.json').then((r) => r.json()).then(setMod).catch(() => {}); }, []);
+  useEffect(() => {   // 19/12 sera: salvataggio dal Volto di una scena di scheda → la nuova ripresa diventa l'origine del pannello
+    const h = async (e) => { const n = e.detail?.nome; elenco(); if (!n || !/_scheda_v\d+$/.test(n)) return;
+      const d = await leggiScena(n); origine.current = { ripresa: n };
+      if (d.scheda) await carica(d.scheda); setRes({ nome: n, agganci: d.compilazione?.agganci || [], avvisi: d.compilazione?.avvisi || [] }); };
+    window.addEventListener('lyra-ripresa-salvata', h); return () => window.removeEventListener('lyra-ripresa-salvata', h);
+  }, []);
 
   const carica = async (s) => {
     setSch(s); setRes(null); setMsg(''); setMod_(0);
@@ -43,8 +58,9 @@ export function SchedaP1({ onOpen }) {
   const apriScheda = async (id) => { if (id) { origine.current = { id }; carica(await (await fetch('/__scheda?id=' + encodeURIComponent(id))).json()); } };
   const apriRipresa = async (n) => {
     if (!n) return;
+    if (VOLTO.dirty && !window.confirm('Le chiavi del volto non salvate andranno perse. Aprire la ripresa?')) return;
     origine.current = { ripresa: n };
-    const d = await (await fetch(`/scene/${n}.json?t=${Date.now()}`)).json();
+    const d = await leggiScena(n);
     if (d.scheda) await carica(d.scheda);
     setRes({ nome: n, agganci: d.compilazione?.agganci || [], avvisi: d.compilazione?.avvisi || [] }); onOpen(n);
   };
@@ -54,14 +70,17 @@ export function SchedaP1({ onOpen }) {
     if (!b.gesto) for (const k of ['parola', 'occorrenza', 'espressione', 'espressione_k', 'gesto_dt', 'rilascio_dt']) delete b[k];
     setSch(s); setMod_((x) => x + 1);
   };
-  const invia = async (salva, scheda = sch) => {
+  const invia = async (salva, scheda = sch, chiavi = chiaviAperte(scheda)) => {
     if (busy.current) { if (!salva) again.current = true; else setMsg('compilazione in corso: riprova 💾 tra un attimo'); return false; }
     busy.current = true;
     setMsg(salva ? 'salvo…' : 'compilo…');
     try {
-      const r = await (await fetch('/__scheda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scheda, salva }) })).json();
+      const r = await (await fetch('/__scheda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scheda, salva, chiavi, base: origine.current?.ripresa || scheda.id }) })).json();
+      if (r.avvisi?.some((a) => a.includes('voce è cambiata'))) window.dispatchEvent(new CustomEvent('lyra-volto-avviso'));
       if (r.errore) { setMsg('❌ ' + r.errore); return false; }
-      setRes(r); setMsg(salva ? `💾 salvata: ${r.nome} · si riapre con ?scene=${r.nome}` : `prova ricompilata (${r.durata} s): ▶ Play per vederla`);
+      setRes(r); setSch((x) => (x && chiavi.length ? { ...x, volto: { ...x.volto, chiavi } } : x));
+      const vk = r.chiavi ? (r.chiavi === 1 ? ' · la chiave del volto resta al suo posto' : ` · le ${r.chiavi} chiavi del volto restano al loro posto`) : '';
+      setMsg(salva ? `💾 salvata: ${r.nome}${vk} · si riapre con ?scene=${r.nome}` : `prova ricompilata (${r.durata} s)${vk}: ▶ Play per vederla`);
       if (salva) { elenco(); origine.current = { ripresa: r.nome }; } onOpen(r.nome); return true;
     } catch { setMsg('❌ server del PC non raggiungibile'); return false; }
     finally { busy.current = false; if (again.current) { again.current = false; setMod_((x) => x + 1); } }
@@ -116,7 +135,7 @@ export function SchedaP1({ onOpen }) {
         <button onClick={() => invia(false)} disabled={!parole.length} title="ricompila la scheda con la voce già generata e apre la prova (file _prova, riscritto ogni volta)">▶ Compila e apri</button>
         <button onClick={async () => { if (await invia(true)) setMod_(0); }} disabled={!parole.length} title="salva la ripresa come nuova versione numerata (mai sovrascritta) e la apre">💾 Salva ripresa</button>
         <button onClick={async () => { if (origine.current?.ripresa) return apriRipresa(origine.current.ripresa);
-          const s = await (await fetch('/__scheda?id=' + encodeURIComponent(origine.current?.id || sch.id))).json(); await carica(s); invia(false, s); }} title="annulla le modifiche e riapre la scheda o la ripresa di partenza">↺ Annulla modifiche</button>
+          const s = await (await fetch('/__scheda?id=' + encodeURIComponent(origine.current?.id || sch.id))).json(); await carica(s); invia(false, s, s.volto?.chiavi || []); }} title="annulla le modifiche e riapre la scheda o la ripresa di partenza">↺ Annulla modifiche</button>
       </div>
     </>}
     {res?.avvisi?.map((a, i) => <div key={i} className="hint">{a}</div>)}

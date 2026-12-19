@@ -32,9 +32,15 @@ export function initScenePlayer(hooks) { H = hooks; }
 // ---------- caricamento ----------
 export async function loadScene(name = 'scena01') {
   SCENE.err = '';
-  const r = await fetch(`/scene/${name}.json?t=${Date.now()}`);
-  if (!r.ok) { SCENE.err = 'scena non trovata: ' + name; renderBar(); return null; }
-  const d = await r.json(); SCENE.name = name; SCENE.data = d; SCENE.dur = d.durata || 10;
+  // 19/12 sera: una ripresa appena salvata in public/ per un attimo arriva come pagina HTML (server di sviluppo): si riprova
+  // fino a ~6 s finché non arriva il JSON. Era la causa di «Unexpected token '<'» dopo i salvataggi.
+  let r, d = null;
+  for (let i = 0; i < 40 && !d; i++) {
+    r = await fetch(`/scene/${name}.json?t=${Date.now()}`);
+    if (!r.ok) break;
+    if ((r.headers.get('content-type') || '').includes('json')) d = await r.json(); else await new Promise((x) => setTimeout(x, 150));
+  }
+  if (!d) { SCENE.err = 'scena non trovata: ' + name; renderBar(); return null; } SCENE.name = name; SCENE.data = d; SCENE.dur = d.durata || 10;
   for (const tr of Object.values(d.tracce || {})) tr.sort((a, b) => a.t - b.t);
   const names = new Set((d.tracce?.espressioni || []).map((a) => a.preset).filter(Boolean));   // preset dell'Expression Editor
   for (const n of names) if (!SCENE.presets[n]) {
@@ -200,7 +206,9 @@ function rearm() { H.silence?.(); for (const a of SCENE.data?.tracce?.parlato ||
 const _p = new THREE.Vector3(), _tg = new THREE.Vector3();
 export function sceneTick(dt, xr) {
   if (!SCENE.on || !SCENE.data) return;
-  if (SCENE.playing) { SCENE.t = Math.min(SCENE.dur, SCENE.t + Math.min(dt, 0.1)); speechTick(); if (SCENE.t >= SCENE.dur) SCENE.playing = false; }
+  // 19/12 sera: durante l'export (SCENE.tempoReale) l'orologio segue il tempo reale anche se un fotogramma è lento: con il tetto
+  // di 0,1 s la parte prima della voce andava al rallentatore e nel video la voce partiva ~0,45 s dopo i tempi della scena.
+  if (SCENE.playing) { SCENE.t = Math.min(SCENE.dur, SCENE.t + Math.min(dt, SCENE.tempoReale ? 1 : 0.1)); speechTick(); if (SCENE.t >= SCENE.dur) SCENE.playing = false; }
   const t = SCENE.t, T = H.T(), F = H.F();
   torsoAt(t, bodyAt(t));
   if (F) {

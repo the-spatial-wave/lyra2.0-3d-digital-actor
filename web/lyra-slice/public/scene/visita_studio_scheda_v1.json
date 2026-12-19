@@ -1,0 +1,285 @@
+{
+ "nome": "Visita allo studio · v1",
+ "versione": 1,
+ "riferimento": "compilata dalla scheda «visita_studio» con Moduli dei gesti v36b per la scheda di produzione (P1, 18/12) (v1); voce scene:visita_studio",
+ "durata": 10.07,
+ "formato": "9:16",
+ "modello": "v36",
+ "capelli": "v52",
+ "acconciatura": "v1_ok_rifinito",
+ "luce": "v41",
+ "voce": {
+  "bocca": "M",
+  "vita": "sobria"
+ },
+ "confronto": null,
+ "uscita": "ultima",
+ "nota": "Tempi dalla timeline di Sara con il parlato che parte a 1.4 s (istante scena = 1.4 + istante audio). Regole: mano in posa 0.08 s dopo l'attacco della parola, rilascio 0.14 s prima della fine della parola, tenuta minima 0.3 s. Testa: annuisce + = mento giù, gira + = verso la destra di Lyra, incl + = verso la spalla sinistra. Occhi: oriz + = verso la destra di Lyra, vert + = su.",
+ "scheda": {
+  "id": "visita_studio",
+  "nome": "Visita allo studio",
+  "nota": "Prova di produzione completa (20/12): copione nuovo di tre battute, voce di Sara generata una volta con docs/scripts/L8_SP_sara_scheda.py; gesti «Ti propongo» su «propongo» e «Un dettaglio» su «dettaglio»; il sopracciglio su «prova» si dirige dalla traccia Volto; finale Signature Smile 70%.",
+  "voce": {
+   "clip": "scene:visita_studio",
+   "bocca": "M",
+   "vita": "sobria"
+  },
+  "inizio_parlato": 1.4,
+  "posa": "G36b_presenza",
+  "ripresa": {
+   "modello": "v36",
+   "capelli": "v52",
+   "acconciatura": "v1_ok_rifinito",
+   "luce": "v41",
+   "formato": "9:16"
+  },
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 1.25,
+    "h": 1.66,
+    "look": 1.45,
+    "fov": 40,
+    "nota": "mezzo busto, camera ferma all'altezza degli occhi (come R2)"
+   }
+  ],
+  "battute": [
+   {
+    "testo": "Oggi ti propongo una visita al mio studio.",
+    "pausa_dopo": 0.35,
+    "gesto": "propongo",
+    "parola": "propongo",
+    "espressione": "gesto"
+   },
+   {
+    "testo": "C’è un dettaglio da osservare.",
+    "pausa_dopo": 0.35,
+    "gesto": "dettaglio",
+    "parola": "dettaglio",
+    "espressione": "gesto"
+   },
+   {
+    "testo": "Facciamo una prova?",
+    "pausa_dopo": 0
+   }
+  ],
+  "finale": "LYRA_Signature_Smile_70"
+ },
+ "compilazione": {
+  "agganci": [
+   {
+    "battuta": 1,
+    "gesto": "propongo",
+    "parola": "propongo",
+    "attacco": 1.97,
+    "entrata": 1.45,
+    "arrivo": 2.05,
+    "rilascio": 2.35,
+    "fine": 3.05
+   },
+   {
+    "battuta": 2,
+    "gesto": "dettaglio",
+    "parola": "dettaglio",
+    "attacco": 4.84,
+    "entrata": 4.22,
+    "arrivo": 4.92,
+    "rilascio": 5.22,
+    "fine": 6.07
+   }
+  ],
+  "avvisi": [
+   "💡 battuta 1: parola breve, tenuta allungata al minimo (0.3 s): rilascio a 2.35 s",
+   "💡 battuta 1: v36b_accenno_sorriso muove la bocca: nel parlato uso v36b_sguardo_caldo 0.7"
+  ],
+  "regole": {
+   "arrivo_dopo_attacco": 0.08,
+   "rilascio_prima_fine_parola": 0.14,
+   "tenuta_minima": 0.3,
+   "posa_base": "G36b_presenza",
+   "preset_con_bocca": [
+    "LYRA_v36b_accenno_sorriso",
+    "LYRA_Signature_Smile_70",
+    "LYRA_Signature_Smirk"
+   ]
+  },
+  "salvata": "2026-12-19T07:37:54.770Z"
+ },
+ "tracce": {
+  "parlato": [
+   {
+    "t": 1.4,
+    "clip": "scene:visita_studio",
+    "nota": "voce di Sara della scheda «visita_studio» (Kokoro if_sara, tempi del motore + correzioni misurate)"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 1.25,
+    "h": 1.66,
+    "look": 1.45,
+    "fov": 40,
+    "nota": "mezzo busto, camera ferma all'altezza degli occhi (come R2)"
+   }
+  ],
+  "corpo": [
+   {
+    "t": 0,
+    "dur": 0,
+    "posa": "G36b_presenza",
+    "nota": "posa di partenza (scheda)"
+   },
+   {
+    "t": 1.45,
+    "dur": 0.6,
+    "gesto": "v36b_propongo",
+    "nota": "Ti propongo → «propongo» (battuta 1): la mano arriva a 2.05 s (attacco della parola 1.97 + 0.08)"
+   },
+   {
+    "t": 2.35,
+    "dur": 0.7,
+    "gesto": "v36b_propongo_rilascio",
+    "nota": "Ti propongo → «propongo» (battuta 1): rilascio a fine «propongo» (2.41 − 0.14), rientro in posa"
+   },
+   {
+    "t": 4.22,
+    "dur": 0.7,
+    "gesto": "v36b_dettaglio",
+    "nota": "Un dettaglio → «dettaglio» (battuta 2): la mano arriva a 4.92 s (attacco della parola 4.84 + 0.08)"
+   },
+   {
+    "t": 5.22,
+    "dur": 0.85,
+    "gesto": "v36b_dettaglio_rilascio",
+    "nota": "Un dettaglio → «dettaglio» (battuta 2): rilascio a fine «dettaglio» (5.36 − 0.14), rientro in posa"
+   }
+  ],
+  "espressioni": [
+   {
+    "t": 0,
+    "dur": 0,
+    "ricetta": "riposo",
+    "nota": "volto a riposo; la bocca durante le battute è del lip-sync"
+   },
+   {
+    "t": 1.5,
+    "dur": 0.5,
+    "ease": "morbida",
+    "preset": "LYRA_v36b_sguardo_caldo",
+    "k": 0.7,
+    "nota": "volto di Ti propongo → «propongo» (battuta 1)"
+   },
+   {
+    "t": 2.35,
+    "dur": 0.7,
+    "ease": "morbida",
+    "ricetta": "riposo",
+    "nota": "volto a riposo dopo Ti propongo → «propongo» (battuta 1)"
+   },
+   {
+    "t": 4.7,
+    "dur": 0.22,
+    "ease": "morbida",
+    "preset": "LYRA_v36b_sopracciglio",
+    "k": 1,
+    "nota": "volto di Un dettaglio → «dettaglio» (battuta 2)"
+   },
+   {
+    "t": 5.32,
+    "dur": 0.45,
+    "ease": "morbida",
+    "ricetta": "riposo",
+    "nota": "volto a riposo dopo Un dettaglio → «dettaglio» (battuta 2)"
+   },
+   {
+    "t": 8.32,
+    "dur": 0.7,
+    "ease": "morbida",
+    "preset": "LYRA_Signature_Smile_70",
+    "k": 1,
+    "nota": "finale a voce finita (fine dell’ultima parola)"
+   }
+  ],
+  "testa": [
+   {
+    "t": 0,
+    "dur": 0,
+    "gira": 6,
+    "annuisce": 1,
+    "incl": 0,
+    "nota": "testa appena girata verso lo sguardo fuori asse"
+   },
+   {
+    "t": 0.7,
+    "dur": 0.6,
+    "ease": "morbida",
+    "gira": 0,
+    "annuisce": 0,
+    "incl": 0,
+    "nota": "la testa segue gli occhi verso l'obiettivo"
+   },
+   {
+    "t": 1.25,
+    "dur": 0.4,
+    "ease": "morbida",
+    "annuisce": 2,
+    "incl": 3,
+    "gira": 0,
+    "nota": "Ti propongo → «propongo» (battuta 1): la testa anticipa: appena inclinata verso l'interlocutore"
+   },
+   {
+    "t": 2.35,
+    "dur": 0.6,
+    "ease": "morbida",
+    "annuisce": 0,
+    "incl": 0,
+    "gira": 0,
+    "nota": "Ti propongo → «propongo» (battuta 1): testa al centro col rilascio"
+   },
+   {
+    "t": 4.07,
+    "dur": 0.35,
+    "ease": "morbida",
+    "incl": -2,
+    "annuisce": 1,
+    "gira": 0,
+    "nota": "Un dettaglio → «dettaglio» (battuta 2): la testa anticipa verso la mano"
+   },
+   {
+    "t": 5.22,
+    "dur": 0.6,
+    "ease": "morbida",
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0,
+    "nota": "Un dettaglio → «dettaglio» (battuta 2): testa al centro col rilascio"
+   }
+  ],
+  "occhi": [
+   {
+    "t": 0,
+    "dur": 0,
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 12,
+    "vert": -3,
+    "nota": "appena fuori asse"
+   },
+   {
+    "t": 0.685,
+    "dur": 0.08,
+    "ease": "uscita",
+    "tipo": "sguardo",
+    "camera": true,
+    "oriz": 0,
+    "vert": 0,
+    "nota": "saccade sull'obiettivo prima della prima parola"
+   }
+  ]
+ }
+}

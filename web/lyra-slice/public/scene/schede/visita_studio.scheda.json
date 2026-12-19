@@ -1,0 +1,18 @@
+{
+ "id": "visita_studio",
+ "nome": "Visita allo studio",
+ "nota": "Prova di produzione completa (19/12 sera): copione nuovo di tre battute, voce di Sara generata una volta con docs/scripts/L8_SP_sara_scheda.py; gesti «Ti propongo» su «propongo» e «Un dettaglio» su «dettaglio»; il sopracciglio su «prova» si dirige dalla traccia Volto; finale Signature Smile 70%.",
+ "voce": { "clip": "scene:visita_studio", "bocca": "M", "vita": "sobria" },
+ "inizio_parlato": 1.4,
+ "posa": "G36b_presenza",
+ "ripresa": { "modello": "v36", "capelli": "v52", "acconciatura": "v1_ok_rifinito", "luce": "v41", "formato": "9:16" },
+ "camera": [
+  { "t": 0, "dur": 0, "az": 0, "dist": 1.25, "h": 1.66, "look": 1.45, "fov": 40, "nota": "mezzo busto, camera ferma all'altezza degli occhi (come R2)" }
+ ],
+ "battute": [
+  { "testo": "Oggi ti propongo una visita al mio studio.", "pausa_dopo": 0.35, "gesto": "propongo", "parola": "propongo", "espressione": "gesto" },
+  { "testo": "C’è un dettaglio da osservare.", "pausa_dopo": 0.35, "gesto": "dettaglio", "parola": "dettaglio", "espressione": "gesto" },
+  { "testo": "Facciamo una prova?", "pausa_dopo": 0 }
+ ],
+ "finale": "LYRA_Signature_Smile_70"
+}

@@ -137,10 +137,11 @@ const pesiDi = (ctl) => { const p = pesiDaControlli(ctl, VOLTO.sorriso || {}); f
 export function VoltoEditor({ onOpen }) {
   tick(150);
   const [sym, setSym] = useState(true), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false), [, f] = useState(0);
-  const nomeRef = useRef(SCENE.name);
+  const nomeRef = useRef(SCENE.data);   // 19/12 sera: anche la stessa scena ricaricata (prova ricompilata dalla Produzione) riparte pulita
   useEffect(() => { ricettaSorriso(); }, []);
-  if (nomeRef.current !== SCENE.name) { nomeRef.current = SCENE.name; VOLTO.sel = null; VOLTO.bozza = null; VOLTO.ctl = null; VOLTO.dirty = false; VOLTO.base = false; }
+  if (nomeRef.current !== SCENE.data) { const stessa = nomeRef.current && SCENE.data && nomeRef.current.scheda && SCENE.data.scheda?.id === nomeRef.current.scheda?.id; nomeRef.current = SCENE.data; if (!stessa) VOLTO.base = false; VOLTO.sel = null; VOLTO.bozza = null; VOLTO.ctl = null; VOLTO.dirty = false; }
   if (!SCENE.on || !SCENE.data) return null;
+  const voceCambiata = SCENE.data.compilazione?.avvisi?.find((a) => a.includes('voce è cambiata'));
   const tr = SCENE.data.tracce || (SCENE.data.tracce = {}), chiavi = tr.volto_chiavi || [];
   const sel = chiavi.includes(VOLTO.sel) ? VOLTO.sel : null;
   const ctl = sel ? (sel.controlli || (sel.controlli = {})) : (VOLTO.ctl || (VOLTO.ctl = {}));
@@ -185,6 +186,7 @@ export function VoltoEditor({ onOpen }) {
       // Vite serve un file appena creato in public/ solo dopo averlo visto: prima risponde con la pagina HTML. Si aspetta il JSON.
       for (let i = 0; i < 40; i++) { try { const r2 = await fetch(`/scene/${j.nome}.json?t=${Date.now()}`); if ((r2.headers.get('content-type') || '').includes('json')) break; } catch { /* riprova */ } await new Promise((r3) => setTimeout(r3, 150)); }
       await onOpen?.(j.nome);
+      window.dispatchEvent(new CustomEvent('lyra-ripresa-salvata', { detail: { nome: j.nome } }));   // la Produzione la prende come origine
       setMsg(`Salvata come ${j.nome} (${j.chiavi} ${j.chiavi === 1 ? 'chiave' : 'chiavi'}) e riaperta: premi ↺ sotto il monitor per rivederla dall’inizio.`);
     } catch (e) { setMsg('Non salvata: ' + (e.message || e)); }
     setBusy(false);
@@ -200,6 +202,7 @@ export function VoltoEditor({ onOpen }) {
       <label><input type="checkbox" checked={sym} onChange={(e) => setSym(e.target.checked)} /> simmetrico</label>
       <label title="spegne tutte le chiavi: per confrontare con la recitazione di base"><input type="checkbox" checked={VOLTO.base} onChange={(e) => { VOLTO.base = e.target.checked; f((x) => x + 1); }} /> solo base</label>
     </div>
+    {voceCambiata && <p className="st-vk-msg" style={{ color: '#ffd27a' }}>{voceCambiata}</p>}
     <div className="st-vk-grid">{CONTROLLI.map(([g, righe]) => <div key={g} className="st-vk-grp"><h3>{g}</h3>
       {righe.flatMap(([id, et, L, R, min, max]) => (lati(L, R)
         ? [slider(id + 'l', et + ' · sx', val(id, 'l'), (v) => setC(id, 'l', v), min, max), slider(id + 'r', et + ' · dx', val(id, 'r'), (v) => setC(id, 'r', v), min, max)]

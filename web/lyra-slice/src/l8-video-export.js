@@ -21,13 +21,15 @@ export function recSilence() { for (const s of REC.sources) { try { s.stop(); } 
 const pickMime = () => ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
   .find((m) => window.MediaRecorder?.isTypeSupported?.(m)) || '';
 
-export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps = 30 }) {
+// 19/12 sera: 720×1280 come predefinito. Misurato su questo PC (GTX 1650 Max-Q): a 1080×1920 il viewer disegna ~20 fps e il
+// file usciva a 14 fps con 35 buchi; a 720×1280 ~41 fps. Per riavere 1080 passare width: 1080 (macchina più potente).
+export async function exportVideo({ gl, onStatus = () => {}, width = 720, fps = 30 }) {
   if (REC.on) return;
   if (!SCENE.on || !SCENE.data) { onStatus('Apri prima una scena'); return; }
   if (gl.xr?.isPresenting) { onStatus('Esportazione solo sul PC'); return; }
   const mime = pickMime(); if (!window.MediaRecorder) { onStatus('MediaRecorder non disponibile'); return; }
   const canvas = gl.domElement, pr0 = gl.getPixelRatio();
-  gl.setPixelRatio(width / canvas.clientWidth);   // buffer ~1080 px di larghezza; la dimensione a schermo non cambia
+  gl.setPixelRatio(width / canvas.clientWidth);   // buffer di `width` px di larghezza; la dimensione a schermo non cambia
   REC.ac = new AudioContext(); REC.dest = REC.ac.createMediaStreamDestination(); REC.sources = [];
   // 14/12: traccia audio continua dall'inizio. Senza un segnale il file MP4 faceva partire l'audio alla prima battuta (tfdt 0):
   // la voce risultava ~1,3 s in anticipo sull'immagine. Fondo costante inaudibile (1e-5), separato dalle battute.
@@ -40,7 +42,7 @@ export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps =
   for (let ok = 0, tw = performance.now(), last = tw; ok < 10 && performance.now() - tw < 10000;) {
     await new Promise((r) => requestAnimationFrame(r)); const n = performance.now(); ok = n - last < 100 ? ok + 1 : 0; last = n;
   }
-  REC.on = true; rec.start(250);
+  REC.on = true; SCENE.tempoReale = true; rec.start(250);
   const t0 = performance.now(); restart();   // dall'inizio, con la voce
   // se il browser smette di disegnare (finestra coperta, pannello nascosto) la registrazione si mette in pausa: niente fermi immagine
   let lastF = performance.now(), stalls = 0;
@@ -56,7 +58,7 @@ export async function exportVideo({ gl, onStatus = () => {}, width = 1080, fps =
     requestAnimationFrame(tick);
   });
   clearInterval(wd); if (rec.state === 'paused') rec.resume(); rec.stop(); await done;
-  REC.on = false; recSilence(); try { REC.bed?.stop(); } catch { /* già fermo */ } REC.bed = null; REC.ac.close(); REC.ac = null; REC.dest = null;
+  REC.on = false; SCENE.tempoReale = false; recSilence(); try { REC.bed?.stop(); } catch { /* già fermo */ } REC.bed = null; REC.ac.close(); REC.ac = null; REC.dest = null;
   gl.setPixelRatio(pr0);
   const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const blob = new Blob(chunks, { type }), stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
