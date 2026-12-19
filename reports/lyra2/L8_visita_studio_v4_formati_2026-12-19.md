@@ -49,3 +49,16 @@ Branch `codex/lyra-p1-prova`, commit locale, **niente push**. Solo PC.
 - Export: lo zoom entra nel file e nel nome in percentuale (`_zoom250_`); a 1× il nome resta senza zoom. ✅ 720×1280, voce +27 ms, 27,9 fps.
 - ✅ Corretto: durante l'export un clic sulla timeline (o sul cursore della posizione) spostava la ripresa. L'export `…_16x9_zoom1_21_2026-12-19-08-12-07.mp4` è **da scartare** (voce −0,56 s, 21,6 fps). Ora durante la registrazione posizione e pausa sono bloccate nel player e i comandi sotto il monitor sono disattivati; provato con un clic simulato a metà export: la ripresa prosegue, voce +27 ms.
 - Test: test-volto 48/48, test-scheda senza ❌, build 0.
+
+## Camera dell'operatore: zoom a carrellata, limite su Lyra, orbita (19/12 notte, v2)
+Sostituisce lo zoom ottico della sezione precedente.
+- **Zoom = carrellata**: la camera si avvicina e si allontana davvero (stessa ottica, fov della scena). Da **0,3×** (≈3,3 volte più lontana: nel campo largo 6,7 m, Lyra intera e piccola) a **4×**. Avvicinandosi il centro del quadro scivola verso il viso (a 1× il punto della scena, a 4× quasi gli occhi): il volto resta in quadro.
+- **Limite**: la camera si ferma prima di entrare in vestito, pelle o capelli. Controllo su ~600 punti campione per mesh (pelle, vestito, decolleté, capelli) con la posa del momento, 10 volte al secondo; distanza minima 0,22 m (il piano di taglio della camera è a 0,10 m). Quando interviene, accanto allo zoom compare «limite».
+  - ✅ 12 prove a zoom 4× (fronte, lato, dietro, dall'alto 60°, dal basso −30°, campo largo e primo piano): distanza vera dal vertice più vicino di **tutte** le mesh ≥ 0,217 m → nessun taglio.
+  - ✅ Costo: il controllo salta quando la camera è a più di 1 m dall'asse del corpo; anche ripetuto a ogni fotogramma da vicino il monitor resta a 105 fps (138 senza).
+- **Orbita**: giro attorno a Lyra di 360° e altezza da −30° a +70°, con i cursori «Orbita» e «Altezza» oppure trascinando sul monitor. La rotellina sul monitor fa lo zoom. ⟲ torna alla camera della scena. ✅ Trascinamento reale sul monitor: orbita −32°, altezza +10°.
+- Ogni formato ha la sua camera dell'operatore e parte da quella della scena; il PC la ricorda per ripresa e formato. Durante l'export i comandi sono bloccati.
+- ✅ Monitor: fotografie a 0,3× (figura intera), 90° di lato, 180° da dietro, +35° dall'alto, 2× e 4× sul viso, 2× di tre quarti nel primo piano (lì i capelli coprono in parte il viso, come succederebbe dal vero).
+- **Export**: la camera entra nel video e nel nome, es. `lyra2_visita_studio_scheda_v4_1x1_zoom160_orbita35_altezza10_2026-12-19-08-21-41.mp4`: ✅ 960×960, 24,3 fps, voce +7 ms, nessuno scatto oltre 90 ms (`screens/L8_visita_studio_v4_1x1_camera_operatore_2026-12-19.png`). La prima prova uguale (`…08-21-06`) era uscita a 21,3 fps con 2 pause del disegno: variabilità dell'export su questo PC, ripetuta pulita.
+- Le regolazioni fatte nelle prove sono state riportate alla camera della scena su tutti e tre i formati.
+- Test: test-volto 48/48, test-scheda senza ❌, build 0.

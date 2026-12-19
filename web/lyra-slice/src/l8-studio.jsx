@@ -6,7 +6,7 @@
 // (src/l8-volto-chiavi.js), cursori di sopracciglia, palpebre e sorriso con reazione immediata a scena ferma, salvataggio come
 // nuova ripresa numerata (/__ripresa, ripresa-save.js). Parole della voce cliccabili sotto la timeline.
 import { useEffect, useRef, useState } from 'react';
-import { SCENE, FORMATI, zoomDi, setZoom, ZOOM_MIN, ZOOM_MAX, pause as scenePause, seek as sceneSeek, reloadScene as sceneReload } from './l8-scene-player.js';
+import { SCENE, FORMATI, camU, camUBase, setCamU, resetCamU, ZOOM_MIN, ZOOM_MAX, EL_MIN, EL_MAX, pause as scenePause, seek as sceneSeek, reloadScene as sceneReload } from './l8-scene-player.js';
 import { REC } from './l8-video-export.js';
 import { ED, GROUPS } from './l8-expr-editor.js';
 import { CONTROLLI, DEF, applica, descrivi, fine as fineChiave, intervalliVoce, pesiDaControlli, scartiAt } from './l8-volto-chiavi.js';
@@ -33,10 +33,17 @@ export function Transport({ onPlay, onRestart, onClose, onFormato }) {
       <select value={SCENE.formato} disabled={REC.on} onChange={(e) => onFormato(e.target.value)}>
         {Object.entries(FORMATI).map(([k, f]) => <option key={k} value={k}>{k} · {f.w}×{f.h}</option>)}
       </select></label>}
-    {onFormato && <label className="st-zoom" title="zoom del formato scelto: parte dalla camera della scena (1×); anche con la rotellina sul monitor. Vale per l’export">Zoom{' '}
-      <input type="range" min={ZOOM_MIN} max={ZOOM_MAX} step="0.05" value={on ? zoomDi() : 1} disabled={!on || REC.on} onChange={(e) => setZoom(+e.target.value)} aria-label="zoom del formato" />
-      <b>{num(on ? zoomDi() : 1, 2)}×</b></label>}
-    {onFormato && <button className="st-ico" onClick={() => setZoom(1)} disabled={!on || REC.on || zoomDi() === 1} title="torna alla camera della scena (zoom 1×)">1×</button>}
+    {onFormato && (() => { const u = on ? camU() : { z: 1, az: 0, el: 0 }, off = !on || REC.on; return <>
+      <label className="st-zoom" title="carrellata: parte dalla camera della scena (1×), si allontana fino a 0,3× e si avvicina fino a 4×, ma si ferma prima di entrare in vestito, pelle o capelli. Anche con la rotellina sul monitor. Vale per l’export">Zoom{' '}
+        <input type="range" min={ZOOM_MIN} max={ZOOM_MAX} step="0.05" value={u.z} disabled={off} onChange={(e) => setCamU({ z: +e.target.value })} aria-label="zoom del formato" />
+        <b>{num(u.z, 2)}×</b>{on && SCENE.limite && <i title="la camera si è fermata per non entrare in Lyra"> limite</i>}</label>
+      <label className="st-zoom" title="giro attorno a Lyra (anche trascinando sul monitor in orizzontale)">Orbita{' '}
+        <input type="range" min="-180" max="180" step="1" value={u.az} disabled={off} onChange={(e) => setCamU({ az: +e.target.value })} aria-label="orbita orizzontale" />
+        <b>{u.az}°</b></label>
+      <label className="st-zoom" title="altezza della camera (anche trascinando sul monitor in verticale)">Altezza{' '}
+        <input type="range" min={EL_MIN} max={EL_MAX} step="1" value={u.el} disabled={off} onChange={(e) => setCamU({ el: +e.target.value })} aria-label="altezza della camera" />
+        <b>{u.el}°</b></label>
+      <button className="st-ico" onClick={resetCamU} disabled={off || camUBase(u)} title="torna alla camera della scena">⟲</button></>; })()}
   </div>{SCENE.err && <div className="st-err">⚠ {SCENE.err}</div>}</>;
 }
 
@@ -46,7 +53,7 @@ export function MonitorHud({ info }) {
   const [titolo, sotto, modello = 'v36'] = info?.() || [];
   return <div className="st-hud" aria-hidden="true">
     <span className="st-hud-tl"><i />MONITOR</span>
-    <span className="st-hud-tr">{SCENE.on && SCENE.frame916 ? SCENE.formato + (zoomDi() !== 1 ? ` · zoom ${num(zoomDi(), 2)}×` : '') + ' · ' : ''}LYRA {modello.toUpperCase()}</span>
+    <span className="st-hud-tr">{SCENE.on && SCENE.frame916 ? SCENE.formato + (camUBase() ? '' : ` · camera ${num(camU().z, 2)}× ${camU().az}° ${camU().el}°`) + ' · ' : ''}LYRA {modello.toUpperCase()}</span>
     {titolo && <div className="st-hud-title"><small>{sotto}</small><b>{titolo}</b></div>}
     <span className="st-hud-bl">{tc(SCENE.on ? SCENE.t : 0)}</span>
   </div>;

@@ -23,18 +23,50 @@ export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, du
 // 19/12 sera: formati di ripresa (solo PC). [larghezza, altezza] delle proporzioni + risoluzione dell'export. Il monitor
 // mostra la scena con le stesse proporzioni dell'MP4; la camera della scena non cambia (stesso campo verticale: nei formati
 // più larghi si vede più spazio ai lati, senza deformare Lyra). Predefinito 9:16.
-// Zoom per formato (19/12 notte): ogni formato parte dalla camera fissa della scena (zoom 1×), poi lo si regola sotto il
-// monitor o con la rotellina sul monitor. Zoom ottico (campo visivo più stretto, stesso punto di vista e stesso centro):
-// non deforma Lyra e non cambia la prospettiva. Si ricorda per ripresa e formato (localStorage del PC) e vale anche per l'export.
-const ZK = 'lyra_zoom_v1';
-let ZOOM = (() => { try { return JSON.parse(localStorage.getItem(ZK)) || {}; } catch { return {}; } })();
-export const ZOOM_MIN = 0.5, ZOOM_MAX = 2.5;
-export function zoomDi(fmt = SCENE.formato, nome = SCENE.name) { return ZOOM[nome]?.[fmt] || 1; }
-export function setZoom(z, fmt = SCENE.formato) {
+// Camera dell'operatore per formato (19/12 notte, v2): ogni formato parte dalla camera fissa della scena, poi si regola
+// sotto il monitor o direttamente sul monitor (rotellina = zoom, trascinamento = orbita). Lo zoom è una carrellata (la camera
+// si avvicina o si allontana davvero, stessa ottica): parte anche molto più larga e si ferma prima di entrare in vestito,
+// pelle o capelli. L'orbita gira attorno a Lyra (360° in orizzontale, −30°…+70° in altezza). Si ricorda per ripresa e
+// formato (localStorage del PC) e vale anche per l'export.
+const ZK = 'lyra_camu_v2';
+let CAMU = (() => { try { return JSON.parse(localStorage.getItem(ZK)) || {}; } catch { return {}; } })();
+export const ZOOM_MIN = 0.3, ZOOM_MAX = 4, EL_MIN = -30, EL_MAX = 70;
+const U0 = { z: 1, az: 0, el: 0 };
+export function camU(fmt = SCENE.formato, nome = SCENE.name) { return { ...U0, ...(CAMU[nome]?.[fmt] || {}) }; }
+export const camUBase = (u = camU()) => u.z === 1 && u.az === 0 && u.el === 0;
+export function setCamU(patch, fmt = SCENE.formato) {
   if (!SCENE.name) return;
-  const v = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, +z || 1)) * 100) / 100, r = (ZOOM[SCENE.name] ||= {});
-  if (v === 1) delete r[fmt]; else r[fmt] = v;
-  try { localStorage.setItem(ZK, JSON.stringify(ZOOM)); } catch { /* senza localStorage vale fino al ricaricamento */ }
+  const u = { ...camU(fmt), ...patch };
+  u.z = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, +u.z || 1)) * 100) / 100;
+  u.az = Math.round((((+u.az || 0) % 360) + 540) % 360 - 180);   // −180…180
+  u.el = Math.round(Math.min(EL_MAX, Math.max(EL_MIN, +u.el || 0)));
+  const r = (CAMU[SCENE.name] ||= {}); if (camUBase(u)) delete r[fmt]; else r[fmt] = u;
+  try { localStorage.setItem(ZK, JSON.stringify(CAMU)); } catch { /* senza localStorage vale fino al ricaricamento */ }
+}
+export const zoomDi = (fmt) => camU(fmt).z;
+export const setZoom = (z) => setCamU({ z });
+export const orbita = (daz, del) => { const u = camU(); setCamU({ az: u.az + daz, el: u.el + del }); };
+export const resetCamU = () => setCamU({ ...U0 });
+// limite di avvicinamento: punti campione di pelle, vestito e capelli (con la posa del momento); la camera resta ad
+// almeno LIM m da tutti (piano vicino della camera 0,1 m + margine per lo spazio fra i campioni)
+const LIM = 0.22,   // misurato: con 600 campioni per mesh la distanza vera da tutti i vertici resta ≥ 0,225 m
+  _v = new THREE.Vector3();
+let CAMP = null;
+function campioni(T) {
+  if (CAMP?.root === T.scene) return CAMP.m;
+  const m = []; T.scene.traverse((o) => { if (o.isMesh && /^(Dress_18979|Genesis9(_\d)?|Lyra_Capelli_Cards|Lyra_Decollete)$/.test(o.name)) {
+    const n = o.geometry.attributes.position.count, step = Math.max(1, Math.ceil(n / 600)); m.push({ o, step, n }); } });
+  CAMP = { root: T.scene, m }; return m;
+}
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _l = new THREE.Line3();
+function libera(T, pos) {   // distanza minima fra la camera e i campioni
+  const hip = T.bone?.('hip'), head = T.bone?.('head');   // lontana dall'asse del corpo (bacino–testa) più di 1 m: libera, senza contare
+  if (hip && head) { _l.set(hip.getWorldPosition(_a), head.getWorldPosition(_b)); _l.closestPointToPoint(pos, true, _v); if (_v.distanceTo(pos) > 1) return 9; }
+  let d2 = Infinity;
+  for (const { o, step, n } of campioni(T)) for (let i = 0; i < n; i += step) {
+    o.getVertexPosition(i, _v); _v.applyMatrix4(o.matrixWorld); const q = _v.distanceToSquared(pos); if (q < d2) d2 = q;
+  }
+  return Math.sqrt(d2);
 }
 export const FORMATI = { '16:9': { r: [16, 9], w: 1280, h: 720, tag: '16x9' }, '1:1': { r: [1, 1], w: 960, h: 960, tag: '1x1' }, '9:16': { r: [9, 16], w: 720, h: 1280, tag: '9x16' } };
 // 17/12 sera: interpolazione testa/occhi corretta, APPROVATA dall'utente dopo la prova sul Quest (= base). v2 = una chiave
@@ -81,7 +113,7 @@ function span(track, t) {   // [azione precedente, azione corrente] all'istante 
   return [track[i - 1] || null, track[i]];
 }
 const lerp = (a, b, k) => a + (b - a) * k;
-const _up = new THREE.Vector3();
+const _up = new THREE.Vector3(), _off = new THREE.Vector3(), _hp = new THREE.Vector3(), _sph = new THREE.Spherical();
 const CAM0 = { az: 0, dist: 2.6, h: 0.95, look: 0.9, fov: 40, x: 0 };
 function camAt(t) {   // ogni azione cambia solo i parametri che scrive; gli altri restano quelli dell'azione precedente
   const tr = SCENE.data.tracce.camera; if (!tr?.length) return null;
@@ -241,15 +273,25 @@ export function sceneTick(dt, xr) {
     if (c && cam && root) {
       root.getWorldPosition(_p); const az = THREE.MathUtils.degToRad(c.az);
       _tg.set(_p.x + c.x, _p.y + c.look, _p.z);
-      cam.position.set(_p.x + c.x + Math.sin(az) * c.dist, _p.y + c.h, _p.z + Math.cos(az) * c.dist);
-      const z = zoomDi(), fov = z === 1 ? c.fov : (2 * Math.atan(Math.tan((c.fov * Math.PI) / 360) / z) * 180) / Math.PI;   // zoom ottico per formato
-      if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
-      cam.lookAt(_tg);
-      if (z !== 1) {   // zoom con il bordo alto del quadro fermo: ingrandendo si taglia da sotto e dai lati, non la testa
-        const D = cam.position.distanceTo(_tg), dh = D * (Math.tan((c.fov * Math.PI) / 360) - Math.tan((fov * Math.PI) / 360));
-        _up.set(0, 1, 0).applyQuaternion(cam.quaternion).multiplyScalar(dh); cam.position.add(_up); _tg.add(_up);
-      }
-      if (ctl) { ctl.enabled = false; ctl.target.copy(_tg); }
+      if (cam.fov !== c.fov) { cam.fov = c.fov; cam.updateProjectionMatrix(); }
+      _off.set(Math.sin(az) * c.dist, c.h - c.look, Math.cos(az) * c.dist);
+      const u = camU();
+      if (camUBase(u)) { SCENE.limite = false; cam.position.copy(_tg).add(_off); cam.lookAt(_tg); }
+      else {   // camera dell'operatore: orbita attorno al punto guardato, carrellata (avvicinandosi il centro del quadro scivola verso il viso: a 1× il punto della scena, a 4× quasi gli occhi; allontanandosi resta il punto della scena)
+        const D0 = _off.length(), tg0 = _tg.clone();
+        _sph.setFromVector3(_off); _sph.theta += THREE.MathUtils.degToRad(u.az);
+        _sph.phi = THREE.MathUtils.clamp(_sph.phi - THREE.MathUtils.degToRad(u.el), 0.35, 2.1);
+        const hb = T.bone?.('head'); if (hb) hb.getWorldPosition(_hp).add(_up.set(0, 0.06, 0)); else _hp.copy(tg0);   // all'altezza degli occhi
+        const metti = (D) => { _sph.radius = D; _tg.lerpVectors(tg0, _hp, THREE.MathUtils.clamp(1 - D / D0, 0, 1));   // avvicinandosi punta al viso
+          cam.position.setFromSpherical(_sph).add(_tg); cam.lookAt(_tg); };
+        let D = D0 / u.z; const now = performance.now(), key = `${u.z}|${u.az}|${u.el}|${SCENE.formato}`;
+        if (now - (SCENE._limT || 0) > 100 || SCENE._limK !== key) {   // controllo del limite 10 volte al secondo (e a ogni ritocco)
+          SCENE._limT = now; SCENE._limK = key; let Dl = D, k = 0;
+          for (metti(Dl); k < 30 && libera(T, cam.position) < LIM; k++) metti((Dl *= 1.06));
+          SCENE._limD = Dl / D0; SCENE.limite = k > 0;
+        }
+        D = Math.max(D, (SCENE._limD || 0) * D0); metti(D);
+      }      if (ctl) { ctl.enabled = false; ctl.target.copy(_tg); }
     }
   }
   if (bar && (SCENE._ui = (SCENE._ui || 0) + dt) > 0.1) { SCENE._ui = 0; syncBar(); }
@@ -325,4 +367,4 @@ function syncBar() {
 }
 /** Stato leggibile (tabellone VR, test). */
 export const sceneStatus = () => (SCENE.on ? `scena ${SCENE.name} ${SCENE.t.toFixed(1)}/${SCENE.dur}s ${SCENE.playing ? '▶' : '⏸'}` : '');
-if (typeof window !== 'undefined') window.__scene = { SCENE, sceneUndo, openScene, closeScene, play, pause, toggle, restart, seek, reloadScene, swapAB, sceneTick };   // console e test
+if (typeof window !== 'undefined') window.__scene = { SCENE, sceneUndo, openScene, closeScene, play, pause, toggle, restart, seek, reloadScene, swapAB, sceneTick, camU, setCamU, resetCamU };   // console e test
