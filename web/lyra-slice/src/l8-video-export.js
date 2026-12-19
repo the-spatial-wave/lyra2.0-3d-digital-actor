@@ -31,6 +31,8 @@ export async function exportVideo({ gl, onStatus = () => {}, width, fps = 30 }) 
   if (gl.xr?.isPresenting) { onStatus('Esportazione solo sul PC'); return; }
   const mime = pickMime(); if (!window.MediaRecorder) { onStatus('MediaRecorder non disponibile'); return; }
   const canvas = gl.domElement, pr0 = gl.getPixelRatio();
+  // finestra stretta (< 760 px): il monitor resta a tutta larghezza e non ha le proporzioni del formato → niente MP4 deformato o di altra misura
+  if (Math.abs(canvas.clientWidth / canvas.clientHeight - F.w / F.h) > 0.02) { onStatus(`Il monitor non è in ${SCENE.formato}: allarga la finestra (almeno 760 px) e riprova`); return; }
   gl.setPixelRatio(width / canvas.clientWidth);   // buffer di `width` px di larghezza; la dimensione a schermo non cambia
   REC.ac = new AudioContext(); REC.dest = REC.ac.createMediaStreamDestination(); REC.sources = [];
   // 14/12: traccia audio continua dall'inizio. Senza un segnale il file MP4 faceva partire l'audio alla prima battuta (tfdt 0):
