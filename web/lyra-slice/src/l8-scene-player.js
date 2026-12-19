@@ -19,7 +19,11 @@ const EASE = {
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const k01 = (a, t) => (EASE[a.ease] || EASE.morbida)(a.dur > 0 ? clamp01((t - a.t) / a.dur) : 1);
 
-export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, dur: 10, frame916: true, status: '', presets: {}, err: '' };
+export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, dur: 10, frame916: true, formato: '9:16', status: '', presets: {}, err: '' };
+// 19/12 sera: formati di ripresa (solo PC). [larghezza, altezza] delle proporzioni + risoluzione dell'export. Il monitor
+// mostra la scena con le stesse proporzioni dell'MP4; la camera della scena non cambia (stesso campo verticale: nei formati
+// più larghi si vede più spazio ai lati, senza deformare Lyra). Predefinito 9:16.
+export const FORMATI = { '16:9': { r: [16, 9], w: 1280, h: 720, tag: '16x9' }, '1:1': { r: [1, 1], w: 960, h: 960, tag: '1x1' }, '9:16': { r: [9, 16], w: 720, h: 1280, tag: '9x16' } };
 // 17/12 sera: interpolazione testa/occhi corretta, APPROVATA dall'utente dopo la prova sul Quest (= base). v2 = una chiave
 // assente nell'azione precedente vale 0 ("chiave assente = 0") e la transizione rispetta dur. v1 = com'era prima: la nuova
 // azione partiva già dal proprio valore (scatto in un fotogramma); solo per confronto con ?interp=1 (o SCENE.interpFix = false).

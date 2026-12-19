@@ -3,7 +3,7 @@
 // Audio: COPIA delle battute della scena (stessi buffer di loadClip) in un AudioContext proprio, collegato solo al registratore:
 // i file del lip-sync (lipsync*.js) non si toccano e l'audio in cassa resta quello di sempre.
 // Uscita: download del browser (MP4 se il browser lo registra, altrimenti WebM).
-import { SCENE, restart } from './l8-scene-player.js';
+import { SCENE, FORMATI, restart } from './l8-scene-player.js';
 
 export const REC = { on: false, status: '', ac: null, dest: null, sources: [] };
 
@@ -21,9 +21,11 @@ export function recSilence() { for (const s of REC.sources) { try { s.stop(); } 
 const pickMime = () => ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
   .find((m) => window.MediaRecorder?.isTypeSupported?.(m)) || '';
 
-// 19/12 sera: 720×1280 come predefinito. Misurato su questo PC (GTX 1650 Max-Q): a 1080×1920 il viewer disegna ~20 fps e il
-// file usciva a 14 fps con 35 buchi; a 720×1280 ~41 fps. Per riavere 1080 passare width: 1080 (macchina più potente).
-export async function exportVideo({ gl, onStatus = () => {}, width = 720, fps = 30 }) {
+// 19/12 sera: risoluzione dal formato scelto sotto il monitor (SCENE.formato): 16:9 → 1280×720, 1:1 → 960×960, 9:16 → 720×1280.
+// Misurato su questo PC (GTX 1650 Max-Q): a 1080×1920 il viewer disegna ~20 fps e il file usciva a 14 fps con 35 buchi;
+// a 720×1280 ~41 fps. width si può ancora forzare (macchina più potente).
+export async function exportVideo({ gl, onStatus = () => {}, width, fps = 30 }) {
+  const F = FORMATI[SCENE.formato] || FORMATI['9:16']; width = width || F.w;
   if (REC.on) return;
   if (!SCENE.on || !SCENE.data) { onStatus('Apri prima una scena'); return; }
   if (gl.xr?.isPresenting) { onStatus('Esportazione solo sul PC'); return; }
@@ -62,7 +64,7 @@ export async function exportVideo({ gl, onStatus = () => {}, width = 720, fps = 
   gl.setPixelRatio(pr0);
   const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const blob = new Blob(chunks, { type }), stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-  const name = `lyra2_${SCENE.name}_${stamp}`;
+  const name = `lyra2_${SCENE.name}_${F.tag}_${stamp}`;   // il formato nel nome: i tre MP4 si riconoscono
   // 1) copia nel workspace (reports/lyra2/video/) tramite il server di sviluppo: funziona anche nel browser integrato,
   //    dove i download non arrivano nella cartella Download; 2) download del browser, come prima
   let saved = '';

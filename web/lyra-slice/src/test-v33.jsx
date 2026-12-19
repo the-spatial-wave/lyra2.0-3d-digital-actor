@@ -24,7 +24,7 @@ const variantName = () => (VARIANTS.find(([, g, j]) => g === speechState.vowelGa
 import { EXPRESSIONS } from './App.jsx';
 import { LIFE_MODES, LIFE_ORDER, createExpressions, writeFace, buildLife, evalLife, createLife, createLifeRig } from './speech-life.js';
 import { createP01Face, asymSmile, SMILES } from './l8-p01-face.js';
-import { SCENE, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
+import { SCENE, FORMATI, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
 import { SchedaP1 } from './l8-scheda-panel.jsx';   // L8 scheda di produzione P1 (18/12): solo server del PC
 import { Transport, MonitorHud, SceneTimeline, VoltoEditor, voltoWrite, VOLTO } from './l8-studio.jsx';   // L8 19/12: «Sala di ripresa» (comandi unici, monitor, timeline)
 import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';   // L8 12/12: esportazione video della scena (solo PC)
@@ -1191,9 +1191,11 @@ function frameCanvas(on) {
   const wrap = window.__glr?.domElement?.parentElement?.parentElement; if (!wrap) return;
   const stage = wrap.parentElement, narrow = window.matchMedia('(max-width: 760px)').matches;
   if (on && !narrow && !window.__glr.xr.isPresenting && stage) {
-    // 19/12: larghezza multipla di 9 e altezza = larghezza × 16/9 (intera): l'export a 1080 px di larghezza esce 1080×1920 esatto (prima 1080×1916)
-    const w = Math.floor(Math.min(stage.clientWidth, stage.clientHeight * 9 / 16) / 9) * 9;
-    Object.assign(wrap.style, { width: w + 'px', height: (w * 16) / 9 + 'px', margin: 'auto' });
+    // 19/12: larghezza multipla di a e altezza = larghezza × b/a (intera): l'export esce con la risoluzione esatta del formato
+    // (sera: formato scelto sotto il monitor, 16:9 / 1:1 / 9:16)
+    const [a, b] = (FORMATI[SCENE.formato] || FORMATI['9:16']).r;
+    const w = Math.floor(Math.min(stage.clientWidth, (stage.clientHeight * a) / b) / a) * a;
+    Object.assign(wrap.style, { width: w + 'px', height: (w * b) / a + 'px', margin: 'auto' });
   } else Object.assign(wrap.style, { width: '100%', height: '100%', margin: '' });
 }
 const reframe = () => frameCanvas(SCENE.on && SCENE.frame916);
@@ -1243,7 +1245,7 @@ function Panel({ part = 'side' }) {
     {' '}{btn('🎬 Prova Smirk', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('scena02_smirk_prova'); }, SCENE.on && SCENE.name === 'scena02_smirk_prova', 'PROVA 12/12: provino 1 della SCENA 02 sulla v36 con il preset LYRA_Signature_Smirk (poi ▶ sulla barra)')}
     {' '}{btn('🎬 Prova Wink', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('signature_wink_prova'); }, SCENE.on && SCENE.name === 'signature_wink_prova', 'PROVA 12/12: provino animato di LYRA_Signature_Wink (variante F, testa −5° effettivi), 5 s senza parlato (poi ▶ sulla barra)')}
     {' '}{btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'Tabella di regia v36 (12/12): le 12 espressioni in sequenza, con salita e tenuta della tabella (poi ▶ sulla barra)')}
-    {' '}{btn('⏺ Esporta video', () => VOLTO.dirty ? (document.getElementById('vid-st-arch').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa.') : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'Registra la scena aperta dall’inizio alla fine (camera 9:16, voce Sara) e la scarica come video (720×1280). Solo PC')}<span id="vid-st-arch" style={{ marginLeft: 6, color: '#7ff', fontSize: 12 }}></span>
+    {' '}{btn('⏺ Esporta video', () => VOLTO.dirty ? (document.getElementById('vid-st-arch').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa.') : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'Registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor (16:9 1280×720, 1:1 960×960, 9:16 720×1280), voce Sara. Solo PC')}<span id="vid-st-arch" style={{ marginLeft: 6, color: '#7ff', fontSize: 12 }}></span>
     {glbOk('v33') && <>{' '}{btn('🎬 Scena 02 · v33', () => { window.__sceneGlb = 'v33'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v33 (poi ▶ sulla barra)')}{btn('· v34', () => { window.__sceneGlb = 'v34'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v34')}{btn('· v35', () => { window.__sceneGlb = 'v35'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35 (volto v78, labbra originali)')}{btn('· v35b', () => { window.__sceneGlb = 'v35b'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35b (senza soft heart)')}</>}
     {glbOk('v34') && <>{' '}{btn('🎬 Scena 01', () => (SCENE.on ? closeScene() : openScene('scena01')), SCENE.on, 'L8 SCENA 01: riproduzione del video 5 (barra in basso: ⏮ ▶/⏸, posizione, 9:16, rilettura del file)')}</>}
     {' '}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on, 'HE-1: riga, ciocche anteriori, gruppi manuali (pannello a destra)')}
@@ -1337,7 +1339,7 @@ function Panel({ part = 'side' }) {
       <details className="sec"><summary>Configurazione di ripresa</summary>
         <div className="hint" style={{ marginTop: 2 }}>{lightTag()}</div>
         <div className="btns">
-          {btn(SCENE.frame916 ? '▣ 9:16 attivo' : '▢ 9:16', () => { SCENE.frame916 = !SCENE.frame916; frameCanvas(SCENE.on && SCENE.frame916); }, SCENE.frame916, 'inquadratura verticale delle scene (solo PC)')}
+
           {btn('↻ Rileggi il file', () => SCENE.on && sceneReload(), false, 'rilegge il file della scena aperta (tempi e azioni modificati)')}
           {SCENE.on && SCENE.data?.confronto !== null && btn('A/B', sceneAB, false, 'confronto A/B: scena originale ↔ alternativa, stessa posizione')}
         </div>
@@ -1348,7 +1350,7 @@ function Panel({ part = 'side' }) {
         {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36b_regia_catalogo_saccadi'); }, SCENE.on && SCENE.name === 'gesti_v36b_regia_catalogo_saccadi', 'REGIA B con sguardi rapidi (saccadi 0,08 s, approvate 18/12; senza saccadi con ?scene=gesti_v36b_regia_catalogo, catalogo v3 con ?scene=gesti_v36_catalogo_v3): Presenza B + cinque gesti v36b con sguardo, testa e volto, frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
         {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento_v6'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento_v6', 'R2 v6 = v5 su Presenza B + sguardi rapidi (saccadi 0,08 s), approvata 18/12 (v5 con ?scene=scena02_r2_sig_presento_v5, v4 con ?scene=scena02_r2_sig_presento_v4): copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
         {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
-          : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine (9:16, voce Sara)')}
+          : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
         {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
       </div>
@@ -1379,7 +1381,7 @@ function Studio() {
             </Canvas>
             <MonitorHud info={hudTitle} />
           </div>
-          <Transport onPlay={() => { ripPlay(); force((x) => x + 1); }} onRestart={() => { ripRestart(); force((x) => x + 1); }} onClose={() => { closeScene(); force((x) => x + 1); }} />
+          <Transport onFormato={(f) => { SCENE.formato = f; reframe(); force((x) => x + 1); }} onPlay={() => { ripPlay(); force((x) => x + 1); }} onRestart={() => { ripRestart(); force((x) => x + 1); }} onClose={() => { closeScene(); force((x) => x + 1); }} />
         </section>
         <SceneTimeline pronta={() => !SCENE.on && SC_INFO[RIP.scene]?.[0]} modifica={!SITE_ONLY} />
         {!SITE_ONLY && <VoltoEditor onOpen={async (n) => { await RIPRESE.carica(); ripSelect(n); for (let i = 0; i < 50 && !(SCENE.on && SCENE.name === n); i++) await sleep(100); force((x) => x + 1); }} />}

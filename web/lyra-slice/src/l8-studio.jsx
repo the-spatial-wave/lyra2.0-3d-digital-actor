@@ -6,7 +6,7 @@
 // (src/l8-volto-chiavi.js), cursori di sopracciglia, palpebre e sorriso con reazione immediata a scena ferma, salvataggio come
 // nuova ripresa numerata (/__ripresa, ripresa-save.js). Parole della voce cliccabili sotto la timeline.
 import { useEffect, useRef, useState } from 'react';
-import { SCENE, pause as scenePause, seek as sceneSeek, reloadScene as sceneReload } from './l8-scene-player.js';
+import { SCENE, FORMATI, pause as scenePause, seek as sceneSeek, reloadScene as sceneReload } from './l8-scene-player.js';
 import { REC } from './l8-video-export.js';
 import { ED, GROUPS } from './l8-expr-editor.js';
 import { CONTROLLI, DEF, applica, descrivi, fine as fineChiave, intervalliVoce, pesiDaControlli, scartiAt } from './l8-volto-chiavi.js';
@@ -19,7 +19,7 @@ const nomeGesto = (g) => GESTI_NOMI[g.replace(/^v36b?_/, '')] || g.replace(/^v36
 const nomePreset = (p) => p.replace(/^LYRA_(v36b_)?/, '').replace(/^Signature_/, '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 /** Un solo gruppo di comandi: Riproduci/Pausa, ricomincia, cursore sul tempo effettivo della scena, chiudi. */
-export function Transport({ onPlay, onRestart, onClose }) {
+export function Transport({ onPlay, onRestart, onClose, onFormato }) {
   tick(100);
   const on = SCENE.on, dur = on ? SCENE.dur : 0;
   return <><div className="st-transport">
@@ -29,6 +29,10 @@ export function Transport({ onPlay, onRestart, onClose }) {
       onChange={(e) => { scenePause(); sceneSeek(+e.target.value); }} aria-label="posizione nella scena" />
     <span className="st-tc">{num(on ? SCENE.t : 0)} / {on ? num(dur) : '—'} s</span>
     <button className="st-ico" onClick={onClose} disabled={!on} title="chiude la scena: camera libera">✕</button>
+    {onFormato && <label className="st-fmt" title="proporzioni del monitor e dell’export (la scena e la posizione restano)">Formato{' '}
+      <select value={SCENE.formato} disabled={REC.on} onChange={(e) => onFormato(e.target.value)}>
+        {Object.entries(FORMATI).map(([k, f]) => <option key={k} value={k}>{k} · {f.w}×{f.h}</option>)}
+      </select></label>}
   </div>{SCENE.err && <div className="st-err">⚠ {SCENE.err}</div>}</>;
 }
 
@@ -38,7 +42,7 @@ export function MonitorHud({ info }) {
   const [titolo, sotto, modello = 'v36'] = info?.() || [];
   return <div className="st-hud" aria-hidden="true">
     <span className="st-hud-tl"><i />MONITOR</span>
-    <span className="st-hud-tr">{SCENE.on && SCENE.frame916 ? '9:16 · ' : ''}LYRA {modello.toUpperCase()}</span>
+    <span className="st-hud-tr">{SCENE.on && SCENE.frame916 ? SCENE.formato + ' · ' : ''}LYRA {modello.toUpperCase()}</span>
     {titolo && <div className="st-hud-title"><small>{sotto}</small><b>{titolo}</b></div>}
     <span className="st-hud-bl">{tc(SCENE.on ? SCENE.t : 0)}</span>
   </div>;
