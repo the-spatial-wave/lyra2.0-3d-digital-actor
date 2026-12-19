@@ -3,7 +3,7 @@
 // Audio: COPIA delle battute della scena (stessi buffer di loadClip) in un AudioContext proprio, collegato solo al registratore:
 // i file del lip-sync (lipsync*.js) non si toccano e l'audio in cassa resta quello di sempre.
 // Uscita: download del browser (MP4 se il browser lo registra, altrimenti WebM).
-import { SCENE, FORMATI, restart } from './l8-scene-player.js';
+import { SCENE, FORMATI, zoomDi, restart } from './l8-scene-player.js';
 
 export const REC = { on: false, status: '', ac: null, dest: null, sources: [] };
 
@@ -66,7 +66,7 @@ export async function exportVideo({ gl, onStatus = () => {}, width, fps = 30 }) 
   gl.setPixelRatio(pr0);
   const type = (mime || 'video/webm').split(';')[0], ext = type === 'video/mp4' ? 'mp4' : 'webm';
   const blob = new Blob(chunks, { type }), stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-  const name = `lyra2_${SCENE.name}_${F.tag}_${stamp}`;   // il formato nel nome: i tre MP4 si riconoscono
+  const z = zoomDi(), name = `lyra2_${SCENE.name}_${F.tag}${z !== 1 ? '_zoom' + Math.round(z * 100) : ''}_${stamp}`;   // il formato nel nome: i tre MP4 si riconoscono
   // 1) copia nel workspace (reports/lyra2/video/) tramite il server di sviluppo: funziona anche nel browser integrato,
   //    dove i download non arrivano nella cartella Download; 2) download del browser, come prima
   let saved = '';

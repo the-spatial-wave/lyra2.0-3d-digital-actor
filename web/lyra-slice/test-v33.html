@@ -47,6 +47,8 @@
       .st-seek { flex: 1; min-width: 60px; accent-color: var(--cyan); }
       .st-tc { font: 12px ui-monospace, Consolas, monospace; color: #c9d4ee; white-space: nowrap; }
       .st-fmt { font-size: 12px; color: #9fb0d6; white-space: nowrap; margin-left: auto; }
+      .st-zoom { font-size: 12px; color: #9fb0d6; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+      .st-zoom input { width: 90px; } .st-zoom b { font: 12px ui-monospace, Consolas, monospace; color: #c9d4ee; min-width: 34px; }
       .st-fmt select { background: #0d1430; color: #e6ecff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 4px; font: inherit; }
       .st-err { padding: 0 14px 10px; color: #ff8a8a; font-size: 12px; }
       .st-seek { min-width: 40px; }
@@ -153,7 +155,7 @@
         .st-monitor { order: 1; } #panel { order: 2; } .st-tl { order: 3; } .st-vk { order: 4; } .st-words { margin-left: 0; }
         .st-stage { height: 62vh; }
         .st-hud-title { display: none; }
-        .st-transport { flex-wrap: wrap; } .st-seek { flex: 1 1 100%; order: 5; } .st-fmt { display: none; }   /* sul telefono il monitor resta a tutta larghezza */
+        .st-transport { flex-wrap: wrap; } .st-seek { flex: 1 1 100%; order: 5; } .st-fmt, .st-zoom { display: none; }   /* sul telefono il monitor resta a tutta larghezza */
         .st-tabs button, .st-item, #panel .btns button { font-size: 14px; }
         #panel select { font-size: 16px; }   /* 16 px: il telefono non ingrandisce la pagina al tocco */
         .st-logo span:last-child { display: none; }

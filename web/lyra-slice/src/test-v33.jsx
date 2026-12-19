@@ -24,7 +24,7 @@ const variantName = () => (VARIANTS.find(([, g, j]) => g === speechState.vowelGa
 import { EXPRESSIONS } from './App.jsx';
 import { LIFE_MODES, LIFE_ORDER, createExpressions, writeFace, buildLife, evalLife, createLife, createLifeRig } from './speech-life.js';
 import { createP01Face, asymSmile, SMILES } from './l8-p01-face.js';
-import { SCENE, FORMATI, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
+import { SCENE, FORMATI, zoomDi, setZoom, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
 import { SchedaP1 } from './l8-scheda-panel.jsx';   // L8 scheda di produzione P1 (18/12): solo server del PC
 import { Transport, MonitorHud, SceneTimeline, VoltoEditor, voltoWrite, VOLTO } from './l8-studio.jsx';   // L8 19/12: «Sala di ripresa» (comandi unici, monitor, timeline)
 import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';   // L8 12/12: esportazione video della scena (solo PC)
@@ -1199,6 +1199,11 @@ function frameCanvas(on) {
   } else Object.assign(wrap.style, { width: '100%', height: '100%', margin: '' });
 }
 const reframe = () => frameCanvas(SCENE.on && SCENE.frame916);
+// 19/12 notte: con una scena aperta la rotellina sul monitor regola lo zoom del formato (la camera della scena è fissa)
+if (typeof window !== 'undefined') window.addEventListener('wheel', (e) => {
+  const c = window.__glr?.domElement; if (!SCENE.on || REC.on || !c || !c.contains(e.target)) return;
+  e.preventDefault(); e.stopPropagation(); setZoom(zoomDi() * (e.deltaY < 0 ? 1.05 : 1 / 1.05));
+}, { passive: false, capture: true });
 if (typeof window !== 'undefined') window.addEventListener('resize', () => setTimeout(reframe, 50));
 
 // Repertorio (19/12): le stesse funzioni di prima (ripSelect, ripExpr, ripPose, ripGesture), presentate a schede.

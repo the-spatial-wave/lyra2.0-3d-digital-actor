@@ -23,6 +23,19 @@ export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, du
 // 19/12 sera: formati di ripresa (solo PC). [larghezza, altezza] delle proporzioni + risoluzione dell'export. Il monitor
 // mostra la scena con le stesse proporzioni dell'MP4; la camera della scena non cambia (stesso campo verticale: nei formati
 // più larghi si vede più spazio ai lati, senza deformare Lyra). Predefinito 9:16.
+// Zoom per formato (19/12 notte): ogni formato parte dalla camera fissa della scena (zoom 1×), poi lo si regola sotto il
+// monitor o con la rotellina sul monitor. Zoom ottico (campo visivo più stretto, stesso punto di vista e stesso centro):
+// non deforma Lyra e non cambia la prospettiva. Si ricorda per ripresa e formato (localStorage del PC) e vale anche per l'export.
+const ZK = 'lyra_zoom_v1';
+let ZOOM = (() => { try { return JSON.parse(localStorage.getItem(ZK)) || {}; } catch { return {}; } })();
+export const ZOOM_MIN = 0.5, ZOOM_MAX = 2.5;
+export function zoomDi(fmt = SCENE.formato, nome = SCENE.name) { return ZOOM[nome]?.[fmt] || 1; }
+export function setZoom(z, fmt = SCENE.formato) {
+  if (!SCENE.name) return;
+  const v = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, +z || 1)) * 100) / 100, r = (ZOOM[SCENE.name] ||= {});
+  if (v === 1) delete r[fmt]; else r[fmt] = v;
+  try { localStorage.setItem(ZK, JSON.stringify(ZOOM)); } catch { /* senza localStorage vale fino al ricaricamento */ }
+}
 export const FORMATI = { '16:9': { r: [16, 9], w: 1280, h: 720, tag: '16x9' }, '1:1': { r: [1, 1], w: 960, h: 960, tag: '1x1' }, '9:16': { r: [9, 16], w: 720, h: 1280, tag: '9x16' } };
 // 17/12 sera: interpolazione testa/occhi corretta, APPROVATA dall'utente dopo la prova sul Quest (= base). v2 = una chiave
 // assente nell'azione precedente vale 0 ("chiave assente = 0") e la transizione rispetta dur. v1 = com'era prima: la nuova
@@ -68,6 +81,7 @@ function span(track, t) {   // [azione precedente, azione corrente] all'istante 
   return [track[i - 1] || null, track[i]];
 }
 const lerp = (a, b, k) => a + (b - a) * k;
+const _up = new THREE.Vector3();
 const CAM0 = { az: 0, dist: 2.6, h: 0.95, look: 0.9, fov: 40, x: 0 };
 function camAt(t) {   // ogni azione cambia solo i parametri che scrive; gli altri restano quelli dell'azione precedente
   const tr = SCENE.data.tracce.camera; if (!tr?.length) return null;
@@ -228,9 +242,14 @@ export function sceneTick(dt, xr) {
       root.getWorldPosition(_p); const az = THREE.MathUtils.degToRad(c.az);
       _tg.set(_p.x + c.x, _p.y + c.look, _p.z);
       cam.position.set(_p.x + c.x + Math.sin(az) * c.dist, _p.y + c.h, _p.z + Math.cos(az) * c.dist);
-      if (cam.fov !== c.fov) { cam.fov = c.fov; cam.updateProjectionMatrix(); }
-      if (ctl) { ctl.enabled = false; ctl.target.copy(_tg); }
+      const z = zoomDi(), fov = z === 1 ? c.fov : (2 * Math.atan(Math.tan((c.fov * Math.PI) / 360) / z) * 180) / Math.PI;   // zoom ottico per formato
+      if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
       cam.lookAt(_tg);
+      if (z !== 1) {   // zoom con il bordo alto del quadro fermo: ingrandendo si taglia da sotto e dai lati, non la testa
+        const D = cam.position.distanceTo(_tg), dh = D * (Math.tan((c.fov * Math.PI) / 360) - Math.tan((fov * Math.PI) / 360));
+        _up.set(0, 1, 0).applyQuaternion(cam.quaternion).multiplyScalar(dh); cam.position.add(_up); _tg.add(_up);
+      }
+      if (ctl) { ctl.enabled = false; ctl.target.copy(_tg); }
     }
   }
   if (bar && (SCENE._ui = (SCENE._ui || 0) + dt) > 0.1) { SCENE._ui = 0; syncBar(); }
@@ -252,10 +271,12 @@ export async function openScene(name = 'scena01', { autoplay = false } = {}) {
   renderBar(); if (autoplay) play();
 }
 export function play() { if (!SCENE.on) return openScene(SCENE.name || 'scena01', { autoplay: true }); if (SCENE.t >= SCENE.dur) SCENE.t = 0; rearm(); SCENE.playing = true; syncBar(); }
-export function pause() { SCENE.playing = false; H.silence?.(); syncBar(); }
+export function pause() { if (SCENE.tempoReale) return;   // durante l'export nessun comando ferma la ripresa
+  SCENE.playing = false; H.silence?.(); syncBar(); }
 export function toggle() { return SCENE.on && SCENE.playing ? pause() : play(); }
 export function restart() { SCENE.t = 0; if (SCENE.on) { rearm(); SCENE.playing = true; } else play(); syncBar(); }
-export function seek(t) { SCENE.t = Math.min(SCENE.dur, Math.max(0, t)); rearm(); syncBar(); }
+export function seek(t) { if (SCENE.tempoReale) return;   // idem: un clic sulla timeline spostava la ripresa (voce −0,56 s)
+  SCENE.t = Math.min(SCENE.dur, Math.max(0, t)); rearm(); syncBar(); }
 export function closeScene() {
   if (!SCENE.on) return;
   SCENE.on = false; SCENE.playing = false; H.silence?.(); sceneUndo();

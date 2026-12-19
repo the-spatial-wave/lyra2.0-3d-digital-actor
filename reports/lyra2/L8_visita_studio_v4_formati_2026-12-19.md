@@ -39,3 +39,13 @@ Branch `codex/lyra-p1-prova`, commit locale, **niente push**. Solo PC.
 
 ## Test
 - `scripts/test-volto.mjs` 48/48 (compresa la v4 ricompilata identica), `scripts/test-scheda.mjs` senza ❌, `npm run build` = 0, nessun endpoint di scrittura nel build.
+
+## Zoom per formato (aggiunto su richiesta, 19/12 notte)
+- Sotto il monitor, accanto a Formato: cursore **Zoom** (0,5×–2,5×), valore in ×, pulsante **1×** per tornare alla camera della scena. Con una scena aperta anche la **rotellina sul monitor** regola lo zoom (la camera della scena resta fissa; a scena chiusa la rotellina torna alla camera libera).
+- ✅ Ogni formato parte dalla camera fissa della scena (1×) e ha il suo zoom: provato 9:16 a 1,16× con la rotellina, poi 16:9 che riparte da 1,00×. Lo zoom si ricorda per ripresa e formato sul PC (localStorage), anche dopo il ricaricamento.
+- Zoom **ottico** (campo visivo più stretto, stesso punto di vista): non deforma e non cambia la prospettiva. Il **bordo alto del quadro resta fermo**: ingrandendo si taglia da sotto e dai lati, non la testa (con lo zoom centrato, a 1,4× nel 16:9 la testa usciva dal quadro: sommità a 1,21; ora a 0,79).
+- ✅ 16:9 a 1,4×: mani entro il quadro (x 0,37, y fino a −0,84), primo piano finale con sommità 0,53 e mento −0,49.
+- ⚠ Lo zoom vale per tutta la scena: moltiplica sia il campo largo sia il primo piano del finale. Esempio `lyra2_visita_studio_scheda_v4_9x16_zoom250_2026-12-19-08-13-20.mp4` (zoom 2,5× scelto dall'utente): nel campo largo è un primo piano del viso (mani fuori quadro), nel finale la bocca esce dal quadro → `screens/L8_visita_studio_v4_9x16_zoom250_fotogrammi_2026-12-19.png`.
+- Export: lo zoom entra nel file e nel nome in percentuale (`_zoom250_`); a 1× il nome resta senza zoom. ✅ 720×1280, voce +27 ms, 27,9 fps.
+- ✅ Corretto: durante l'export un clic sulla timeline (o sul cursore della posizione) spostava la ripresa. L'export `…_16x9_zoom1_21_2026-12-19-08-12-07.mp4` è **da scartare** (voce −0,56 s, 21,6 fps). Ora durante la registrazione posizione e pausa sono bloccate nel player e i comandi sotto il monitor sono disattivati; provato con un clic simulato a metà export: la ripresa prosegue, voce +27 ms.
+- Test: test-volto 48/48, test-scheda senza ❌, build 0.
