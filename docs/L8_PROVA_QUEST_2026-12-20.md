@@ -24,13 +24,13 @@ Link: `test-v33.html?scene=gesti_v36c_catalogo_v2` → Entra in VR → 🎬 Scen
 
 ## 2 · FPS delle scene (~100 s, misura automatica)
 
-Link: `test-v33.html` → Entra in VR → 🛠 Debug → ▶ Test scene. Non toccare nulla fino alla fine: il tabellone mostra tre righe (R2 v6, Gesti B, v36c) e il nome del file salvato in `reports/lyra2/diag/`.
+Link: `test-v33.html` → Entra in VR → 🛠 Debug → ▶ Test scene. Non toccare nulla fino alla fine: il tabellone mostra tre righe di FPS (R2 v6, Gesti B, v36c) più draw call e triangoli; il file si salva da solo in `reports/lyra2/diag/`.
 
 Le prime due scene sono le stesse del 18/12 (R2 v6 66,5 FPS, Gesti B 74,1): misurarle di nuovo nella stessa sessione dice se il visore oggi va come allora, e la terza riga si confronta con loro.
 
 ## 3 · GLB animato e parlato in una scena separata
 
-Link: `glb-anim-xr.html` → Entra in VR → **grilletto** per partire (di nuovo grilletto = stop). È il file `exports/glb/anim/lyra2_v36_visita_studio_scheda_v4_anim_v02.glb` + WAV, caricato con three.js puro come nella guida `docs/L8_GLB_ANIMATO_uso.md`: nessun codice della Sala. Alla fine il tabellone mostra FPS medi, minimi e p95 e salva il file in `reports/lyra2/diag/`.
+Link: `glb-anim-xr.html` → Entra in VR → **grilletto** per partire (di nuovo grilletto = stop). È il file `exports/glb/anim/lyra2_v36_visita_studio_scheda_v4_anim_v02.glb` + WAV, caricato con three.js puro come nella guida `docs/L8_GLB_ANIMATO_uso.md`: nessun codice della Sala. Alla fine il tabellone mostra FPS medi, minimi e p95 e salva il file in `reports/lyra2/diag/`. La riga «audio» dice se l'audio è sbloccato (`running`) o fermo (`suspended`).
 
 | Da guardare | Risposta |
 |---|---|

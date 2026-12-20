@@ -47,7 +47,7 @@ function drawBoard() {
   g.font = '26px system-ui'; g.fillStyle = '#8b98b8';
   const s = renderer.xr.getSession();
   const righe = [ST.playing ? `▶ ${(clock()).toFixed(1)} / ${ST.dur.toFixed(1)} s` : 'Grilletto: ▶ riproduci dall\'inizio',
-    `FPS ${ST.fps}${s ? ` · sessione ${s.frameRate ?? '?'} Hz` : ''}`, ST.res ? `media ${ST.res.fps} · min ${ST.res.fpsMin} · p95 ${ST.res.ftP95} ms` : '', ST.file ? `salvato: ${ST.file}` : ST.msg];
+    `FPS ${ST.fps}${s ? ` · sessione ${s.frameRate ?? '?'} Hz` : ''} · audio ${ac ? ac.state : '–'}`, ST.res ? `media ${ST.res.fps} · min ${ST.res.fpsMin} · p95 ${ST.res.ftP95} ms` : '', ST.file ? `salvato: ${ST.file}` : ST.msg];
   righe.forEach((r, i) => g.fillText(r.slice(0, 52), 20, 96 + i * 48)); tex.needsUpdate = true;
 }
 
