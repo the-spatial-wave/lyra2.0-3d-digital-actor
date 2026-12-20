@@ -70,3 +70,13 @@ Sul telefono apri lo stesso indirizzo (`https://192.168.0.23:5173/quest.html`) �
 - ✅ Il GLB animato funziona fuori dalla Sala e regge 70–80 FPS con minimi sopra 60: meno lavoro della CPU (2,5 ms, nessun lettore di scene) e meno draw call. La luce non è V4.1, quindi il confronto con la Sala non è alla pari.
 - Problema trovato dall'utente: nella scena del GLB **mancava l'uscita dalla VR** → aggiunti il pulsante «✕ Esci dalla VR» e il tasto laterale (grip). ❓ Da riprovare sul visore.
 - ✅ **Risposte a vista dell'utente (20/12): tutto ok** — tre dita di «Tre fasi» leggibili, braccio di «Apri il passaggio» B tra i capelli, mani fuori dall'abito, voce e bocca a tempo nel GLB separato, Sala sul telefono.
+
+## Chiavi del Volto su una registrazione importata (✅ PC, 20/12)
+
+Ripresa di prova `audio_prova_tre_battute_v1_scheda_v1`: la registrazione di prova del 20/12, non quella dell'utente.
+
+- ✅ Le pause della registrazione sono riconosciute: voce a 1,84–3,95 · 4,85–6,81 · 8,28–10,33 s.
+- ✅ Chiave nella pausa (4,2 s: sopracciglia 0,6 + sorriso 0,6) → sul viso sorriso 0,75 (0,15 di base + 0,6), sopracciglia 0,6. Quando la voce riparte, a 4,8 s, la bocca torna al labiale in ~0,1 s e le sopracciglia rientrano morbide.
+- ✅ Chiave durante le parole (2,6 s) → sopracciglia e guance sì, bocca no: comanda il labiale, come per Sara.
+- ✅ Dopo la fine della chiave il viso torna alla recitazione di base (differenza 0).
+- ✅ «💾 Salva come nuova ripresa» → `audio_prova_tre_battute_v1_scheda_v2` (2 chiavi, stessa voce importata). Ricaricata da zero: chiavi e labiale come prima della ricarica. La scheda di partenza non ha cambiato nulla. File esclusi da Git.
