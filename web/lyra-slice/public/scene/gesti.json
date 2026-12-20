@@ -544,6 +544,42 @@
     "G36c_custodisci": {
       "base": "P01_B1_R22",
       "l": {
+        "swing": 10,
+        "inward": 40,
+        "elbow": 60,
+        "roll": 30,
+        "twist": -70,
+        "wrist": -30,
+        "curl": 28,
+        "casc": {
+          "index": 0.7,
+          "mid": 1.1,
+          "ring": 1.35,
+          "pinky": 1.6
+        },
+        "thumb": 12
+      },
+      "r": {
+        "swing": 10,
+        "inward": 40,
+        "elbow": 60,
+        "roll": 30,
+        "twist": 70,
+        "wrist": -30,
+        "curl": 28,
+        "casc": {
+          "index": 0.7,
+          "mid": 1.1,
+          "ring": 1.35,
+          "pinky": 1.6
+        },
+        "thumb": 12
+      },
+      "nota": "07 Custodisci lo spazio · variante B scelta dall'utente (20/12): mani sulla cintura (polso 1,26 m), palmi uno verso l'altro (1,0), ~28 cm fra i polsi, dita morbide a C, polso esteso (−30)"
+    },
+    "G36c_custodisci_A": {
+      "base": "P01_B1_R22",
+      "l": {
         "swing": 15,
         "inward": 50,
         "elbow": 70,
@@ -575,7 +611,7 @@
         },
         "thumb": 12
       },
-      "nota": "07 Custodisci lo spazio (20/12, scheda gesti dell'utente): mani davanti alla vita appena sopra la cintura, palmi uno verso l'altro (normale ±0,99 in x), ~27 cm fra i polsi, dita morbide a C; polso esteso (−30) perché le dita puntino avanti e non verso il centro"
+      "nota": "07 Custodisci lo spazio · variante A (20/12, solo confronto nel catalogo): mani ~8 cm sopra la cintura"
     },
     "G36c_apri_via": {
       "base": "P01_B1_R22",
@@ -614,6 +650,36 @@
         "thumb": 12
       },
       "r": {
+        "swing": 15,
+        "inward": 50,
+        "elbow": 40,
+        "roll": -40,
+        "twist": 120,
+        "wrist": -20,
+        "curl": 12,
+        "casc": {
+          "index": 0.7,
+          "mid": 1,
+          "ring": 1.2,
+          "pinky": 1.4
+        },
+        "thumb": 5
+      },
+      "nota": "08 Apri il passaggio · variante B scelta dall'utente (20/12): gomito piegato (40°), braccio vicino al corpo e avambraccio in fuori, mano all'altezza della cintura ~37 cm dal centro, palmo in su (0,89)"
+    },
+    "G36c_apri_A": {
+      "base": "P01_B1_R22",
+      "l": {
+        "swing": 24.5,
+        "inward": 14,
+        "elbow": 50,
+        "roll": 5,
+        "twist": -28,
+        "wrist": 4,
+        "curl": 24,
+        "thumb": 12
+      },
+      "r": {
         "swing": -10,
         "inward": 50,
         "elbow": 10,
@@ -629,7 +695,7 @@
         },
         "thumb": 5
       },
-      "nota": "08 Apri il passaggio (20/12): braccio destro disteso in fuori e avanti, mano all'altezza della cintura ~38 cm dal centro, palmo in su (0,82) e dita aperte verso l'esterno; sinistra in Presenza B"
+      "nota": "08 Apri il passaggio · variante A (20/12, solo confronto nel catalogo): braccio quasi teso (gomito 10°)"
     },
     "G36c_tre": {
       "base": "P01_B1_R22",
@@ -1229,9 +1295,46 @@
         "spalla": 0.22
       },
       "nota": "dita sciolte prima del braccio, rientro in Presenza B"
+    },
+    "v36c_custodisci_A": {
+      "durata": 0.8,
+      "andamento": "minjerk",
+      "arrivo": "G36c_custodisci_A",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.04,
+        "polso": 0.08,
+        "dita": 0.14
+      },
+      "busto": {
+        "avanti": 1
+      },
+      "nota": "Custodisci lo spazio · variante A (confronto)"
+    },
+    "v36c_apri_A": {
+      "durata": 0.9,
+      "andamento": "minjerk",
+      "chiavi": [
+        {
+          "posa": "G36c_apri_via",
+          "spinta": 1.2
+        }
+      ],
+      "arrivo": "G36c_apri_A",
+      "sfasamento": {
+        "spalla": 0,
+        "gomito": 0.05,
+        "polso": 0.1,
+        "dita": 0.15
+      },
+      "busto": {
+        "avanti": 0.5,
+        "gira": 3
+      },
+      "nota": "Apri il passaggio · variante A (confronto)"
     }
   },
   "nota_v36": "14/12 Gesture Library v36 (scheda di produzione, pagina 1): pose e gesti con prefisso G36_ / nomi v36_*, aggiunti senza toccare le voci precedenti. Presenza = P01_B1_R22 (riuso integrale). thumbOp = opposizione del pollice (thumb1), nuovo parametro facoltativo di pose(). Destra/sinistra = di Lyra. Gesto = preparazione/entrata verso la posa (arrivo); il ritorno a Presenza è un secondo gesto *_rilascio. Durate da adattare alla voce (dur nella scena).",
   "nota_v36b": "17/12 regia (postura + gesto + espressione): pose G36b_* e gesti v36b_* = varianti dei v36 con partenza e rientro in Presenza B (G36b_presenza). Ogni posa scrive la sinistra di Presenza B, perché la base può essere solo una posa FIXED. Pose e gesti precedenti invariati.",
-  "nota_v36c": "20/12 scheda gesti dell'utente: pose G36c_* e gesti v36c_* (Custodisci lo spazio, Apri il passaggio, Tre fasi), partenza e rientro in Presenza B come i v36b. Pose e gesti precedenti invariati."
+  "nota_v36c": "20/12 scheda gesti dell'utente: pose G36c_* e gesti v36c_* (Custodisci lo spazio, Apri il passaggio, Tre fasi), partenza e rientro in Presenza B come i v36b. Pose e gesti precedenti invariati. 20/12 (2): scelte dell'utente Custodisci B e Apri B (pose G36c_custodisci / G36c_apri); le A restano come G36c_*_A e v36c_*_A per il confronto nel catalogo."
 }

@@ -103,6 +103,48 @@
     { "rif": "A", "dt": -0.165, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 10, "vert": 5, "nota": "lo sguardo va di lato poco prima della salita" },
     { "rif": "R", "dt": 0.11, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0, "nota": "torna all'interlocutore mentre la mano scende" }
    ]
+  },
+  "custodisci": {
+   "etichetta": "Custodisci lo spazio",
+   "fonte": "gesti v36c (20/12, scheda gesti dell'utente, variante B scelta): catalogo gesti_v36c_catalogo_v2",
+   "entrata": { "gesto": "v36c_custodisci", "dur": 0.8 },
+   "rilascio": { "gesto": "v36c_custodisci_rilascio", "dur": 0.8 },
+   "volto": { "rif": "A", "dt": 0.2, "dur": 0.5, "ease": "morbida", "preset": "LYRA_v36b_sguardo_caldo", "k": 0.8 },
+   "volto_fine": { "rif": "R", "dt": 0, "dur": 0.7, "ease": "morbida" },
+   "testa": [
+    { "rif": "arrivo", "dt": -0.1, "dur": 0.3, "ease": "morbida", "incl": 0, "annuisce": 2, "gira": 0, "nota": "piccolo cenno all'arrivo delle mani" },
+    { "rif": "arrivo", "dt": 0.3, "dur": 0.4, "ease": "morbida", "incl": 0, "annuisce": 0, "gira": 0, "nota": "ritorno dal cenno" }
+   ],
+   "occhi": []
+  },
+  "apri": {
+   "etichetta": "Apri il passaggio",
+   "fonte": "gesti v36c (20/12, scheda gesti dell'utente, variante B scelta): catalogo gesti_v36c_catalogo_v2",
+   "entrata": { "gesto": "v36c_apri", "dur": 0.9 },
+   "rilascio": { "gesto": "v36c_apri_rilascio", "dur": 0.85 },
+   "volto": { "rif": "arrivo", "dt": -0.2, "dur": 0.5, "ease": "morbida", "preset": "LYRA_v36b_sguardo_caldo", "k": 1 },
+   "volto_fine": { "rif": "R", "dt": 0, "dur": 0.7, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": 0.15, "dur": 0.5, "ease": "morbida", "incl": -1, "annuisce": 0, "gira": 3, "nota": "la testa segue appena la mano" },
+    { "rif": "R", "dt": 0, "dur": 0.6, "ease": "morbida", "incl": 0, "annuisce": 0, "gira": 0, "nota": "testa al centro" }
+   ],
+   "occhi": [
+    { "rif": "A", "dt": 0.16, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 8, "vert": -3, "nota": "lo sguardo accompagna la mano verso l'esterno" },
+    { "rif": "arrivo", "dt": 0.29, "dur": 0.08, "ease": "uscita", "tipo": "sguardo", "camera": true, "oriz": 0, "vert": 0, "nota": "torna sull'interlocutore: il passaggio è aperto per lui" }
+   ]
+  },
+  "tre": {
+   "etichetta": "Tre fasi",
+   "fonte": "gesti v36c (20/12, scheda gesti dell'utente): catalogo gesti_v36c_catalogo_v2",
+   "entrata": { "gesto": "v36c_tre", "dur": 0.7 },
+   "rilascio": { "gesto": "v36c_tre_rilascio", "dur": 0.8 },
+   "volto": { "rif": "arrivo", "dt": 0.15, "dur": 0.3, "ease": "morbida", "preset": "LYRA_v36b_sopracciglio", "k": 1 },
+   "volto_fine": { "rif": "arrivo", "dt": 0.75, "dur": 0.5, "ease": "morbida" },
+   "testa": [
+    { "rif": "A", "dt": 0.1, "dur": 0.4, "ease": "morbida", "incl": 0, "annuisce": 0, "gira": 2, "nota": "testa appena verso la mano" },
+    { "rif": "R", "dt": 0, "dur": 0.5, "ease": "morbida", "incl": 0, "annuisce": 0, "gira": 0, "nota": "testa al centro" }
+   ],
+   "occhi": []
   }
  }
 }

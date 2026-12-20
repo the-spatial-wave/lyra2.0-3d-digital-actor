@@ -352,7 +352,11 @@ const RIP_POSES = [['G36b_presenza', 'Presenza B · regia'], ['P01_B1_R22', 'Pre
 // 18/12: GESTI della regia B (approvata 17/12, saccadi 18/12): ogni gesto è il suo tratto frontale del catalogo
 // (volto, sguardo e testa coordinati), da 1 s prima dell'entrata a 0,5 s dopo il rientro in Presenza B; poi pausa.
 const RIP_CAT = 'gesti_v36b_regia_catalogo_saccadi';
-const RIP_GESTI = [['02 Mi presento', 'Mi presento'], ['03 Ti propongo', 'Ti propongo'], ['04 Due possibilità', 'Due possibilità'], ['05 Un dettaglio', 'Un dettaglio'], ['06 Ci penso', 'Ci penso']];
+const RIP_GESTI = [['02 Mi presento', 'Mi presento'], ['03 Ti propongo', 'Ti propongo'], ['04 Due possibilità', 'Due possibilità'], ['05 Un dettaglio', 'Un dettaglio'], ['06 Ci penso', 'Ci penso'],
+  // 20/12: gesti v36c dalla scheda dell'utente (Custodisci B, Apri B, Tre fasi): terzo elemento = il loro catalogo. Da approvare;
+  // non sono nel pannello VR (il suo elenco resta quello approvato sul Quest)
+  ['07 Custodisci lo spazio', 'Custodisci lo spazio', 'gesti_v36c_catalogo_v2'], ['08 Apri il passaggio', 'Apri il passaggio', 'gesti_v36c_catalogo_v2'], ['09 Tre fasi', 'Tre fasi', 'gesti_v36c_catalogo_v2']];
+const ripCat = (key) => RIP_GESTI.find(([k]) => k === key)?.[2] || RIP_CAT;
 let ripGestiLib = null;   // libreria dei gesti (public/scene/gesti.json), per le pose G36b_*
 const ripPreset = async (n) => { try { return (await (await fetch('/__preset?name=' + encodeURIComponent(n))).json()).pesi || {}; } catch { return {}; } };
 const ripFree = () => { speakStop(); if (SCENE.on) closeScene(); };
@@ -380,13 +384,14 @@ const ripPose = async (p) => {
 };
 const ripGesture = async (key) => {
   speakStop(); window.__sceneGlb = null; RIP.gestureLast = key;
-  if (!(SCENE.on && SCENE.name === RIP_CAT)) { if (SCENE.on) closeScene(); await openScene(RIP_CAT); }
+  const cat = ripCat(key);
+  if (!(SCENE.on && SCENE.name === cat)) { if (SCENE.on) closeScene(); await openScene(cat); }
   const tm = SCENE.data?.tempi?.[key]?.[0]; if (!tm) return;
-  RIP.gesture = { key, stop: tm.fine + 0.5 }; sceneSeek(Math.max(0, tm.entrata - 1)); scenePlay();
+  RIP.gesture = { key, cat, stop: tm.fine + 0.5 }; sceneSeek(Math.max(0, tm.entrata - 1)); scenePlay();
 };
 setInterval(() => {   // fine del tratto del gesto: pausa (la scena resta aperta, Play prosegue il catalogo)
   const g = RIP.gesture; if (!g) return;
-  if (!SCENE.on || SCENE.name !== RIP_CAT) { RIP.gesture = null; return; }
+  if (!SCENE.on || SCENE.name !== g.cat) { RIP.gesture = null; return; }
   if (SCENE.t >= g.stop) { RIP.gesture = null; scenePause(); }
 }, 50);
 const ripExprOn = (k) => (k === 'wink' ? SCENE.on && SCENE.name === 'signature_wink_prova' : !SCENE.on && RIP.expr === k);
@@ -1273,7 +1278,7 @@ const vN = (n) => n?.match(/_v(\d+)$/)?.[1];
 const infoRipresa = (nome, base, titolo) => { if (titolo) return [`${titolo} · ripresa ${vN(nome) || ''}`.trim(), 'volto ritoccato · scheda']; const b = SC_INFO[base]; return [`${b ? b[0] : base} · ripresa ${vN(nome) || ''}`.trim(), `volto ritoccato · da ${vN(base) ? 'v' + vN(base) : base}`]; };
 const hudTitle = () => {
   if (SCENE.on && SCENE.data?.ripresa_volto) { const [a, b] = infoRipresa(SCENE.name, SCENE.data.ripresa_volto.base, SCENE.data.scheda ? String(SCENE.data.nome || '').split(' · ')[0] : null); return [a, b.toUpperCase(), state.model]; }
-  if (RIP.gesture) return [RIP_GESTI.find(([k]) => k === RIP.gesture.key)?.[1], 'GESTO · REGIA B', state.model];
+  if (RIP.gesture) return [RIP_GESTI.find(([k]) => k === RIP.gesture.key)?.[1], RIP.gesture.cat === RIP_CAT ? 'GESTO · REGIA B' : 'GESTO · V36C', state.model];
   if (SCENE.on) { const i = SC_INFO[SCENE.name]; return i ? [i[0], i[1].toUpperCase(), state.model] : [(SCENE.data?.nome || SCENE.name).split(' · ')[0], 'SCENA APERTA', state.model]; }
   return [null, null, state.model];
 };
@@ -1429,7 +1434,7 @@ function Panel({ part = 'side', voltoOpen }) {
         <div className="hint">Le espressioni si provano a scena chiusa.</div></div>}
       {tab === 'pose' && <div className="st-list">{RIP_POSES.map(([p, l]) => item(String(p), !SCENE.on && RIP.pose === p, l, '', null, () => ripPose(p)))}
         <div className="hint">Le pose si provano a scena chiusa.</div></div>}
-      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l]) => item(k, SCENE.on && SCENE.name === RIP_CAT && RIP.gestureLast === k, l, 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
+      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l, c]) => item(k, SCENE.on && SCENE.name === ripCat(k) && RIP.gestureLast === k, l, c ? 'v36c · nuovo, da approvare · volto, sguardo e testa' : 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
         {btn('↻ Rifai l’ultimo gesto', () => RIP.gestureLast && ripGesture(RIP.gestureLast))}</div>}
       <div className="hint">A scena chiusa: trascina su Lyra per ruotare, rotellina o due dita per lo zoom. Con una scena aperta la camera si regola sotto il monitor.</div>
 
@@ -1577,7 +1582,7 @@ function VRPanel() {
     scene: [...pad(RIP_SCENES.map(([n, l]) => [l, () => ripSelect(n), SCENE.on && SCENE.name === n])),
       [ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing], ['⏮ Riparti', ripRestart], ['✕ Chiudi scena', closeScene]],
     espr: RIP_EXPR.map(([k, l]) => [l, () => ripExpr(k), ripExprOn(k)]),
-    pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
+    pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.filter((g) => !g[2]).map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
       ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~60 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }]],   // diagnosi storiche: archivio del PC

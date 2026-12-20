@@ -1,7 +1,7 @@
 {
   "nome": "Gesture Library v36c · catalogo dei 3 gesti nuovi (20/12): Custodisci lo spazio, Apri il passaggio, Tre fasi",
   "versione": 1,
-  "riferimento": "scheda gesti dell'utente (20/12); stesso schema e stessa camera del catalogo regia B (gesti_v36b_regia_catalogo intatto)",
+  "riferimento": "scheda gesti dell'utente (20/12); stesso schema e stessa camera del catalogo regia B (gesti_v36b_regia_catalogo intatto); 20/12 (2): punta alle varianti A (v36c_*_A), aspetto invariato; il catalogo aggiornato è gesti_v36c_catalogo_v2",
   "durata": 26.3,
   "formato": "9:16",
   "modello": "v36",
@@ -85,7 +85,7 @@
       {
         "t": 1.2,
         "dur": 0.8,
-        "gesto": "v36c_custodisci",
+        "gesto": "v36c_custodisci_A",
         "nota": "07 Custodisci lo spazio — entrata (frontale)"
       },
       {
@@ -97,7 +97,7 @@
       {
         "t": 5,
         "dur": 0.9,
-        "gesto": "v36c_apri",
+        "gesto": "v36c_apri_A",
         "nota": "08 Apri il passaggio — entrata (frontale)"
       },
       {
@@ -121,7 +121,7 @@
       {
         "t": 14.35,
         "dur": 0.8,
-        "gesto": "v36c_custodisci",
+        "gesto": "v36c_custodisci_A",
         "nota": "07 Custodisci lo spazio — entrata (tre quarti)"
       },
       {
@@ -133,7 +133,7 @@
       {
         "t": 18.15,
         "dur": 0.9,
-        "gesto": "v36c_apri",
+        "gesto": "v36c_apri_A",
         "nota": "08 Apri il passaggio — entrata (tre quarti)"
       },
       {
