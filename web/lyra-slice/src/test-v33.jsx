@@ -303,13 +303,13 @@ async function runTestScene() {
   ripFree();   // prima di prendere il gettone (speakStop lo incrementa)
   const token = (state.cmpToken = (state.cmpToken || 0) + 1), ok = () => state.cmpToken === token;
   const wait = async (sec) => { for (let i = 0; i < sec * 10; i++) { if (!ok()) throw 0; await sleep(100); } };
-  const SC = [['scena02_r2_sig_presento_v6', 'R2 v6'], ['gesti_v36b_regia_catalogo_saccadi', 'Gesti B']];
+  const SC = [['scena02_r2_sig_presento_v6', 'R2 v6'], ['gesti_v36b_regia_catalogo_saccadi', 'Gesti B'], ['gesti_v36c_catalogo_v2', 'v36c']];   // 20/12: + catalogo v36c (prova Quest); le prime due come il 18/12
   try {
     PERF.phase = null; PERF.log = {}; DIAG.lines = null; DIAG.file = ''; window.__sceneGlb = null;
     for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG scene via tra ${s} s`; await sleep(1000); }
     for (const [i, [name, lab]] of SC.entries()) {
-      state.compare = `DIAG scene ${i + 1}/2 ${lab} carico…`; await openScene(name); sceneRestart();   // sempre da 0 (con la scena già aperta openScene non azzera il tempo)
-      await wait(1); PERF.phase = `${state.model}|${lab}`; state.compare = `DIAG scene ${i + 1}/2 ${lab} misura`;
+      state.compare = `DIAG scene ${i + 1}/${SC.length} ${lab} carico…`; await openScene(name); sceneRestart();   // sempre da 0 (con la scena già aperta openScene non azzera il tempo)
+      await wait(1); PERF.phase = `${state.model}|${lab}`; state.compare = `DIAG scene ${i + 1}/${SC.length} ${lab} misura`;
       while (SCENE.playing && SCENE.name === name) { if (!ok()) throw 0; await sleep(100); }
       PERF.phase = null;
     }
@@ -1377,7 +1377,7 @@ function Panel({ part = 'side', voltoOpen }) {
       {glbOk('v34') && btn('▶ Validazione v34 (~3 min)', runValidation, false, 'riposo · E0–E7 · sorrisi D/E · blink/occhiolino · Sara · Human · testa/sguardo · pose · prestazioni v34/v33')}{btn('■ Ferma', speakStop)}
       {glbOk('v34') && <>{' '}{btn('▶ Diagnosi capelli (3 config, ~45 s)', runHairDiag, false, 'v34 · luce V4.1 · riposo: capelli del GLB, V5.2, V5.2 + v1_ok_rifinito; risultati in reports/lyra2/diag/')}</>}
       {glbOk('v33') && <>{' '}{btn('▶ Diagnosi FPS (4 config, ~2,5 min)', runDiag, false, 'v33/v34 × luce Originale/V4.1 × riposo, sorriso D, sorriso E; risultati salvati in reports/lyra2/diag/')}</>}
-        {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}
+        {btn('▶ Test scene (~100 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara), catalogo regia B con saccadi e catalogo gesti v36c, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}
       </div>
       {' '}<span style={{ color: '#7ff' }}>{/^(VAL|DIAG)/.test(state.compare || '') ? state.compare : DIAG.lines ? `DIAG ${DIAG.title}: ${DIAG.lines.join(' | ')} → ${DIAG.file}` : VAL.summary ? 'ultima validazione: ' + VAL.summary : ''}</span>
       <div>Confronta 3 modalità di bocca: {PHRASES.map(([id, l]) => <span key={id}>{btn(l, () => compareModes(id))}</span>)}</div>
@@ -1585,7 +1585,7 @@ function VRPanel() {
     pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.filter((g) => !g[2]).map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
-      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~60 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }]],   // diagnosi storiche: archivio del PC
+      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }]],   // diagnosi storiche: archivio del PC
   };
   const sec = RIP.debug ? 'debug' : cur;
   if (!inXR && !window.__vrPanelPC) return null;

@@ -1,0 +1,58 @@
+# L8 — Prova sul Quest per la chiusura (20/12/2026)
+
+> Una sola sessione con il visore per chiudere i ❓ rimasti: gesti v36c, FPS delle scene, GLB animato fuori dalla Sala, Sala sul telefono.
+> Tutto gira dal **server di sviluppo del PC** (HTTPS, porta 5173). Niente è sul sito pubblico, niente push.
+
+## Prima di iniziare (PC)
+
+1. Server acceso: `npm --prefix web/lyra-slice run dev` (se `https://localhost:5173` già risponde, è acceso). I servizi voce **non servono**: «Mi presento» usa la voce di Sara già registrata.
+2. Quest e telefono sulla stessa rete Wi-Fi del PC.
+3. Sul Quest apri **`https://192.168.0.23:5173/quest.html`**. L'indirizzo è quello del PC oggi: se cambia, si legge con `ipconfig` (Indirizzo IPv4). Al primo accesso il browser avvisa del certificato: «Avanzate» → «Procedi».
+
+La pagina `quest.html` ha quattro riquadri, da fare in ordine.
+
+## 1 · Gesti v36c — catalogo v2 (a vista)
+
+Link: `test-v33.html?scene=gesti_v36c_catalogo_v2` → Entra in VR → 🎬 Scene → ▶ Play (35 s: le tre B di fronte, poi di tre quarti, poi le A per confronto).
+
+| Da guardare | Risposta |
+|---|---|
+| «Tre fasi»: le tre dita si leggono da lontano? e con ↔ Lyra vicina? | |
+| «Apri il passaggio» B: il braccio passa sotto i capelli senza scatti o buchi visibili? | |
+| «Custodisci lo spazio» B: mani sulla cintura, nessuna mano dentro l'abito? | |
+| Le A (in fondo) restano solo come confronto? | |
+
+## 2 · FPS delle scene (~100 s, misura automatica)
+
+Link: `test-v33.html` → Entra in VR → 🛠 Debug → ▶ Test scene. Non toccare nulla fino alla fine: il tabellone mostra tre righe (R2 v6, Gesti B, v36c) e il nome del file salvato in `reports/lyra2/diag/`.
+
+Le prime due scene sono le stesse del 18/12 (R2 v6 66,5 FPS, Gesti B 74,1): misurarle di nuovo nella stessa sessione dice se il visore oggi va come allora, e la terza riga si confronta con loro.
+
+## 3 · GLB animato e parlato in una scena separata
+
+Link: `glb-anim-xr.html` → Entra in VR → **grilletto** per partire (di nuovo grilletto = stop). È il file `exports/glb/anim/lyra2_v36_visita_studio_scheda_v4_anim_v02.glb` + WAV, caricato con three.js puro come nella guida `docs/L8_GLB_ANIMATO_uso.md`: nessun codice della Sala. Alla fine il tabellone mostra FPS medi, minimi e p95 e salva il file in `reports/lyra2/diag/`.
+
+| Da guardare | Risposta |
+|---|---|
+| Si carica e parte con la voce? | |
+| Bocca a tempo con la voce? | |
+| Gesti e capelli come nella Sala? | |
+| FPS (dal tabellone) | |
+
+Luce semplice, non V4.1: l'aspetto qui non si giudica. Gli FPS non sono confrontabili alla pari con la Sala: luce diversa, nessun lettore di scene, stessa frequenza richiesta (la più alta disponibile).
+
+## 4 · Sala sul telefono
+
+Sul telefono apri lo stesso indirizzo (`https://192.168.0.23:5173/quest.html`) → riquadro 4. Prova le schede Produzione / Volto / Repertorio, la timeline che scorre e il clic su una parola.
+
+## Verificato prima della prova (PC)
+
+- ✅ I quattro link rispondono in HTTPS sull'indirizzo di rete del PC; GLB (9,58 MB), WAV e descrizione arrivano interi da `/__glb/file`; il salvataggio dei risultati (`/__diag`) risponde.
+- ✅ La pagina del GLB separato sul PC: caricamento, voce, animazione e misura fino alla fine (25 draw call, 231k triangoli, come la Sala). Gli FPS del PC non contano.
+- ✅ Build del sito pulita: `quest.html` e `glb-anim-xr.html` **non** entrano nel sito pubblico.
+- ❓ L'ingresso in VR e l'audio sul Quest si vedono solo con il visore.
+
+## Cosa cambia nel codice
+
+- `src/test-v33.jsx`: «▶ Test scene» misura anche il catalogo v36c (terza scena, le prime due invariate). Backup `backup/test-v33_pre_prova_quest_2026-12-20.jsx`.
+- Nuovi: `quest.html` (pagina d'ingresso), `glb-anim-xr.html` + `src/glb-anim-xr.js` (scena XR separata).
