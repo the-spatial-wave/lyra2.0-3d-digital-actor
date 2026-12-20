@@ -334,6 +334,59 @@ async function runTestScene() {
   } catch (e) { if (e !== 0) { state.compare = `DIAG errore: ${String(e?.message || e).slice(0, 18)}`; console.error(e); await sleep(3000); } }
   finally { PERF.phase = null; if (ok()) state.compare = null; }
 }
+// ---- 20/12 PROVA A: TEST FREQUENZA (Debug VR) — 120 contro 72 Hz nella STESSA sessione VR (stessa posizione, stessa inquadratura) ----
+// Ordine ABAB (120, 72, 120, 72) per non confondere la frequenza con il riscaldamento del visore. Per ogni giro: R2 v6 «Mi presento»
+// (parlata, con Signature Smile 70%) e catalogo gesti v36c, riprodotti per intero. Prima di ogni giro: updateTargetFrameRate(hz) e
+// lettura di session.frameRate (frequenza applicata) + intervallo mediano misurato (frequenza osservata). Scatti = fotogrammi oltre
+// 1,5 volte l'intervallo della frequenza chiesta. Alla fine la sessione torna alla frequenza più alta (come all'ingresso).
+async function runTestHz() {
+  ripFree();
+  const token = (state.cmpToken = (state.cmpToken || 0) + 1), ok = () => state.cmpToken === token;
+  const wait = async (sec) => { for (let i = 0; i < sec * 10; i++) { if (!ok()) throw 0; await sleep(100); } };
+  const sess = window.__glr?.xr?.getSession?.();
+  const SC = [['scena02_r2_sig_presento_v6', 'R2'], ['gesti_v36c_catalogo_v2', 'Gesti']];
+  try {
+    if (!sess?.updateTargetFrameRate) { state.compare = 'DIAG Hz: solo dentro la VR'; await wait(3); return; }
+    const sup = sess.supportedFrameRates ? [...sess.supportedFrameRates] : [];
+    const SEQ = [120, 72, 120, 72].filter((hz) => !sup.length || sup.includes(hz));
+    PERF.phase = null; PERF.log = {}; DIAG.lines = null; DIAG.file = ''; window.__sceneGlb = null;
+    const giri = [];
+    for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG Hz via tra ${s} s: resta fermo`; await sleep(1000); }
+    for (const [gi, hz] of SEQ.entries()) {
+      let errore = null; try { await sess.updateTargetFrameRate(hz); } catch (e) { errore = String(e?.message || e).slice(0, 60); }
+      state.compare = `DIAG Hz giro ${gi + 1}/${SEQ.length}: ${hz} Hz…`; await wait(2);
+      giri.push({ giro: gi + 1, chiesti: hz, applicati: sess.frameRate ?? null, errore });
+      for (const [name, lab] of SC) {
+        state.compare = `DIAG Hz ${gi + 1}/${SEQ.length} ${hz} Hz ${lab} carico…`; await openScene(name); sceneRestart();
+        await wait(1); PERF.phase = `${gi + 1}|${hz}|${lab}`; state.compare = `DIAG Hz ${gi + 1}/${SEQ.length} ${hz} Hz ${lab} misura`;
+        while (SCENE.playing && SCENE.name === name) { if (!ok()) throw 0; await sleep(100); }
+        PERF.phase = null;
+      }
+    }
+    const res = {};
+    for (const [k, L] of Object.entries(PERF.log)) {
+      const hz = +k.split('|')[1], ft = L.dts.map((d) => d * 1000), med = pct(ft, 0.5);
+      res[k] = { fps: +(L.n / L.t).toFixed(1), ftP50: +med.toFixed(2), hzOsservati: med ? Math.round(1000 / med) : null, ftP95: +pct(ft, 0.95).toFixed(1), ftP99: +pct(ft, 0.99).toFixed(1),
+        ftMax: +Math.max(...ft).toFixed(1), scatti: ft.filter((x) => x > 1500 / hz).length, cpuMs: +(L.cpu.reduce((a, b) => a + b, 0) / Math.max(1, L.cpu.length)).toFixed(2),
+        secondi: +L.t.toFixed(1), frames: L.n, drawCall: L.calls, triangoli: L.tris };
+    }
+    const out = { tipo: 'test frequenza (prova A)', data: new Date().toISOString(), ua: navigator.userAgent, xr: sess.environmentBlendMode === 'opaque' ? 'VR' : 'AR',
+      frameRates: sup, giri, modello: state.model, luce: state.light, capelli: HAIR.mode, acconciatura: HE.presetName || null, vicina: !!VRVIEW.near,
+      note: 'stessa sessione VR, ordine ABAB; scatti = fotogrammi > 1,5 × 1000/Hz ms; hzOsservati = 1000 / intervallo mediano', risultati: res };
+    window.__diag = out; console.table(res);
+    const agg = (hz, lab) => Object.entries(res).filter(([k]) => k.endsWith(`|${hz}|${lab}`)).map(([, r]) => r);
+    DIAG.title = `Hz ${giri.map((g) => g.applicati ?? '?').join('/')}`;
+    DIAG.lines = [120, 72].flatMap((hz) => SC.map(([, lab]) => { const rs = agg(hz, lab); return `${hz} ${lab.padEnd(5)} ${rs.map((r) => r.fps | 0).join('/')} p95 ${rs.map((r) => r.ftP95).join('/')} sc ${rs.map((r) => r.scatti).join('/')}`; }));
+    state.compare = 'DIAG salvo…';
+    try { const r = await fetch('/__diag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(out) }); DIAG.file = (await r.json()).file || 'non salvato'; }
+    catch { DIAG.file = 'non salvato'; }
+  } catch (e) { if (e !== 0) { state.compare = `DIAG errore: ${String(e?.message || e).slice(0, 18)}`; console.error(e); await sleep(3000); } }
+  finally {
+    PERF.phase = null; if (ok()) state.compare = null;
+    const fr = sess?.supportedFrameRates?.length ? Math.max(...sess.supportedFrameRates) : null;
+    if (fr && sess?.updateTargetFrameRate) sess.updateTargetFrameRate(fr).catch(() => {});   // come all'ingresso (frameRate 'high')
+  }
+}
 // Comandi semplici: frase 1/2 con la voce Sara; bocca 'B' = precisa (tempi dei fonemi), 'A' = dal suono (vecchia)
 const PHRASES = [['it01', 'Frase 1', '«Buongiorno, sono Lyra…»'], ['it02', 'Frase 2', '«Mamma mia, vedo…»']];
 const say = (id) => speak(state.lipMode, id);
@@ -1585,7 +1638,8 @@ function VRPanel() {
     pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.filter((g) => !g[2]).map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
-      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }]],   // diagnosi storiche: archivio del PC
+      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }],
+      ['▶ Test Hz (~4 min)', runTestHz, !!state.compare && state.compare.startsWith('DIAG Hz')]],   // 20/12 prova A: 120 contro 72 Hz   // diagnosi storiche: archivio del PC
   };
   const sec = RIP.debug ? 'debug' : cur;
   if (!inXR && !window.__vrPanelPC) return null;
