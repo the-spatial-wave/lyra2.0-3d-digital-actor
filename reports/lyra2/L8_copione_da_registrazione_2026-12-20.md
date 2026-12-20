@@ -55,7 +55,7 @@ La registrazione caricata è la voce dell'utente: `public/l7a/importati/`, `publ
 
 ## Aggiornamento (20/12, dopo la prova dell'utente con un MP3 di 142 s)
 
-Il limite di 120 s fermava la registrazione dell'utente («setti 6 deploy_1 parte.mp3», 142,34 s).
+Il limite di 120 s fermava una registrazione MP3 dell'utente di 142,34 s.
 - **Limite portato a 10 minuti.** La trascrizione va **a pezzi di massimo 28 s** (una finestra del modello), tagliati al centro di una pausa misurata; i tempi delle parole vengono rimessi sulla registrazione intera. Il server accetta WAV fino a 32 MB (10 minuti a 24 kHz mono).
 - **Perché 28 s e non 90 s**: con pezzi da 87 s (prima prova, 162 s di audio) la trascrizione ha saltato tutto il parlato dopo 147 s (43 battute su 48). Con pezzi da 28 s è arrivata alla fine: 46 battute + 2 tratti segnalati.
 - **Tratti di voce senza parole**: ora segnalati in giallo nell'elenco («⚠ voce senza parole 41,02–43,13 s») con ▶ per ascoltarli e **«Trascrivi questo tratto»** (ritrascrive solo quel tratto e lo rimette nell'elenco, le correzioni già fatte restano). ✅ Provato: battuta svuotata a 13,44–15,40 s → avviso → ritrascritta «qui preparo ogni scena con calma», avviso sparito.
