@@ -88,7 +88,10 @@ export function SchedaP1({ onOpen }) {
   useEffect(() => {   // porta la battuta evidenziata in vista (dentro il riquadro che scorre)
     if (!vai) return;
     const t = setTimeout(() => { const el = document.querySelector('.st-batt.on'), box = el?.closest('.st-side-body'); if (!el || !box) return;
-      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollTop += r.top - b.top - 12; }, 120);
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); box.scrollTop += r.top - b.top - 12;
+      // telefono: la pagina si porta con le schede in alto, così la battuta e le parole della timeline (subito sotto) si vedono insieme
+      const pan = document.getElementById('panel');
+      if (pan && matchMedia('(max-width: 760px)').matches) { const t = pan.getBoundingClientRect().top; if (Math.abs(t) > 4) window.scrollBy({ top: t - 6, behavior: 'auto' }); } }, 120);
     return () => clearTimeout(t);
   }, [vai]);
   useEffect(() => {   // 20/12: «Apri in Produzione» del copione da registrazione → scheda nuova nell'elenco, caricata e compilata in prova
