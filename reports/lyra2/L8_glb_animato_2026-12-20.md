@@ -38,10 +38,17 @@ Branch `codex/lyra-p1-prova`, commit locale, **niente push**. Come si usa: `docs
 | Animazione | 304 fotogrammi (30 fps), 47 rotazioni (braccia e dita, spalle, collo, testa, occhi, spine2–4) + 8 mesh con pesi dei morph; 0 posizioni e scale |
 | glTF Validator | ✅ **0 errori**, 22 avvisi: i 21 del v36 + 1 tangente generata per la normal map dei capelli |
 | Reimportazione | ✅ GLTFLoader + MeshoptDecoder in una scena three.js pulita, senza Sala: ossa uguali ai campioni entro **0,04°** (i nodi lasciati a riposo hanno uno scarto < 0,05°), morph entro **0,00001** su 44 istanti |
-| Labiale | ✅ bocca ferma prima di 1,4 s; dopo, aperta in 193 fotogrammi su 259 |
+| Labiale | ✅ mesh della testa `Genesis9`: chiusa a 0,5 s; massima apertura a 5,2 s (`viseme_aa` 0,53, denti visibili): `screens/L8_glb_animato_bocca_v4_2026-12-20.jpg`. Sulle carte delle sopracciglia (stessi visemi): ferma prima di 1,4 s, aperta in 193 fotogrammi su 259 dopo |
+| Esempio d'uso | ✅ WAV + animazione avanzano insieme (scarto 0); secondo ascolto corretto. Il primo esempio (`LoopOnce` + `mixer.setTime`) restava fermo al secondo ascolto: corretto nella guida |
 | Voce | ✅ WAV 48 kHz mono, 10,070 s, voce da **1,43 s** (battuta a 1,4 s) |
 | A occhio | ✅ `screens/L8_glb_animato_reimport_v4_2026-12-20.jpg`: gesti a 2,3 s e 4,9 s, capelli V5.2 con acconciatura, volto a 3,2 s e 7,9 s |
 | Build e test | build 0 · test-volto 48/48 · test-scheda senza ❌ |
+
+## Seconda prova: ripresa senza voce e lunga («Catalogo regia B», `gesti_v36b_regia_catalogo_saccadi`, 39 s)
+- ✅ `lyra2_v36_gesti_v36b_regia_catalogo_saccadi_anim_v01.glb`, 10,2 MB: 1171 fotogrammi, 50 canali, nessun WAV perché la ripresa non ha voce.
+- ✅ glTF Validator: 0 errori.
+- ✅ Reimportata: ossa uguali ai campioni entro 0,044°.
+- ⚠ Registrata con il pannello del browser nascosto, che rallenta il disegno: 3 tentativi, tenuto il migliore, con 2 pause di 0,11 s al massimo. Con la Sala in primo piano le pause non ci sono (v4, 2° tentativo).
 
 - `…_anim_v01` (primo export, prima dei tentativi automatici) ha una pausa del disegno di **0,32 s a 5,8 s**: lì labiale e gesto sono interpolati. **Da scartare**: vale la v02.
 - ❓ Non provato sul Quest né dentro un'altra app XR.
