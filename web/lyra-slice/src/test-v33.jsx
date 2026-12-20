@@ -27,7 +27,8 @@ import { createP01Face, asymSmile, SMILES } from './l8-p01-face.js';
 import { SCENE, FORMATI, camU, setCamU, orbita, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
 import { SchedaP1 } from './l8-scheda-panel.jsx';   // L8 scheda di produzione P1 (18/12): solo server del PC
 import { Transport, MonitorHud, SceneTimeline, VoltoEditor, voltoWrite, VOLTO } from './l8-studio.jsx';   // L8 19/12: «Sala di ripresa» (comandi unici, monitor, timeline)
-import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';   // L8 12/12: esportazione video della scena (solo PC)
+import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';
+import { GLBX, exportGLB } from './l8-glb-export.js';   // L8 20/12: GLB animato e parlato della ripresa (solo PC)   // L8 12/12: esportazione video della scena (solo PC)
 import { ED, initExprEditor, setEditorNames, openExprEditor, closeExprEditor, editorStats } from './l8-expr-editor.js';
 import { HE, initHairEditor, attachHair, openHairEditor, closeHairEditor, setHairStyle, fetchHairPreset, headCenterWorld, hairIsOriginal } from './l8-hair-editor.js';   // L8 HE-1   // L8 EE-1   // L8 P01-1: volto su comando (sperimentale)
 import { BLINK_LAYERS, createHumanFace, FACE_LAYERS, createHumanEmotion, REF_LAYERS, REF_PARAMS, createRefBehaviors, MOUTH_LAYERS, createEmotionalMouth } from './human-face.js';   // L7.5 Human Realism: passo 1 palpebre, passo 2 volto, passo 3a comportamenti
@@ -588,6 +589,7 @@ initHairEditor({
   },
 });
 function applyHair(scene) {
+  window.__hairMode = HAIR.mode;   // 20/12: mappe dei capelli in uso, per l'export GLB
   scene?.traverse((o) => {
     if (!o.isMesh || o.material?.name !== 'Lyra_Capelli_Cards') return;
     const m = o.material;
@@ -944,7 +946,7 @@ function Lyra({ which }) {
   const posRef = useRef(null);   // 12/12: VR vicina/lontana
   useFrame(() => { const g = posRef.current; if (g) g.position.z = VRVIEW.near ? VRVIEW.zNear : LYRA_POS[2]; });
   const url = FILES[which];
-  const { scene } = useGLTF(url);
+  const gltfL = useGLTF(url), { scene } = gltfL;   // 20/12: gltf intero (associazioni nodo ↔ oggetto) per l'esportazione GLB animata
   const animG = useGLTF(ANIM);
   const idle = useMemo(() => makeIdle(scene, animG.animations[0]), [scene, animG]);
   const { gl, camera, controls, scene: rootScene } = useThree();
@@ -965,7 +967,7 @@ function Lyra({ which }) {
   const alive = useMemo(() => createAlive(scene), [scene]);
   useEffect(() => {
     let bones = 0, nodes = 0; scene.traverse((o) => { nodes++; if (o.isBone) bones++; });
-    window.__t33 = { which, scene, THREE, camera, ...makeTest(scene, gl), counts: { bones, nodes }, aliveFlags, state, idle };
+    window.__t33 = { which, scene, THREE, camera, ...makeTest(scene, gl), counts: { bones, nodes }, aliveFlags, state, idle, gltf: gltfL, gltfUrl: url };
     window.__l7a = { MIC, micStart, micStop, micCancel, micActive, micDown, micUp, speak, speakStop, speakLive, LIVE, LIVE_SAMPLES, liveApplyPreset, loadClip, evaluate, evaluateMix, previewAt, speechState, lipState, rec: [] };
   }, [scene, gl]);
   useEffect(() => {   // L7-A: inquadratura del volto (solo camera, nessuna posa)
@@ -1055,7 +1057,7 @@ function Lyra({ which }) {
     lifeRig.undo();                                     // L7.5: toglie il delta di vita del fotogramma precedente
     idle.undo();                                        // toglie la variazione del fotogramma precedente
     window.__t33?.stepPosture?.(dt);
-    if (!window.__t33?.frozen && !iso) alive(Math.min(dt, 0.1), s.gl.xr.isPresenting ? s.gl.xr.getCamera() : s.camera);
+    if (!window.__t33?.frozen && !iso) alive(Math.min(dt, 0.1), window.__glbCam || (s.gl.xr.isPresenting ? s.gl.xr.getCamera() : s.camera));   // 20/12: durante l'export GLB lo sguardo segue uno spettatore fermo
     if (idle.on && !iso) { idle.t += dt; idle.apply(idle.t); }
     // L7-A: parlato (A acustico | B timeline | M mista). Ha la precedenza sul ciclo visemi.
     const sp = speechState.active ? speechWeights() : (lipState.active ? updateLip(Math.min(dt, 0.1)) : null);
@@ -1349,6 +1351,8 @@ function Panel({ part = 'side', voltoOpen }) {
         {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
           : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
         {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
+        {!SITE_ONLY && btn('📦 Esporta GLB', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il GLB prenderebbe il nome della scena di partenza).')
+          : REC.on ? null : exportGLB({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), GLBX.on, 'GLB animato e parlato della ripresa aperta, per altre scene XR: Lyra (capelli come nella Sala) con corpo, volto, sguardo e labiale cotti in un\'animazione a 30 fps, voce in un WAV accanto. Si registra in tempo reale dall\'inizio alla fine. File in exports/glb/anim/')}
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
       </div>
       <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>

@@ -4,10 +4,11 @@ import diagSave from './diag-save.js';
 import staticPresets from './static-presets.js';
 import schedaSave from './scheda-save.js';   // L8 scheda di produzione (P1): /__scheda, solo server di sviluppo
 import ripresaSave from './ripresa-save.js';   // L8 19/12: riprese con le chiavi del volto (/__ripresa), solo server di sviluppo
+import glbSave from './glb-save.js';   // L8 20/12: GLB animato e parlato della ripresa (/__glb), solo server di sviluppo
 
 // HTTPS (certificato autofirmato) + host 0.0.0.0: necessario per WebXR sul Quest 3 via Wi-Fi.
 export default defineConfig({
-  plugins: [basicSsl(), diagSave(), schedaSave(), ripresaSave(), staticPresets()],
+  plugins: [basicSsl(), diagSave(), schedaSave(), ripresaSave(), glbSave(), staticPresets()],
   // 18/12: due pagine nel sito online: viewer ufficiale (index.html) e pagina delle riprese (test-v33.html)
   build: { rollupOptions: { input: { main: 'index.html', riprese: 'test-v33.html' } } },
   server: {
