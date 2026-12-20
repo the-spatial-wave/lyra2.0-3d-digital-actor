@@ -1183,7 +1183,7 @@ function MicPanel({ btn }) {
   </div>;
 }
 
-// 21/12: «+ Nuovo copione» in cima a Produzione. Riusa SOLO funzioni esistenti: la dettatura (C1: micDown/micUp, servizio 5181)
+// 20/12 (3): «+ Nuovo copione» in cima a Produzione. Riusa SOLO funzioni esistenti: la dettatura (C1: micDown/micUp, servizio 5181)
 // aggiunge la frase riconosciuta come nuova riga; «Ascolta con Sara» (C0: speakLive, servizio 5180) fa dire la riga del cursore.
 // Il testo resta nel browser del PC (localStorage). Voce e scheda da qui: prossima fase (oggi scheda a mano + L8_SP_sara_scheda.py).
 const COPIONE = { open: false, testo: (() => { try { return localStorage.getItem('lyra_copione') || ''; } catch { return ''; } })(), msg: '' };
@@ -1203,7 +1203,7 @@ function NuovoCopione() {
     const riga = (COPIONE.testo.split('\n')[prima] || '').trim() || righe[0];
     if (!riga) { COPIONE.msg = 'scrivi o detta prima una battuta'; return up(); }
     if (riga.length > LIVE.max) { COPIONE.msg = `battuta troppo lunga (${riga.length} caratteri, massimo ${LIVE.max}): dividila in due righe`; return up(); }
-    COPIONE.msg = `▶ «${riga.length > 40 ? riga.slice(0, 40) + '…' : riga}»`; speakLive(riga); up();
+    COPIONE.msg = `▶ «${riga.length > 40 ? riga.slice(0, 40) + '…' : riga}»`; const pr = LIVE.preset; LIVE.preset = false; speakLive(riga); LIVE.preset = pr; up();   // nessun preset: gli strati delle riprese restano come sono
   };
   const mic = MIC.recording ? 'Ascolto' : MIC.status, lv = liveStatus();
   return <div className="st-copione">
@@ -1258,7 +1258,7 @@ if (typeof window !== 'undefined') window.addEventListener('resize', () => setTi
 // Repertorio (19/12): le stesse funzioni di prima (ripSelect, ripExpr, ripPose, ripGesture), presentate a schede.
 const SC_INFO = { scena02_r2_sig_presento_v6: ['Mi presento', 'Ripresa 6 · voce di Sara'], gesti_v36b_regia_catalogo_saccadi: ['Catalogo regia B', 'Cinque gesti · senza voce'],
   scena02_r2_sig: ['R2 Signature', 'Scena 02 · ripresa 2 · voce di Sara'], regia_catalogo_v36: ['Catalogo regia', '12 espressioni v36 · senza voce'] };
-const SC_ORDER = [...['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n)), 'regia_catalogo_v36'];   // 21/12: + Catalogo regia (prima in Produzione e Archivio)
+const SC_ORDER = [...['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n)), 'regia_catalogo_v36'];   // 20/12 (3): + Catalogo regia (prima in Produzione e Archivio)
 const SC_DUR = {};
 if (typeof window !== 'undefined') for (const n of SC_ORDER) fetch(`/scene/${n}.json`).then((r) => r.json()).then((d) => { SC_DUR[n] = d.durata; }).catch(() => {});
 const TABS = [['scene', 'Scene'], ['espr', 'Espressioni'], ['pose', 'Pose'], ['gesti', 'Gesti']];
@@ -1292,7 +1292,7 @@ function Panel({ part = 'side', voltoOpen }) {
   const T = () => window.__t33;
   const btn = (label, fn, on = false, title) => <button title={title} style={on ? { outline: '2px solid #7ff' } : undefined} onClick={() => { fn(); force((x) => x + 1); }}>{label}</button>;
   const H = ({ children }) => <div style={{ margin: '10px 0 3px', color: '#7ff', fontWeight: 'bold' }}>{children}</div>;
-  // 21/12: Archivio in tre sezioni richiudibili (stato ricordato finché la pagina resta aperta). Doppioni tolti: Catalogo regia,
+  // 20/12 (3): Archivio in tre sezioni richiudibili (stato ricordato finché la pagina resta aperta). Doppioni tolti: Catalogo regia,
   // Esporta video e test → Produzione/Repertorio; R2 Signature e Prova Wink → Repertorio (stessa scena, stesso modello); VR → barra in alto;
   // A2, A3, riposo → Repertorio › Pose; Expression/Hair Editor → Produzione › Strumenti. Restano qui i provini diversi e gli strumenti storici.
   const sez = (k, titolo, sotto, corpo) => <details className="st-arch-sec" open={!!ARCH.sec[k]} onToggle={(e) => { ARCH.sec[k] = e.currentTarget.open; }}>
@@ -1355,7 +1355,7 @@ function Panel({ part = 'side', voltoOpen }) {
       {state.lipMode === 'A' && state.life !== 'off' && <div style={{ fontSize: 11, color: '#fa8' }}>con "Dal suono" la vita è spenta (serve l'orologio della timeline: Mista o Precisa)</div>}
       <div>Espressione: {EXP.names.map((n) => <span key={n}>{btn(n, () => setExpr(n), state.expr === n)}</span>)}</div>
       {btn(state.visemes ? 'Ciclo visemi: ON' : 'Ciclo visemi: OFF', () => { state.visemes = !state.visemes; }, state.visemes)}
-      <div>Postura: {btn('A1', () => { T().idle.on = false; T().setPosture('A1'); })}{btn('A1 + idle', () => { T().setPosture('A1'); T().idle.on = true; })}</div>
+      <div>Postura: {btn('A1', () => { T().idle.on = false; T().setPosture('A1'); })}{btn('A1 + idle', () => { T().setPosture('A1'); T().idle.on = true; })}{btn('Torna a riposo', () => T().setPosture(null), false, 'riposo senza fermare la voce (Repertorio › Pose ferma prima voce e scena)')}</div>
       <H>Dettatura · voce → testo</H>
       <div className="hint">Tieni premuto e parla: il testo riconosciuto è modificabile e «Ripeti con Sara» lo fa pronunciare. Per scrivere un copione: Produzione → + Nuovo copione.</div>
       <MicPanel btn={btn} />
@@ -1397,9 +1397,9 @@ function Panel({ part = 'side', voltoOpen }) {
       <h3 className="st-h3">Riprese ed export</h3>
       <div className="btns">
         {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
-          : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
+          : (lipState.source === 'mic' && stopLip(), exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }))), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
         {!SITE_ONLY && btn('📦 Esporta GLB', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il GLB prenderebbe il nome della scena di partenza).')
-          : REC.on ? null : exportGLB({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), GLBX.on, 'GLB animato e parlato della ripresa aperta, per altre scene XR: Lyra (capelli come nella Sala) con corpo, volto, sguardo e labiale cotti in un\'animazione a 30 fps, voce in un WAV accanto. Si registra in tempo reale dall\'inizio alla fine. File in exports/glb/anim/')}
+          : REC.on ? null : (lipState.source === 'mic' && stopLip(), exportGLB({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }))), GLBX.on, 'GLB animato e parlato della ripresa aperta, per altre scene XR: Lyra (capelli come nella Sala) con corpo, volto, sguardo e labiale cotti in un\'animazione a 30 fps, voce in un WAV accanto. Si registra in tempo reale dall\'inizio alla fine. File in exports/glb/anim/')}
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
       </div>
       <div className="hint">Salvataggi ed export funzionano solo con il server del PC. Scene, espressioni, pose e gesti: 📚 Repertorio · test e diagnosi: 🗄 Archivio.</div>
@@ -1443,19 +1443,28 @@ function Panel({ part = 'side', voltoOpen }) {
   </aside>;
 }
 
+// 20/12 (3): «La mia voce in diretta» aperta → segnale nella barra in alto (clic = chiude il microfono)
+function MicDiretta() {
+  const [, force] = useState(0);
+  useEffect(() => { const id = setInterval(() => force((x) => x + 1), 400); return () => clearInterval(id); }, []);
+  if (lipState.source !== 'mic') return null;
+  return <button className="st-ghost" style={{ color: '#f77', borderColor: '#a33' }} onClick={() => { stopLip(); force((x) => x + 1); }} title="Lyra segue la tua voce dal microfono: clic per chiudere">● microfono aperto</button>;
+}
+
 function Studio() {
   const [, force] = useState(0);
   useEffect(() => {   // 19/12 notte: il monitor cambia misura con la griglia (timeline, finestra): si reinquadra il formato
     const st = document.querySelector('.st-stage'); if (!st || !window.ResizeObserver) return;
     const ro = new ResizeObserver(() => reframe()); ro.observe(st); return () => ro.disconnect();
   }, []);
-  const arch = () => { ARCH.open = !ARCH.open; force((x) => x + 1); if (ARCH.open) setTimeout(() => document.getElementById('archivio')?.scrollIntoView({ behavior: 'smooth' }), 60); };
+  const arch = () => { if (ARCH.open && lipState.source === 'mic') stopLip(); ARCH.open = !ARCH.open; force((x) => x + 1); if (ARCH.open) setTimeout(() => document.getElementById('archivio')?.scrollIntoView({ behavior: 'smooth' }), 60); };
   return <div className="studio">
     <header className="st-top">
       <span className="st-logo"><span className="st-mark">L</span><b>Lyra</b><span>Digital Actor</span></span>
       <span className="st-hdr-title">Sala di ripresa</span>
       <span className="sp" />
       <button className="st-ghost" onClick={arch} aria-expanded={ARCH.open} title="modelli, scene, provini e strumenti precedenti">🗄 Archivio</button>
+      <MicDiretta />
       {VR && <button className="st-vr" onClick={() => store.enterVR()} title="entra nella scena con il visore (Quest)">🥽 VR</button>}
     </header>
     <div className="st-cols">
