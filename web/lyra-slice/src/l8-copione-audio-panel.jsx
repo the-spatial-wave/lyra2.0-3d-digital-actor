@@ -9,6 +9,7 @@ import { inviluppoDb, trattiDiVoce, battuteDallePause, correggiBattuta, timeline
 
 const SR = 24000, MAX_SEC = 120;
 export const CA = { file: '', tipo: '', dur: 0, pcm: null, pcm16: null, stato: '', err: '', parole: null, mis: null, minPausa: 0.3, battute: null, flag: [], nome: '', aperta: '', busy: false };
+const SPENTO = 'servizio di ascolto spento sul PC (porta 5181): avvialo con docs\\scripts\\L8_avvia_servizi_voce.ps1, poi premi di nuovo «Trascrivi»';
 const sec = (x) => x.toFixed(2).replace('.', ',');
 const ESTENSIONI = '.wav,.mp3,.m4a,.aac,.flac,.ogg,.oga,.opus,.webm,audio/*';
 
@@ -61,14 +62,15 @@ export function CopioneDaAudio() {
     try {
       const r = await fetch('/stt/transcribe?prompt=1&words=1', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wavPcm16(CA.pcm16, 16000) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || j.message || `servizio di ascolto non raggiungibile (HTTP ${r.status})`);
+      if (r.status === 502 || r.status === 504) throw new Error(SPENTO);
+      if (!r.ok) throw new Error(j.error || j.message || `servizio di ascolto: errore HTTP ${r.status}`);
       if (!j.words?.length) throw new Error('nessuna parola riconosciuta');
       const db = inviluppoDb(CA.pcm, SR);
       CA.mis = { db, ...trattiDiVoce(db, { minPausa: CA.minPausa }) };
       CA.parole = j.words.map((w) => ({ w: w.w, t0: w.t0, t1: w.t1 }));
       dividi(); setVer((v) => v + 1);
       CA.stato = `trascritta in ${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${CA.parole.length} parole · ${CA.battute.length} battute`;
-    } catch (e) { CA.err = String(e.message || e); CA.stato = ''; }
+    } catch (e) { CA.err = e instanceof TypeError ? SPENTO : String(e.message || e); CA.stato = ''; }
     CA.busy = false; up();
   };
 

@@ -1222,7 +1222,7 @@ function NuovoCopione() {
         <button onClick={speakStop}>■ Ferma</button>
       </div>
       <div className="hint">Dettatura: <b>{mic}</b>{MIC.err ? ` · ${MIC.err}` : ''} · Sara: <b>{lv}</b>{LIVE.err ? ` · ${LIVE.err}` : ''}{COPIONE.msg ? ` · ${COPIONE.msg}` : ''}</div>
-      <div className="hint">Serve il servizio di Sara (5180) e quello di ascolto (5181) accesi sul PC. Il copione resta in questo browser. Voce di Sara e scheda dal copione: prossima fase (oggi: scheda in public/scene/schede/ e docs/scripts/L8_SP_sara_scheda.py).</div>
+      <div className="hint">Serve il servizio di Sara (5180) e quello di ascolto (5181) accesi sul PC (si avviano con docs\scripts\L8_avvia_servizi_voce.ps1). Il copione resta in questo browser. Voce di Sara e scheda dal copione: prossima fase (oggi: scheda in public/scene/schede/ e docs/scripts/L8_SP_sara_scheda.py).</div>
       <CopioneDaAudio />
     </div>}
   </div>;
