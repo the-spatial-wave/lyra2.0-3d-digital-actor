@@ -69,4 +69,4 @@ Sul telefono apri lo stesso indirizzo (`https://192.168.0.23:5173/quest.html`) �
 - ✅ I gesti v36c costano come la regia B (72,6 contro 72,3 nella stessa sessione). R2 v6 e Gesti B sono vicini al 18/12 (66,5 / 74,1): il visore oggi va come allora.
 - ✅ Il GLB animato funziona fuori dalla Sala e regge 70–80 FPS con minimi sopra 60: meno lavoro della CPU (2,5 ms, nessun lettore di scene) e meno draw call. La luce non è V4.1, quindi il confronto con la Sala non è alla pari.
 - Problema trovato dall'utente: nella scena del GLB **mancava l'uscita dalla VR** → aggiunti il pulsante «✕ Esci dalla VR» e il tasto laterale (grip). ❓ Da riprovare sul visore.
-- ❓ Risposte a vista (dita, capelli, voce e bocca, telefono): da riportare nelle tabelle sopra.
+- ✅ **Risposte a vista dell'utente (20/12): tutto ok** — tre dita di «Tre fasi» leggibili, braccio di «Apri il passaggio» B tra i capelli, mani fuori dall'abito, voce e bocca a tempo nel GLB separato, Sala sul telefono.
