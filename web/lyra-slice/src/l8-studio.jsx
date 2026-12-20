@@ -126,7 +126,7 @@ export function SceneTimeline({ pronta, modifica = false }) {
       {chiavi.map((c, i) => <b key={'d' + i} className={'st-key' + (VOLTO.sel === c ? ' on' : '')} style={{ left: X(c.t) }} onPointerDown={trascina(c)} onClick={(e) => e.stopPropagation()}
         title={`chiave del volto · ${num(c.t, 2)} s · ${descrivi(c)}${modifica ? ' (clic = seleziona, trascina = sposta)' : ''}`} />)}</>)}
     {parole.length > 0 && <div className="st-words" aria-label="parole della voce">{parole.map((p, i) => <button key={i} className={ora === p ? 'on' : ''} title={`${num(p.t, 2)} s`}
-      onClick={() => { scenePause(); sceneSeek(p.t); }}>{p.w}</button>)}</div>}
+      onClick={() => { scenePause(); sceneSeek(p.t); window.dispatchEvent(new CustomEvent('lyra-parola', { detail: { t: p.t } })); }}>{p.w}</button>)}</div>}
   </section>;
 }
 
