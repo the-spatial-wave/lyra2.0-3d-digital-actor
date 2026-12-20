@@ -8,7 +8,7 @@
 // Il sorgente public/scene/schede/<id>.scheda.json non viene mai scritto dal pannello.
 import { useEffect, useRef, useState } from 'react';
 import { paroleDellaVoce, norm } from './l8-scheda.js';
-import { SCENE } from './l8-scene-player.js';
+import { SCENE, seek as sceneSeek } from './l8-scene-player.js';
 import { VOLTO } from './l8-studio.jsx';
 // 19/12 sera: le chiavi del volto viaggiano con la scheda. Si mandano quelle della scena aperta (anche non salvate) se è della
 // stessa scheda, altrimenti quelle della scheda caricata: ricompilando per un ±0,1 il sopracciglio diretto resta dov'è.
@@ -91,6 +91,7 @@ export function SchedaP1({ onOpen }) {
     if (busy.current) { if (!salva) again.current = true; else setMsg('compilazione in corso: riprova 💾 tra un attimo'); return false; }
     busy.current = true;
     setMsg(salva ? 'salvo…' : 'compilo…');
+    const t0 = SCENE.on && SCENE.data?.scheda?.id === scheda.id ? SCENE.t : 0;   // 19/12 notte: la prova riaperta torna a questo punto
     try {
       const r = await (await fetch('/__scheda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scheda, salva, chiavi, firma: firmaAperta(scheda), base: origine.current?.ripresa || scheda.id }) })).json();
       if (r.avvisi?.some((a) => a.includes('voce è cambiata'))) window.dispatchEvent(new CustomEvent('lyra-volto-avviso'));
@@ -100,7 +101,10 @@ export function SchedaP1({ onOpen }) {
       const vk = !r.chiavi ? '' : vc ? ` · ⚠ ${r.chiavi === 1 ? 'la chiave del volto è rimasta allo stesso istante' : `le ${r.chiavi} chiavi del volto sono rimaste agli stessi istanti`}, ma la voce è cambiata: rivedile`
         : r.chiavi === 1 ? ' · la chiave del volto resta al suo posto' : ` · le ${r.chiavi} chiavi del volto restano al loro posto`;
       setMsg(salva ? `💾 salvata: ${r.nome}${vk} · si riapre con ?scene=${r.nome}` : `prova ricompilata (${r.durata} s)${vk}: ▶ Play per vederla`);
-      if (salva) { elenco(); origine.current = { ripresa: r.nome }; } onOpen(r.nome); return true;
+      const d0 = SCENE.data;   // la prova ha lo stesso nome a ogni ricompilazione: si aspetta il file nuovo, non il nome
+      if (salva) { elenco(); origine.current = { ripresa: r.nome }; } onOpen(r.nome);
+      if (t0 > 0) (async () => { for (let i = 0; i < 60 && !(SCENE.on && SCENE.name === r.nome && SCENE.data && SCENE.data !== d0 && SCENE.dur); i++) await new Promise((x) => setTimeout(x, 100)); if (SCENE.name === r.nome) sceneSeek(Math.min(t0, SCENE.dur - 0.05)); })();
+      return true;
     } catch { setMsg('❌ server del PC non raggiungibile'); return false; }
     finally { busy.current = false; if (again.current) { again.current = false; setMod_((x) => x + 1); } }
   };
@@ -127,7 +131,7 @@ export function SchedaP1({ onOpen }) {
       {sch.battute.map((b, i) => {
         const pw = parole.filter((p) => p.b === i), occ = (p) => pw.filter((q) => q.n === p.n).indexOf(p) + 1;
         const ag = aggancio(i + 1), su = (p) => b.gesto && p.n === norm(b.parola) && occ(p) === (b.occorrenza || 1);
-        return <div key={i} className={'st-batt' + (batt === i ? ' on' : '')} style={batt === i ? { ...S.row, borderColor: '#d946ef', boxShadow: '0 0 0 1px rgba(217,70,239,.45)' } : S.row}>
+        return <div key={i} className={'st-batt' + (batt === i ? ' on' : '')} style={{ ...S.row, borderColor: batt === i ? '#d946ef' : '#233', boxShadow: batt === i ? '0 0 0 1px rgba(217,70,239,.45)' : 'none' }}>
           <span style={{ color: '#9ab' }}>{i + 1}.</span> «{b.testo}»{b.pausa_dopo ? <span className="hint"> · pausa {String(b.pausa_dopo).replace('.', ',')} s</span> : null}
           <div style={{ marginTop: 3 }}>
             <select style={S.sel} value={b.gesto || ''} title="gesto della battuta" onChange={(e) => imposta(i, e.target.value

@@ -1236,12 +1236,13 @@ const fmtDur = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).p
 // Le tre schede restano montate (quella chiusa è solo nascosta): scena aperta, punto della timeline e modifiche non si perdono.
 // La timeline chiede di aprire una scheda con l'evento 'lyra-sala' (clic su una chiave → Volto, su un gesto → Produzione).
 const SALA_TABS = [['prod', '🎬 Produzione'], ['volto', '🙂 Volto'], ['rep', '📚 Repertorio']];
-const SALA = { tab: 'rep' };
+const SALA = { tab: 'rep', scroll: {} };   // scroll = posizione del contenuto di ogni scheda (si ritrova tornandoci)
 function Panel({ part = 'side', voltoOpen }) {
   const [, force] = useState(0);
   const [tab, setTab] = useState('scene');
   const [sala, setSala] = useState(SALA.tab);
-  const vaiA = (k) => { SALA.tab = k; setSala(k); };
+  const vaiA = (k) => { const b = document.querySelector('.st-side-body'); if (b) SALA.scroll[SALA.tab] = b.scrollTop;
+    SALA.tab = k; setSala(k); requestAnimationFrame(() => { if (b) b.scrollTop = SALA.scroll[k] || 0; }); };
   useEffect(() => { const h = (e) => vaiA(e.detail); window.addEventListener('lyra-sala', h); return () => window.removeEventListener('lyra-sala', h); }, []);
   useEffect(() => { const id = setInterval(() => force((x) => x + 1), 500); return () => clearInterval(id); }, []);
   const T = () => window.__t33;
