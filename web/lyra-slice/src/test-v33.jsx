@@ -13,7 +13,7 @@ import { XR, createXRStore } from '@react-three/xr';
 import * as THREE from 'three';
 import { createAlive, aliveFlags } from './alive.js';
 // L7-A (sperimentale): A = lip-sync acustico attuale, B = timeline temporizzata; stesso WAV e stesso modello
-import { playFile, stopLip, updateLip, lipState } from './lipsync.js';
+import { playFile, stopLip, updateLip, lipState, startMic } from './lipsync.js';   // startMic: «La mia voce in diretta» (come il viewer v32)
 import { MIC, micStart, micStop, micCancel, micActive } from './mic-c1.js';   // L7 C1: microfono (sperimentale)
 import { playSpeech, stopSpeech, speechWeights, speechState, loadClip, clipFile, evaluate, evaluateMix, previewAt, jawFromVowels } from './lipsync-it.js';
 // varianti di taratura delle vocali (modalità B): [etichetta, guadagno vocali, mandibola]
@@ -1183,6 +1183,48 @@ function MicPanel({ btn }) {
   </div>;
 }
 
+// 21/12: «+ Nuovo copione» in cima a Produzione. Riusa SOLO funzioni esistenti: la dettatura (C1: micDown/micUp, servizio 5181)
+// aggiunge la frase riconosciuta come nuova riga; «Ascolta con Sara» (C0: speakLive, servizio 5180) fa dire la riga del cursore.
+// Il testo resta nel browser del PC (localStorage). Voce e scheda da qui: prossima fase (oggi scheda a mano + L8_SP_sara_scheda.py).
+const COPIONE = { open: false, testo: (() => { try { return localStorage.getItem('lyra_copione') || ''; } catch { return ''; } })(), msg: '' };
+const salvaCopione = () => { try { localStorage.setItem('lyra_copione', COPIONE.testo); } catch { /* browser senza memoria */ } };
+function NuovoCopione() {
+  const [, force] = useState(0), ref = useRef(null), up = () => force((x) => x + 1);
+  useEffect(() => { const id = setInterval(up, 400); return () => clearInterval(id); }, []);
+  const righe = COPIONE.testo.split('\n').map((x) => x.trim()).filter(Boolean);
+  const metti = (t) => { COPIONE.testo = t; if (ref.current) ref.current.value = t; salvaCopione(); };
+  const fineDettatura = async () => {
+    const tk = MIC.token; await micUp();
+    if (MIC.token === tk && MIC.status === 'Pronta' && !MIC.err && MIC.text) { metti((COPIONE.testo.trimEnd() ? COPIONE.testo.trimEnd() + '\n' : '') + MIC.text.trim()); COPIONE.msg = 'riga aggiunta: correggila se serve'; }
+    up();
+  };
+  const ascolta = () => {
+    const ta = ref.current, pos = ta ? ta.selectionStart : 0, prima = COPIONE.testo.slice(0, pos).split('\n').length - 1;
+    const riga = (COPIONE.testo.split('\n')[prima] || '').trim() || righe[0];
+    if (!riga) { COPIONE.msg = 'scrivi o detta prima una battuta'; return up(); }
+    if (riga.length > LIVE.max) { COPIONE.msg = `battuta troppo lunga (${riga.length} caratteri, massimo ${LIVE.max}): dividila in due righe`; return up(); }
+    COPIONE.msg = `▶ «${riga.length > 40 ? riga.slice(0, 40) + '…' : riga}»`; speakLive(riga); up();
+  };
+  const mic = MIC.recording ? 'Ascolto' : MIC.status, lv = liveStatus();
+  return <div className="st-copione">
+    <button className={'st-new' + (COPIONE.open ? ' on' : '')} onClick={() => { COPIONE.open = !COPIONE.open; up(); }} aria-expanded={COPIONE.open}>
+      + Nuovo copione{righe.length ? ` · ${righe.length} ${righe.length === 1 ? 'battuta' : 'battute'}` : ''}</button>
+    {COPIONE.open && <div className="st-copione-in">
+      <textarea ref={ref} defaultValue={COPIONE.testo} rows={4} placeholder="Una battuta per riga (massimo 300 caratteri ciascuna). Scrivi o detta." style={{ width: '100%', boxSizing: 'border-box' }}
+        onInput={(e) => { COPIONE.testo = e.target.value; salvaCopione(); }} onKeyDown={(e) => e.stopPropagation()} />
+      <div className="btns">
+        <button style={{ background: MIC.recording ? '#a22' : undefined, touchAction: 'none', userSelect: 'none' }} title="tieni premuto e parla: la frase riconosciuta diventa una nuova riga (servizio di ascolto del PC)"
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); micDown(); up(); }} onPointerUp={fineDettatura} onPointerCancel={fineDettatura}
+          onContextMenu={(e) => e.preventDefault()}>{MIC.recording ? '● Sto ascoltando… rilascia' : '🎤 Detta (tieni premuto)'}</button>
+        <button onClick={ascolta} title="Sara dice la riga dove sta il cursore (solo ascolto: niente su disco)">▶ Ascolta con Sara</button>
+        <button onClick={speakStop}>■ Ferma</button>
+      </div>
+      <div className="hint">Dettatura: <b>{mic}</b>{MIC.err ? ` · ${MIC.err}` : ''} · Sara: <b>{lv}</b>{LIVE.err ? ` · ${LIVE.err}` : ''}{COPIONE.msg ? ` · ${COPIONE.msg}` : ''}</div>
+      <div className="hint">Serve il servizio di Sara (5180) e quello di ascolto (5181) accesi sul PC. Il copione resta in questo browser. Voce di Sara e scheda dal copione: prossima fase (oggi: scheda in public/scene/schede/ e docs/scripts/L8_SP_sara_scheda.py).</div>
+    </div>}
+  </div>;
+}
+
 // 18/12: pannello aperto/chiuso (ricordato nel browser; predefinito aperto)
 const panelOpen = () => { try { return localStorage.getItem('lyra_panel') !== '0'; } catch { return true; } };
 // inquadratura verticale 9:16 (solo PC): si restringe il contenitore del canvas, R3F aggiorna dimensioni e aspetto.
@@ -1215,12 +1257,12 @@ if (typeof window !== 'undefined') window.addEventListener('resize', () => setTi
 
 // Repertorio (19/12): le stesse funzioni di prima (ripSelect, ripExpr, ripPose, ripGesture), presentate a schede.
 const SC_INFO = { scena02_r2_sig_presento_v6: ['Mi presento', 'Ripresa 6 · voce di Sara'], gesti_v36b_regia_catalogo_saccadi: ['Catalogo regia B', 'Cinque gesti · senza voce'],
-  scena02_r2_sig: ['R2 Signature', 'Scena 02 · ripresa 2 · voce di Sara'] };
-const SC_ORDER = ['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n));
+  scena02_r2_sig: ['R2 Signature', 'Scena 02 · ripresa 2 · voce di Sara'], regia_catalogo_v36: ['Catalogo regia', '12 espressioni v36 · senza voce'] };
+const SC_ORDER = [...['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n)), 'regia_catalogo_v36'];   // 21/12: + Catalogo regia (prima in Produzione e Archivio)
 const SC_DUR = {};
 if (typeof window !== 'undefined') for (const n of SC_ORDER) fetch(`/scene/${n}.json`).then((r) => r.json()).then((d) => { SC_DUR[n] = d.durata; }).catch(() => {});
 const TABS = [['scene', 'Scene'], ['espr', 'Espressioni'], ['pose', 'Pose'], ['gesti', 'Gesti']];
-const ARCH = { open: false };
+const ARCH = { open: false, sec: {} };   // sec = sezioni dell'Archivio aperte
 // 19/12 sera: riprese salvate dalla traccia Volto (/__ripresa, solo server di sviluppo): compaiono nella scheda Scene
 const RIPRESE = { list: [], carica: async () => { if (SITE_ONLY) return; try { RIPRESE.list = (await (await fetch('/__ripresa')).json()).riprese || []; } catch { /* server senza /__ripresa */ } } };
 if (typeof window !== 'undefined') RIPRESE.carica();
@@ -1250,91 +1292,99 @@ function Panel({ part = 'side', voltoOpen }) {
   const T = () => window.__t33;
   const btn = (label, fn, on = false, title) => <button title={title} style={on ? { outline: '2px solid #7ff' } : undefined} onClick={() => { fn(); force((x) => x + 1); }}>{label}</button>;
   const H = ({ children }) => <div style={{ margin: '10px 0 3px', color: '#7ff', fontWeight: 'bold' }}>{children}</div>;
+  // 21/12: Archivio in tre sezioni richiudibili (stato ricordato finché la pagina resta aperta). Doppioni tolti: Catalogo regia,
+  // Esporta video e test → Produzione/Repertorio; R2 Signature e Prova Wink → Repertorio (stessa scena, stesso modello); VR → barra in alto;
+  // A2, A3, riposo → Repertorio › Pose; Expression/Hair Editor → Produzione › Strumenti. Restano qui i provini diversi e gli strumenti storici.
+  const sez = (k, titolo, sotto, corpo) => <details className="st-arch-sec" open={!!ARCH.sec[k]} onToggle={(e) => { ARCH.sec[k] = e.currentTarget.open; }}>
+    <summary>{titolo} <span className="hint">{sotto}</span></summary><div className="st-arch-in">{corpo}</div></details>;
   if (part === 'archivio') return <div className="st-arch-body">
-    <div style={{ fontSize: 12, margin: '4px 0' }}>Link diretti: {[['v32', '?glb=v32'], ['v33', '?glb=v33'], ['v34', '?glb=v34' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35b', '?glb=v35b' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'],
-      ['SCENA 01', '?glb=v34&light=v41&scene=scena01'], ['SCENA 02 provino 1', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02'], ['SCENA 02 R2', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_r2'],
-      ['Prova Smirk', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_smirk_prova'], ['Prova Wink', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=signature_wink_prova']].filter(([, u]) => glbOk(u.match(/glb=(v\w+)/)?.[1])).map(([l, u]) => <a key={l} href={u + '&vr=1'} style={{ marginRight: 8 }}>{l}</a>)}</div>
-    <a href={`?glb=v32${VR ? '&vr=1' : ''}`}>apri v32</a>
-    <br />Modello: {MODELS.map((m) => <span key={m}>{btn(m, () => chooseModel(m), state.model === m)}</span>)}
-    {' '}· Luce: {Object.keys(LIGHTS).map((k) => <span key={k}>{btn(LIGHTS[k].label, () => chooseLight(k), state.light === k)}</span>)}
-    {' '}· Capelli: {Object.keys(HAIR_MODES).map((k) => <span key={k}>{btn(HAIR_MODES[k], () => chooseHair(k), HAIR.mode === k)}</span>)}
-    <br />{glbOk('v34') && btn('▶ Validazione v34 (~3 min)', runValidation, false, 'riposo · E0–E7 · sorrisi D/E · blink/occhiolino · Sara · Human · testa/sguardo · pose · prestazioni v34/v33')}{btn('■ Ferma', speakStop)}
-    {' '}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on, 'EE-1: editor manuale dei morph del volto (pannello a destra)')}
-    {glbOk('v35') && <>{' '}{btn('🎬 Scena 02', () => (SCENE.on ? closeScene() : openScene('scena02')), SCENE.on && SCENE.name === 'scena02', 'L8 SCENA 02: «Lyra si presenta», primo provino parlato (voce Sara, bocca Mista, vita Sobria)')}</>}
-    {glbOk('v35') && <>{' '}{btn('🎬 Scena 02 · ripresa 2', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); if (SCENE.name !== 'scena02_r2' || !SCENE.on) openScene('scena02_r2'); }, SCENE.on && SCENE.name === 'scena02_r2', 'L8 SCENA 02 ripresa 2 (12/12): come il provino 1, sorriso finale con denti (preset sorriso__denti_), v35')}</>}
-    {' '}{btn('🎬 Scena 02 · R2 Signature', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); if (SCENE.name !== 'scena02_r2_sig' || !SCENE.on) openScene('scena02_r2_sig'); }, SCENE.on && SCENE.name === 'scena02_r2_sig', 'S2 (12/12): ripresa 2 con LYRA_Signature_Smile sul GLB v36 sperimentale')}
-    {' '}{btn('🎬 Prova Smirk', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('scena02_smirk_prova'); }, SCENE.on && SCENE.name === 'scena02_smirk_prova', 'PROVA 12/12: provino 1 della SCENA 02 sulla v36 con il preset LYRA_Signature_Smirk (poi ▶ sulla barra)')}
-    {' '}{btn('🎬 Prova Wink', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('signature_wink_prova'); }, SCENE.on && SCENE.name === 'signature_wink_prova', 'PROVA 12/12: provino animato di LYRA_Signature_Wink (variante F, testa −5° effettivi), 5 s senza parlato (poi ▶ sulla barra)')}
-    {' '}{btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'Tabella di regia v36 (12/12): le 12 espressioni in sequenza, con salita e tenuta della tabella (poi ▶ sulla barra)')}
-    {' '}{btn('⏺ Esporta video', () => VOLTO.dirty ? (document.getElementById('vid-st-arch').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa.') : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } }), REC.on, 'Registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor (16:9 1280×720, 1:1 960×960, 9:16 720×1280), voce Sara. Solo PC')}<span id="vid-st-arch" style={{ marginLeft: 6, color: '#7ff', fontSize: 12 }}></span>
-    {glbOk('v33') && <>{' '}{btn('🎬 Scena 02 · v33', () => { window.__sceneGlb = 'v33'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v33 (poi ▶ sulla barra)')}{btn('· v34', () => { window.__sceneGlb = 'v34'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v34')}{btn('· v35', () => { window.__sceneGlb = 'v35'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35 (volto v78, labbra originali)')}{btn('· v35b', () => { window.__sceneGlb = 'v35b'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35b (senza soft heart)')}</>}
-    {glbOk('v34') && <>{' '}{btn('🎬 Scena 01', () => (SCENE.on ? closeScene() : openScene('scena01')), SCENE.on, 'L8 SCENA 01: riproduzione del video 5 (barra in basso: ⏮ ▶/⏸, posizione, 9:16, rilettura del file)')}</>}
-    {' '}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on, 'HE-1: riga, ciocche anteriori, gruppi manuali (pannello a destra)')}
-    {glbOk('v34') && <>{' '}{btn('▶ Diagnosi capelli (3 config, ~45 s)', runHairDiag, false, 'v34 · luce V4.1 · riposo: capelli del GLB, V5.2, V5.2 + v1_ok_rifinito; risultati in reports/lyra2/diag/')}</>}
-    {glbOk('v33') && <>{' '}{btn('▶ Diagnosi FPS (4 config, ~2,5 min)', runDiag, false, 'v33/v34 × luce Originale/V4.1 × riposo, sorriso D, sorriso E; risultati salvati in reports/lyra2/diag/')}</>}
-    {' '}<span style={{ color: '#7ff' }}>{/^(VAL|DIAG)/.test(state.compare || '') ? state.compare : DIAG.lines ? `DIAG ${DIAG.title}: ${DIAG.lines.join(' | ')} → ${DIAG.file}` : VAL.summary ? 'ultima validazione: ' + VAL.summary : ''}</span>
-    {VR && <><br /><button onClick={() => store.enterVR()}>Entra in VR</button></>}
-
-    <H>1 · Lyra parla (voce Sara)</H>
-    {PHRASES.map(([id, l, txt]) => <span key={id}>{btn('▶ ' + l, () => say(id), state.speech?.id?.endsWith(id), txt)}</span>)}
-    {btn('■ Ferma', speakStop)}
-    <div style={{ fontSize: 11, color: '#aaa' }}>{PHRASES.map(([, l, txt]) => `${l}: ${txt}`).join('  ')}</div>
-    <LivePanel btn={btn} />
-    <MicPanel btn={btn} />
-    Bocca: {btn('Precisa', () => { state.lipMode = 'B'; }, state.lipMode === 'B', 'segue i fonemi (P/B/M chiuse, F/V)')}{btn('Dal suono', () => { state.lipMode = 'A'; }, state.lipMode === 'A', 'vecchio metodo: segue solo il volume')}{btn('Mista', () => { state.lipMode = 'M'; }, state.lipMode === 'M', 'apertura dal volume + labbra chiuse su P/B/M e F/V')}<br />
-    Vista: {btn('Volto', () => T().faceCam(true))}{btn('Figura intera', () => T().faceCam(false))}
-    {state.speech && <div>▶ sta parlando · {LIP[state.speech.mode]}</div>}
-    <div style={{ marginTop: 4 }}>Vita nel parlato: {LIFE_ORDER.map((m) => <span key={m}>{btn(LIFE_MODES[m].label, () => setLife(m), state.life === m,
-      m === 'off' ? 'riferimento: nessun effetto' : m === 'sobria' ? 'sopracciglia, cenni, sguardo e blink discreti' : 'un po\' più evidenti, mai teatrali')}</span>)}</div>
-    <div>Palpebre: {Object.entries(BLINK_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setBlinkLayer(k), state.blinkLayer === k,
-      k === 'l75' ? 'riferimento: blink attuale di L7.5' : 'sperimentale: curva più umana, chiusura esatta con ogni espressione, palpebre che seguono lo sguardo')}</span>)}</div>
-    <div>Volto: {Object.entries(FACE_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setFaceLayer(k), state.faceLayer === k,
-      k === 'l75' ? 'riferimento: alzata di sopracciglia uguale per tutte le espressioni' : 'sperimentale: sopracciglia e guance con un profilo per ogni espressione durante il parlato (bocca invariata)')}</span>)}</div>
-    <div>Comportamenti: {Object.entries(REF_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setRefLayer(k), state.refLayer === k,
-      k === 'off' ? 'nessun comportamento aggiuntivo' : k === 'video1' ? 'dal video 1 (ricostruzione artistica): sorriso dopo il parlato, enfasi lunga delle sopracciglia, microasimmetria, chiusura lenta degli occhi'
-        : 'come Video 1, con sorriso dopo il parlato ed enfasi delle sopracciglia più ampi per la distanza di ~2 m (asimmetria e chiusura lenta invariate)')}</span>)}</div>
-    Confronta 3 modalità: {PHRASES.map(([id, l]) => <span key={id}>{btn(l, () => compareModes(id))}</span>)}
-    <div>{btn('▶ Verifica 3a', runVerify3a, false, 'ciclo automatico (~65 s): Sobria · +HVD E1 → +HVD E6 → +HV1 E1 → +HV E1, Frase 1, 6 s fermi dopo ogni frase')}{btn('▶ Verifica 3b', runVerify3b, false, 'ciclo automatico (~80 s): Sobria · +HVDB E1 → +HVD E1 → +HVDB E3 → +HVD E3 → +HVDB E6, Frase 1, 6 s fermi dopo ogni frase')}</div>
-    <div>Bocca emotiva: {Object.entries(MOUTH_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setMouthLayer(k), state.mouthLayer === k,
-      k === 'off' ? 'sorriso ×0,7 fisso durante il parlato (L7.5)' : 'sperimentale: con E1/E3 il sorriso segue il visema (pieno su A/E/I, ridotto su P/B/M, F/V, O/U); su P/B/M e F/V nessun residuo di apertura')}</span>)}</div>
-    {state.compare && <div>⇄ confronto: {state.compare}</div>}
-    {state.lipMode === 'A' && state.life !== 'off' && <div style={{ fontSize: 11, color: '#fa8' }}>con "Dal suono" la vita è spenta (serve l'orologio della timeline: Mista o Precisa)</div>}
-
-    <H>2 · Espressione</H>
-    {EXP.names.map((n) => <span key={n}>{btn(n, () => setExpr(n), state.expr === n)}</span>)}<br />
-    {btn(state.visemes ? 'Ciclo visemi: ON' : 'Ciclo visemi: OFF', () => { state.visemes = !state.visemes; }, state.visemes)}
-
-    <H>3 · Postura</H>
-    {btn('A1', () => { T().idle.on = false; T().setPosture('A1'); })}{btn('A1 + idle', () => { T().setPosture('A1'); T().idle.on = true; })}{btn('A2 naturale', () => T().setPosture('A2'))}{btn('A3 presentatrice', () => T().setPosture('A3'))}<br />
-    {btn('Torna a riposo', () => T().setPosture(null))}
-    <details style={{ marginTop: 6 }}><summary>L8 P01-0 · pose statiche (prova)</summary>
-      <select defaultValue="" onChange={(e) => { const v = e.target.value; T().idle.on = false; T().setPosture(v || null); }} style={{ fontSize: 12 }}>
-        <option value="">— riposo —</option>
-        {P01_POSES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-      </select>
-      <div style={{ fontSize: 11, color: '#aaa' }}>B1_8/12/15: mani dentro la gonna (misurato) · B3_c = B3_a con testa inclinata, solo nel mosaico</div>
-    </details>
-    <details style={{ marginTop: 6 }}><summary>L8 P01-1 · volto su comando (prova)</summary>
-      {btn('Sorriso con denti (B2 · D)', () => window.__p01f?.setSmile('d_denti', 1.2))}{btn('Pensierosa (B4)', () => window.__p01f?.setSmile('pensierosa', 0.8))}
-      {btn('Sorriso aperto finale (B9 · E)', () => window.__p01f?.setSmile('d_denti2', 0.6))}{btn('B9 · E occhi più aperti', () => window.__p01f?.setSmile('e_occhi', 0.6))}<br />
-      {btn('Riposo (prova)', () => window.__p01f?.setSmile('riposo', 1.0))}{btn('Sorriso spento', () => window.__p01f?.setSmile('off', 0.8))}<br />
-      <span style={{ opacity: 0.7 }}>precedenti: </span>{btn('B2 vecchio', () => window.__p01f?.setSmile('denti', 1.2))}{btn('B9 vecchio', () => window.__p01f?.setSmile('aperto', 0.6))}{btn('C bocca chiusa', () => window.__p01f?.setSmile('d_occhi', 1.0))}<br />
-      {btn('Occhiolino sx', () => window.__p01f?.winkCmd('l'))}{btn('Occhiolino dx', () => window.__p01f?.winkCmd('r'))}
-      {btn('Sorriso asimm. sx (B7)', () => window.__p01f?.setSmile(asymSmile('l'), 0.4, 'asimmetrico sx'))}<br />
-      {btn('Testa verso sx', () => window.__p01f?.setTilt(5, 0.8))}{btn('Testa verso dx (video, occhiolino sx)', () => window.__p01f?.setTilt(-5, 0.8))}{btn('Testa dritta', () => window.__p01f?.setTilt(0, 0.8))}
-      {btn('Azzera P01-1', () => window.__p01f?.reset())}
-      <div style={{ fontSize: 11, color: '#aaa' }}>Comandi singoli, nessuna timeline. Si sommano all'espressione scelta (meglio con E0 Neutro).</div>
-    </details>
-
-    <details style={{ marginTop: 10 }}><summary>Diagnostica (braccio sinistro, prove L8)</summary>
-      {btn('A1 elegante (= A1)', () => T().setPosture('A1'))}{btn('Riposo ossa', () => T().reset())}
-      {btn('Braccia giù', () => { T().reset(); T().pose({ side: 'l', swing: 45 }); T().pose({ side: 'r', swing: 45 }); })}
-      {btn('Gomito 90°', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 90 }); })}
-      {btn('Polso + dita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60, wrist: 25, curl: 25 }); })}
-      {btn('Torsione 60° rigida', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60 }); })}
-      {btn('Torsione 60° ripartita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60, distribute: true }); })}
-      {btn('Coscia 10°', () => { T().reset(); T().pose({ side: 'l', thigh: 10 }); })}
-    </details>
+    {sez('ver', '📼 Versioni e provini', 'modelli, luci, capelli e scene precedenti (i GLB storici si caricano solo quando li scegli)', <>
+      <div style={{ fontSize: 12, margin: '4px 0' }}>Link diretti: {[['v32', '?glb=v32'], ['v33', '?glb=v33'], ['v34', '?glb=v34' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'], ['v35b', '?glb=v35b' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito'],
+        ['SCENA 01', '?glb=v34&light=v41&scene=scena01'], ['SCENA 02 provino 1', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02'], ['SCENA 02 R2', '?glb=v35' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_r2'],
+        ['Prova Smirk', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=scena02_smirk_prova'], ['Prova Wink', '?glb=v36' + '&light=v41&hair=v52&hair_style=v1_ok_rifinito' + '&scene=signature_wink_prova']].filter(([, u]) => glbOk(u.match(/glb=(v\w+)/)?.[1])).map(([l, u]) => <a key={l} href={u + '&vr=1'} style={{ marginRight: 8 }}>{l}</a>)}</div>
+      <a href={`?glb=v32${VR ? '&vr=1' : ''}`}>apri v32</a>
+      <br />Modello: {MODELS.map((m) => <span key={m}>{btn(m, () => chooseModel(m), state.model === m)}</span>)}
+      {' '}· Luce: {Object.keys(LIGHTS).map((k) => <span key={k}>{btn(LIGHTS[k].label, () => chooseLight(k), state.light === k)}</span>)}
+      {' '}· Capelli: {Object.keys(HAIR_MODES).map((k) => <span key={k}>{btn(HAIR_MODES[k], () => chooseHair(k), HAIR.mode === k)}</span>)}
+      <H>Provini</H>
+      {glbOk('v35') && <>{' '}{btn('🎬 Scena 02', () => (SCENE.on ? closeScene() : openScene('scena02')), SCENE.on && SCENE.name === 'scena02', 'L8 SCENA 02: «Lyra si presenta», primo provino parlato (voce Sara, bocca Mista, vita Sobria)')}</>}
+      {glbOk('v35') && <>{' '}{btn('🎬 Scena 02 · ripresa 2', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); if (SCENE.name !== 'scena02_r2' || !SCENE.on) openScene('scena02_r2'); }, SCENE.on && SCENE.name === 'scena02_r2', 'L8 SCENA 02 ripresa 2 (12/12): come il provino 1, sorriso finale con denti (preset sorriso__denti_), v35')}</>}
+      {' '}{btn('🎬 Prova Smirk', () => { window.__sceneGlb = null; if (SCENE.on) closeScene(); openScene('scena02_smirk_prova'); }, SCENE.on && SCENE.name === 'scena02_smirk_prova', 'PROVA 12/12: provino 1 della SCENA 02 sulla v36 con il preset LYRA_Signature_Smirk (poi ▶ sulla barra)')}
+      {glbOk('v33') && <>{' '}{btn('🎬 Scena 02 · v33', () => { window.__sceneGlb = 'v33'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v33 (poi ▶ sulla barra)')}{btn('· v34', () => { window.__sceneGlb = 'v34'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v34')}{btn('· v35', () => { window.__sceneGlb = 'v35'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35 (volto v78, labbra originali)')}{btn('· v35b', () => { window.__sceneGlb = 'v35b'; if (SCENE.on) closeScene(); openScene('scena02'); }, false, 'SCENA 02 recitata dalla v35b (senza soft heart)')}</>}
+      {glbOk('v34') && <>{' '}{btn('🎬 Scena 01', () => (SCENE.on ? closeScene() : openScene('scena01')), SCENE.on, 'L8 SCENA 01: riproduzione del video 5 (barra in basso: ⏮ ▶/⏸, posizione, 9:16, rilettura del file)')}</>}
+      <details style={{ marginTop: 6 }}><summary>L8 P01-0 · pose statiche (prova)</summary>
+        <select defaultValue="" onChange={(e) => { const v = e.target.value; T().idle.on = false; T().setPosture(v || null); }} style={{ fontSize: 12 }}>
+          <option value="">— riposo —</option>
+          {P01_POSES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+        </select>
+        <div style={{ fontSize: 11, color: '#aaa' }}>B1_8/12/15: mani dentro la gonna (misurato) · B3_c = B3_a con testa inclinata, solo nel mosaico</div>
+      </details>
+      <details style={{ marginTop: 6 }}><summary>L8 P01-1 · volto su comando (prova)</summary>
+        {btn('Sorriso con denti (B2 · D)', () => window.__p01f?.setSmile('d_denti', 1.2))}{btn('Pensierosa (B4)', () => window.__p01f?.setSmile('pensierosa', 0.8))}
+        {btn('Sorriso aperto finale (B9 · E)', () => window.__p01f?.setSmile('d_denti2', 0.6))}{btn('B9 · E occhi più aperti', () => window.__p01f?.setSmile('e_occhi', 0.6))}<br />
+        {btn('Riposo (prova)', () => window.__p01f?.setSmile('riposo', 1.0))}{btn('Sorriso spento', () => window.__p01f?.setSmile('off', 0.8))}<br />
+        <span style={{ opacity: 0.7 }}>precedenti: </span>{btn('B2 vecchio', () => window.__p01f?.setSmile('denti', 1.2))}{btn('B9 vecchio', () => window.__p01f?.setSmile('aperto', 0.6))}{btn('C bocca chiusa', () => window.__p01f?.setSmile('d_occhi', 1.0))}<br />
+        {btn('Occhiolino sx', () => window.__p01f?.winkCmd('l'))}{btn('Occhiolino dx', () => window.__p01f?.winkCmd('r'))}
+        {btn('Sorriso asimm. sx (B7)', () => window.__p01f?.setSmile(asymSmile('l'), 0.4, 'asimmetrico sx'))}<br />
+        {btn('Testa verso sx', () => window.__p01f?.setTilt(5, 0.8))}{btn('Testa verso dx (video, occhiolino sx)', () => window.__p01f?.setTilt(-5, 0.8))}{btn('Testa dritta', () => window.__p01f?.setTilt(0, 0.8))}
+        {btn('Azzera P01-1', () => window.__p01f?.reset())}
+        <div style={{ fontSize: 11, color: '#aaa' }}>Comandi singoli, nessuna timeline. Si sommano all'espressione scelta (meglio con E0 Neutro).</div>
+      </details>
+    </>)}
+    {sez('live', '🎙 Laboratorio Live', 'voce di Sara, dettatura e labiale dal microfono · servizi locali del PC', <>
+      <H>Prova con Sara · testo → voce e labiale</H>
+      <div className="hint">Ascolto immediato: WAV e tempi delle parole restano in memoria (servizio di Sara 5180), nulla su disco.</div>
+      {PHRASES.map(([id, l, txt]) => <span key={id}>{btn('▶ ' + l, () => say(id), state.speech?.id?.endsWith(id), txt)}</span>)}
+      {btn('■ Ferma', speakStop)}
+      <div style={{ fontSize: 11, color: '#aaa' }}>{PHRASES.map(([, l, txt]) => `${l}: ${txt}`).join('  ')}</div>
+      <LivePanel btn={btn} />
+      Bocca: {btn('Precisa', () => { state.lipMode = 'B'; }, state.lipMode === 'B', 'segue i fonemi (P/B/M chiuse, F/V)')}{btn('Dal suono', () => { state.lipMode = 'A'; }, state.lipMode === 'A', 'vecchio metodo: segue solo il volume')}{btn('Mista', () => { state.lipMode = 'M'; }, state.lipMode === 'M', 'apertura dal volume + labbra chiuse su P/B/M e F/V')}<br />
+      Vista: {btn('Volto', () => T().faceCam(true))}{btn('Figura intera', () => T().faceCam(false))}
+      {state.speech && <div>▶ sta parlando · {LIP[state.speech.mode]}</div>}
+      <div style={{ marginTop: 4 }}>Vita nel parlato: {LIFE_ORDER.map((m) => <span key={m}>{btn(LIFE_MODES[m].label, () => setLife(m), state.life === m,
+        m === 'off' ? 'riferimento: nessun effetto' : m === 'sobria' ? 'sopracciglia, cenni, sguardo e blink discreti' : 'un po\' più evidenti, mai teatrali')}</span>)}</div>
+      <div>Palpebre: {Object.entries(BLINK_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setBlinkLayer(k), state.blinkLayer === k,
+        k === 'l75' ? 'riferimento: blink attuale di L7.5' : 'sperimentale: curva più umana, chiusura esatta con ogni espressione, palpebre che seguono lo sguardo')}</span>)}</div>
+      <div>Volto: {Object.entries(FACE_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setFaceLayer(k), state.faceLayer === k,
+        k === 'l75' ? 'riferimento: alzata di sopracciglia uguale per tutte le espressioni' : 'sperimentale: sopracciglia e guance con un profilo per ogni espressione durante il parlato (bocca invariata)')}</span>)}</div>
+      <div>Comportamenti: {Object.entries(REF_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setRefLayer(k), state.refLayer === k,
+        k === 'off' ? 'nessun comportamento aggiuntivo' : k === 'video1' ? 'dal video 1 (ricostruzione artistica): sorriso dopo il parlato, enfasi lunga delle sopracciglia, microasimmetria, chiusura lenta degli occhi'
+          : 'come Video 1, con sorriso dopo il parlato ed enfasi delle sopracciglia più ampi per la distanza di ~2 m (asimmetria e chiusura lenta invariate)')}</span>)}</div>
+      <div>Bocca emotiva: {Object.entries(MOUTH_LAYERS).map(([k, l]) => <span key={k}>{btn(l, () => setMouthLayer(k), state.mouthLayer === k,
+        k === 'off' ? 'sorriso ×0,7 fisso durante il parlato (L7.5)' : 'sperimentale: con E1/E3 il sorriso segue il visema (pieno su A/E/I, ridotto su P/B/M, F/V, O/U); su P/B/M e F/V nessun residuo di apertura')}</span>)}</div>
+      {state.lipMode === 'A' && state.life !== 'off' && <div style={{ fontSize: 11, color: '#fa8' }}>con "Dal suono" la vita è spenta (serve l'orologio della timeline: Mista o Precisa)</div>}
+      <div>Espressione: {EXP.names.map((n) => <span key={n}>{btn(n, () => setExpr(n), state.expr === n)}</span>)}</div>
+      {btn(state.visemes ? 'Ciclo visemi: ON' : 'Ciclo visemi: OFF', () => { state.visemes = !state.visemes; }, state.visemes)}
+      <div>Postura: {btn('A1', () => { T().idle.on = false; T().setPosture('A1'); })}{btn('A1 + idle', () => { T().setPosture('A1'); T().idle.on = true; })}</div>
+      <H>Dettatura · voce → testo</H>
+      <div className="hint">Tieni premuto e parla: il testo riconosciuto è modificabile e «Ripeti con Sara» lo fa pronunciare. Per scrivere un copione: Produzione → + Nuovo copione.</div>
+      <MicPanel btn={btn} />
+      <H>La mia voce in diretta · labiale sul microfono</H>
+      <div className="hint">Lyra muove le labbra sulla tua voce mentre parli (stima acustica da volume e spettro, la stessa del viewer v32). Nessun servizio, niente registrato.</div>
+      {btn(lipState.source === 'mic' ? '● In diretta: ferma' : '🎙 Avvia la voce in diretta', () => { ARCH.micErr = ''; if (lipState.source === 'mic') stopLip(); else startMic().catch((e) => { ARCH.micErr = 'microfono non disponibile: ' + (e.message || e.name); }); }, lipState.source === 'mic')}
+      <span className="hint">{lipState.source === 'mic' ? ` livello ${'▮'.repeat(Math.round(lipState.level * 8)).padEnd(8, '▯')}` : ARCH.micErr ? ` ⚠ ${ARCH.micErr}` : ' microfono chiuso'}</span>
+    </>)}
+    {sez('diag', '🧪 Diagnostica', 'validazioni, misure FPS e cicli di confronto (i risultati vanno in reports/lyra2/diag/)', <>
+      <div className="btns">
+      {glbOk('v34') && btn('▶ Validazione v34 (~3 min)', runValidation, false, 'riposo · E0–E7 · sorrisi D/E · blink/occhiolino · Sara · Human · testa/sguardo · pose · prestazioni v34/v33')}{btn('■ Ferma', speakStop)}
+      {glbOk('v34') && <>{' '}{btn('▶ Diagnosi capelli (3 config, ~45 s)', runHairDiag, false, 'v34 · luce V4.1 · riposo: capelli del GLB, V5.2, V5.2 + v1_ok_rifinito; risultati in reports/lyra2/diag/')}</>}
+      {glbOk('v33') && <>{' '}{btn('▶ Diagnosi FPS (4 config, ~2,5 min)', runDiag, false, 'v33/v34 × luce Originale/V4.1 × riposo, sorriso D, sorriso E; risultati salvati in reports/lyra2/diag/')}</>}
+        {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}
+      </div>
+      {' '}<span style={{ color: '#7ff' }}>{/^(VAL|DIAG)/.test(state.compare || '') ? state.compare : DIAG.lines ? `DIAG ${DIAG.title}: ${DIAG.lines.join(' | ')} → ${DIAG.file}` : VAL.summary ? 'ultima validazione: ' + VAL.summary : ''}</span>
+      <div>Confronta 3 modalità di bocca: {PHRASES.map(([id, l]) => <span key={id}>{btn(l, () => compareModes(id))}</span>)}</div>
+      <div>{btn('▶ Verifica 3a', runVerify3a, false, 'ciclo automatico (~65 s): Sobria · +HVD E1 → +HVD E6 → +HV1 E1 → +HV E1, Frase 1, 6 s fermi dopo ogni frase')}{btn('▶ Verifica 3b', runVerify3b, false, 'ciclo automatico (~80 s): Sobria · +HVDB E1 → +HVD E1 → +HVDB E3 → +HVD E3 → +HVDB E6, Frase 1, 6 s fermi dopo ogni frase')}</div>
+      {state.compare && <div>⇄ confronto: {state.compare}</div>}
+      <details style={{ marginTop: 10 }}><summary>Diagnostica (braccio sinistro, prove L8)</summary>
+        {btn('A1 elegante (= A1)', () => T().setPosture('A1'))}{btn('Riposo ossa', () => T().reset())}
+        {btn('Braccia giù', () => { T().reset(); T().pose({ side: 'l', swing: 45 }); T().pose({ side: 'r', swing: 45 }); })}
+        {btn('Gomito 90°', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 90 }); })}
+        {btn('Polso + dita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60, wrist: 25, curl: 25 }); })}
+        {btn('Torsione 60° rigida', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60 }); })}
+        {btn('Torsione 60° ripartita', () => { T().reset(); T().pose({ side: 'l', swing: 45, elbow: 60 }); T().pose({ side: 'l', twist: 60, distribute: true }); })}
+        {btn('Coscia 10°', () => { T().reset(); T().pose({ side: 'l', thigh: 10 }); })}
+      </details>
+    </>)}
     <div id="info">{state.info}</div>
   </div>;
 
@@ -1342,20 +1392,22 @@ function Panel({ part = 'side', voltoOpen }) {
   const item = (key, on, titolo, sotto, extra, onClick) => <button key={key} className={'st-item' + (on ? ' on' : '')} onClick={() => { onClick(); setTimeout(() => force((x) => x + 1), 120); }}>
     <span className="st-thumb">{titolo.slice(0, 1)}</span><span className="st-item-txt"><b>{titolo}</b>{sotto && <small>{sotto}</small>}</span>{extra && <span className="st-item-x">{extra}</span>}</button>;
   const produzione = <>
+      {!SITE_ONLY && <NuovoCopione />}
       {!SITE_ONLY && <SchedaP1 onOpen={(n) => { window.__sceneGlb = null; ripFree(); SCENE.data = null; openScene(n); force((x) => x + 1); }} />}
-      <h3 className="st-h3">Riprese, export e strumenti</h3>
+      <h3 className="st-h3">Riprese ed export</h3>
       <div className="btns">
-      {btn('🎬 Catalogo regia', () => { window.__sceneGlb = null; ripFree(); openScene('regia_catalogo_v36'); }, SCENE.on && SCENE.name === 'regia_catalogo_v36', 'tabella di regia v36, 12 espressioni (poi ▶ sulla barra)')}
-        {btn('🎬 Gesti v36', () => { window.__sceneGlb = null; ripFree(); openScene('gesti_v36b_regia_catalogo_saccadi'); }, SCENE.on && SCENE.name === 'gesti_v36b_regia_catalogo_saccadi', 'REGIA B con sguardi rapidi (saccadi 0,08 s, approvate 18/12; senza saccadi con ?scene=gesti_v36b_regia_catalogo, catalogo v3 con ?scene=gesti_v36_catalogo_v3): Presenza B + cinque gesti v36b con sguardo, testa e volto, frontale e di tre quarti, senza voce (poi ▶ sulla barra)')}
-        {btn('🎬 R2 · Mi presento', () => { window.__sceneGlb = null; ripFree(); openScene('scena02_r2_sig_presento_v6'); }, SCENE.on && SCENE.name === 'scena02_r2_sig_presento_v6', 'R2 v6 = v5 su Presenza B + sguardi rapidi (saccadi 0,08 s), approvata 18/12 (v5 con ?scene=scena02_r2_sig_presento_v5, v4 con ?scene=scena02_r2_sig_presento_v4): copia della R2 Signature con il gesto «Mi presento» sul nome (originale intatta; poi ▶ sulla barra)')}
         {btn('⏺ Esporta video', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il video prenderebbe il nome della scena di partenza).')
           : exportVideo({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), REC.on, 'registra la scena aperta dall’inizio alla fine nel formato scelto sotto il monitor, voce Sara')}
-        {btn('▶ Test scene (~60 s)', runTestScene, false, 'FPS durante R2 v6 (con Sara) e catalogo regia B con saccadi, riprodotti per intero; risultati in reports/lyra2/diag/')}{btn('▶ Test v36 (~35 s)', runTest36, false, 'solo il modello caricato: riposo, Smile 70%, Smirk, Wink, R22, Sara; FPS e frame time in reports/lyra2/diag/')}{btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on)}{btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on)}
         {!SITE_ONLY && btn('📦 Esporta GLB', () => (VOLTO.dirty ? (document.getElementById('vid-st').textContent = 'Chiavi del volto non salvate: salva prima la nuova ripresa (il GLB prenderebbe il nome della scena di partenza).')
           : REC.on ? null : exportGLB({ gl: window.__glr, onStatus: (m) => { const e = document.getElementById('vid-st'); if (e) e.textContent = m; } })), GLBX.on, 'GLB animato e parlato della ripresa aperta, per altre scene XR: Lyra (capelli come nella Sala) con corpo, volto, sguardo e labiale cotti in un\'animazione a 30 fps, voce in un WAV accanto. Si registra in tempo reale dall\'inizio alla fine. File in exports/glb/anim/')}
         <span id="vid-st" style={{ marginLeft: 6, color: '#7ff' }} />
       </div>
-      <div className="hint">Salvataggi, test ed esportazione video funzionano solo con il server del PC.</div>
+      <div className="hint">Salvataggi ed export funzionano solo con il server del PC. Scene, espressioni, pose e gesti: 📚 Repertorio · test e diagnosi: 🗄 Archivio.</div>
+      <h3 className="st-h3">Strumenti di produzione</h3>
+      <div className="btns">
+        {btn('🎛 Expression Editor', () => (ED.on ? closeExprEditor() : openExprEditor()), ED.on, 'EE-1: editor manuale dei morph del volto (pannello a destra)')}
+        {btn('💇 Hair Editor', () => { if (HE.on) closeHairEditor(); else { if (ED.on) closeExprEditor(); openHairEditor(); } }, HE.on, 'HE-1: riga, ciocche anteriori, gruppi manuali (pannello a destra)')}
+      </div>
       <details className="sec"><summary>Configurazione di ripresa</summary>
         <div className="hint" style={{ marginTop: 2 }}>{lightTag()}</div>
         <div className="btns">
