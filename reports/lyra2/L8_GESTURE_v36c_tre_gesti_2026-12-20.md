@@ -29,9 +29,22 @@ Volto solo con preset **senza morph della bocca** (`sguardo_caldo`, `sopraccigli
 Catalogo intero, **509 campioni ogni 0,05 s** (entrate, tenute e rientri, frontale e tre quarti):
 
 - **Capsule braccio/avambraccio/mano ↔ abito e busto: 0 ovunque.**
-- **Compenetrazione dei vertici: 0.** La misura a griglia (`penetration()`, celle da 2 cm) segnala 14 istanti (1 vertice per lato, 6–8 mm, Custodisci a metà entrata e a metà rilascio); il **controllo esatto** (vertice più vicino fra tutti i 23 mila vertici di abito, busto e gambe nella posa corrente) dà **0 in tutti i 14**: falso positivo della griglia, che a volte prende un vertice che non è il più vicino. Il fotogramma è stato guardato anche di lato: braccia vicine alla cintura, nessuna intersezione.
+- **Compenetrazione dei vertici: 0 entro 3 cm dalle superfici, confermata a vista.** La misura a griglia (`penetration()`, celle da 2 cm) segnala 14 istanti (1 vertice per lato, 6–8 mm, Custodisci a metà entrata e a metà rilascio); il **controllo esatto** (vertice più vicino fra tutti i 23 mila vertici di abito, busto e gambe nella posa corrente) dà **0 in tutti i 14**: falso positivo della griglia, che a volte prende un vertice che non è il più vicino. Il fotogramma è stato guardato anche di lato: braccia vicine alla cintura, nessuna intersezione.
 - Tre fasi: la prima versione (spalla 25 / inward 30 / roll −20) appoggiava 1 vertice sul fianco a 2,2 mm (soglia 2 mm): corretta a 22 / 25 / −25 → 0, mano un poco più alta.
 - Braccio ↔ capelli (ciocche sulla spalla, categoria già accettata): Presenza B 68, **Custodisci 224**, Apri 148, Tre fasi 86 (v36b: fino a 181 con Ci penso). Custodisci è il valore più alto finora: da guardare sul visore.
+
+## 3b. Varianti più vicine alla scheda (da scegliere)
+
+Tavola `reports/lyra2/L8_GESTURE_v36c_varianti_2026-12-20.jpg` (pose ferme, frontale e tre quarti). Tutte e quattro: griglia, controllo esatto e capsule con abito/busto a 0.
+
+| Variante | Differenza | Note |
+|---|---|---|
+| Custodisci **A** (nel catalogo) | mani ~8 cm sopra la cintura (polso 1,32 m) | fra le punte dei capelli nella vista frontale; contatto braccio ↔ capelli più alto (224) |
+| Custodisci **B** | mani **sulla cintura** (1,26 m), come nella scheda: spalla 10 / inward 40 / gomito 60 / roll 30 / torsione ∓70 | palmi uno verso l'altro (1,0) |
+| Apri **A** (nel catalogo) | braccio quasi teso (gomito 10°) | |
+| Apri **B** | **gomito piegato**, braccio più vicino al corpo, avambraccio in fuori, come nella scheda: spalla 15 / inward 50 / gomito 40 / roll −40 / torsione 120 | palmo in su 0,89 |
+
+Movimento controllato: Apri passa dal centro con il palmo in su (fotogramma a 5,4 s) e poi si apre verso l'esterno ✅. Il Repertorio → Gesti elenca ancora solo i 5 gesti v36b (elenco fisso): il catalogo v36c si apre per ora dall'indirizzo.
 
 ## 4. Link
 
