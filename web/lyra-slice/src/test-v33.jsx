@@ -353,7 +353,7 @@ const RIP_POSES = [['G36b_presenza', 'Presenza B · regia'], ['P01_B1_R22', 'Pre
 // (volto, sguardo e testa coordinati), da 1 s prima dell'entrata a 0,5 s dopo il rientro in Presenza B; poi pausa.
 const RIP_CAT = 'gesti_v36b_regia_catalogo_saccadi';
 const RIP_GESTI = [['02 Mi presento', 'Mi presento'], ['03 Ti propongo', 'Ti propongo'], ['04 Due possibilità', 'Due possibilità'], ['05 Un dettaglio', 'Un dettaglio'], ['06 Ci penso', 'Ci penso'],
-  // 20/12: gesti v36c dalla scheda dell'utente (Custodisci B, Apri B, Tre fasi): terzo elemento = il loro catalogo. Da approvare;
+  // 20/12: gesti v36c dalla scheda dell'utente (Custodisci B, Apri B, Tre fasi): terzo elemento = il loro catalogo. Approvati sul PC il 20/12;
   // non sono nel pannello VR (il suo elenco resta quello approvato sul Quest)
   ['07 Custodisci lo spazio', 'Custodisci lo spazio', 'gesti_v36c_catalogo_v2'], ['08 Apri il passaggio', 'Apri il passaggio', 'gesti_v36c_catalogo_v2'], ['09 Tre fasi', 'Tre fasi', 'gesti_v36c_catalogo_v2']];
 const ripCat = (key) => RIP_GESTI.find(([k]) => k === key)?.[2] || RIP_CAT;
@@ -1434,7 +1434,7 @@ function Panel({ part = 'side', voltoOpen }) {
         <div className="hint">Le espressioni si provano a scena chiusa.</div></div>}
       {tab === 'pose' && <div className="st-list">{RIP_POSES.map(([p, l]) => item(String(p), !SCENE.on && RIP.pose === p, l, '', null, () => ripPose(p)))}
         <div className="hint">Le pose si provano a scena chiusa.</div></div>}
-      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l, c]) => item(k, SCENE.on && SCENE.name === ripCat(k) && RIP.gestureLast === k, l, c ? 'v36c · nuovo, da approvare · volto, sguardo e testa' : 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
+      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l, c]) => item(k, SCENE.on && SCENE.name === ripCat(k) && RIP.gestureLast === k, l, c ? 'v36c · approvato sul PC (Quest da provare) · volto, sguardo e testa' : 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
         {btn('↻ Rifai l’ultimo gesto', () => RIP.gestureLast && ripGesture(RIP.gestureLast))}</div>}
       <div className="hint">A scena chiusa: trascina su Lyra per ruotare, rotellina o due dita per lo zoom. Con una scena aperta la camera si regola sotto il monitor.</div>
 

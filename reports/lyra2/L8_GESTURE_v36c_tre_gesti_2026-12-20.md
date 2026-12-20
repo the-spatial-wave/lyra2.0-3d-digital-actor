@@ -106,5 +106,5 @@ Movimento controllato: Apri passa dal centro con il palmo in su (fotogramma a 5,
 
 **Da verificare**
 
-- ❓ Quest: tre dita leggibili a distanza, contatto con i capelli di Apri B, FPS.
+- ✅ 20/12: l'utente approva i 3 gesti e la carrellata della ripresa v2 (sul PC). ❓ Quest: tre dita leggibili a distanza, contatto con i capelli di Apri B, FPS.
 - Prima della pubblicazione: le parole d'aggancio citate qui vengono dalla registrazione dell'utente. Decide l'utente se restano nel report.

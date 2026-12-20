@@ -10,6 +10,9 @@ import { useEffect, useRef, useState } from 'react';
 import { paroleDellaVoce, norm, voceTimelineUrl, voceDir } from './l8-scheda.js';
 import { SCENE, seek as sceneSeek } from './l8-scene-player.js';
 import { VOLTO } from './l8-studio.jsx';
+// 20/12 (scelta 2): «💡 Proponi gesti» riempie le battute SENZA gesto con le proposte del lessico (l8-proponi-gesti.js,
+// regole in public/scene/proponi_gesti_regole.json), come modifiche non salvate: si cambiano o tolgono, poi 💾.
+import { proponiGesti, applicaProposte } from './l8-proponi-gesti.js';
 // 19/12 sera: le chiavi del volto viaggiano con la scheda. Si mandano quelle della scena aperta (anche non salvate) se è della
 // stessa scheda, altrimenti quelle della scheda caricata: ricompilando per un ±0,1 il sopracciglio diretto resta dov'è.
 const leggiScena = async (n) => {   // un file appena salvato in public/ per un attimo arriva come pagina HTML: si riprova
@@ -45,10 +48,14 @@ export function SchedaP1({ onOpen }) {
   const [mod_, setMod_] = useState(0);   // contatore delle modifiche: ognuna ricompila (con un breve ritardo)
   const [batt, setBatt] = useState(-1);   // 19/12 notte: battuta del gesto cliccato nella timeline (evidenziata)
   const [vai, setVai] = useState(0);   // 20/12: ogni clic su una parola della timeline porta la sua battuta in vista
+  const [prop, setProp] = useState({});   // battuta (0-based) → proposta automatica ancora com'era (segno 💡)
+  const [regole, setRegole] = useState(null);
+  const [propMsg, setPropMsg] = useState('');   // riepilogo dell'ultima proposta (resta sotto il pulsante)
   const paroleRef = useRef([]);
   const busy = useRef(false), again = useRef(false), origine = useRef(null);   // origine = scheda o ripresa da cui si parte (↺)
   const elenco = () => fetch('/__scheda').then((r) => r.json()).then(setEl).catch(() => setMsg('server del PC non raggiungibile'));
-  useEffect(() => { elenco(); fetch('/scene/gesti_moduli_v36b.json').then((r) => r.json()).then(setMod).catch(() => {}); }, []);
+  useEffect(() => { elenco(); fetch('/scene/gesti_moduli_v36b.json').then((r) => r.json()).then(setMod).catch(() => {});
+    fetch('/scene/proponi_gesti_regole.json').then((r) => r.json()).then(setRegole).catch(() => {}); }, []);
   useEffect(() => {   // 19/12 sera: salvataggio dal Volto di una scena di scheda → la nuova ripresa diventa l'origine del pannello
     const h = async (e) => { const n = e.detail?.nome; elenco(); if (!n || !/_scheda_v\d+$/.test(n)) return;
       const d = await leggiScena(n); origine.current = { ripresa: n };
@@ -101,7 +108,7 @@ export function SchedaP1({ onOpen }) {
     window.addEventListener('lyra-apri-scheda', h); return () => window.removeEventListener('lyra-apri-scheda', h);
   });
   const carica = async (s) => {
-    setSch(s); setRes(null); setMsg(''); setMod_(0);
+    setSch(s); setRes(null); setMsg(''); setMod_(0); setProp({}); setPropMsg('');
     try { const tl = await (await fetch(`${voceTimelineUrl(s.voce.clip)}?t=${Date.now()}`)).json(); paroleRef.current = paroleDellaVoce(tl); setParole(paroleRef.current); }
     catch { paroleRef.current = []; setParole([]); if (voceDir(s.voce.clip) === 'importati') setMsg('registrazione non trovata: ricaricala da «+ Nuovo copione»'); else setMsg(`voce non ancora generata → tools/venv_tts/Scripts/python.exe -I docs/scripts/L8_SP_sara_scheda.py web/lyra-slice/public/scene/schede/${s.id}.scheda.json`); }
   };
@@ -117,8 +124,19 @@ export function SchedaP1({ onOpen }) {
   const imposta = (i, patch) => {
     const s = structuredClone(sch), b = s.battute[i];
     for (const [k, v] of Object.entries(patch)) if (v === undefined || v === 0 && /_dt$/.test(k)) delete b[k]; else b[k] = v;
-    if (!b.gesto) for (const k of ['parola', 'occorrenza', 'espressione', 'espressione_k', 'gesto_dt', 'rilascio_dt']) delete b[k];
+    if (!b.gesto) for (const k of ['parola', 'occorrenza', 'espressione', 'espressione_k', 'gesto_dt', 'rilascio_dt', 'rilascio_parola', 'rilascio_occorrenza']) delete b[k];
+    else if ('parola' in patch) { delete b.rilascio_parola; delete b.rilascio_occorrenza; }   // nuova parola d'aggancio: il rilascio torna sulla parola stessa
     setSch(s); setMod_((x) => x + 1);
+    setProp((m) => { if (!(i in m)) return m; const n = { ...m }; delete n[i]; return n; });   // ritoccata a mano: non è più «proposta»
+  };
+  const proponi = () => {
+    if (!sch || !mod || !regole || !parole.length) return;
+    const { proposte, scartate } = proponiGesti(sch, parole, mod, regole);
+    if (!proposte.length) { setPropMsg(`💡 nessun gesto da proporre${scartate.length ? ` (${scartate.length} scartati: ${scartate.map((x) => `${x.battuta}. «${x.parola}» ${x.motivo}`).join(' · ')})` : ': nessuna parola del lessico nelle battute senza gesto'}`); return; }
+    setSch(applicaProposte(sch, proposte)); setMod_((x) => x + 1);
+    setProp((m) => ({ ...m, ...Object.fromEntries(proposte.map((p) => [p.battuta - 1, p])) }));
+    setPropMsg(`💡 ${proposte.length} gesti proposti (battute ${proposte.map((p) => p.battuta).join(', ')}): controlla, cambia o togli, poi 💾 Salva ripresa`
+      + (scartate.length ? ` · scartati: ${scartate.map((x) => `${x.battuta}. «${x.parola}» ${x.motivo}`).join(' · ')}` : ''));
   };
   const invia = async (salva, scheda = sch, chiavi = chiaviAperte(scheda)) => {
     if (busy.current) { if (!salva) again.current = true; else setMsg('compilazione in corso: riprova 💾 tra un attimo'); return false; }
@@ -161,11 +179,16 @@ export function SchedaP1({ onOpen }) {
       </select>
     </div>
     {sch && <>
+      <div className="btns">
+        <button onClick={proponi} disabled={!parole.length || !regole || !mod} title="propone un gesto per le battute che non ne hanno, dalle parole del copione (lessico in public/scene/proponi_gesti_regole.json); i gesti già messi non cambiano; nulla si salva finché non premi 💾">💡 Proponi gesti</button>
+      </div>
+      {propMsg && <div className="hint" style={{ color: '#ffd27a', wordBreak: 'break-word' }}>{propMsg}</div>}
       {sch.battute.map((b, i) => {
         const pw = parole.filter((p) => p.b === i), occ = (p) => pw.filter((q) => q.n === p.n).indexOf(p) + 1;
         const ag = aggancio(i + 1), su = (p) => b.gesto && p.n === norm(b.parola) && occ(p) === (b.occorrenza || 1);
         return <div key={i} className={'st-batt' + (batt === i ? ' on' : '')} style={{ ...S.row, borderColor: batt === i ? '#d946ef' : '#233', boxShadow: batt === i ? '0 0 0 1px rgba(217,70,239,.45)' : 'none' }}>
           <span style={{ color: '#9ab' }}>{i + 1}.</span> «{b.testo}»{b.pausa_dopo ? <span className="hint"> · pausa {String(b.pausa_dopo).replace('.', ',')} s</span> : null}
+          {prop[i] && b.gesto === prop[i].gesto && <span className="hint" style={{ color: '#ffd27a' }} title={'proposta automatica: ' + prop[i].motivo}> · 💡 proposto</span>}
           <div style={{ marginTop: 3 }}>
             <select style={S.sel} value={b.gesto || ''} title="gesto della battuta" onChange={(e) => imposta(i, e.target.value
               ? { gesto: e.target.value, parola: b.parola || pw[0]?.w, occorrenza: b.occorrenza || 1, espressione: b.espressione || 'gesto' }

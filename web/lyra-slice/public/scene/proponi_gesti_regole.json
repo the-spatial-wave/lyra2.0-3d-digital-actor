@@ -1,0 +1,25 @@
+{
+  "nome": "Regole della proposta automatica dei gesti (scelta 2, 20/12)",
+  "nota": "Lette dal pulsante «💡 Proponi gesti» in Produzione (src/l8-proponi-gesti.js). Ogni voce del lessico: gesto del modulo (gesti_moduli_v36b.json), peso (3 = parola che chiama il gesto da sola, 2 = indizio, 1 = indizio debole) e parole normalizzate (minuscole, senza accenti); «*» finale = qualsiasi finale. Le proposte riempiono solo le battute senza gesto e restano modifiche non salvate.",
+  "min_parole": 3,
+  "respiro_s": 1.0,
+  "ripeti_dopo_s": 8,
+  "tenuta_max_s": 2.0,
+  "lessico": [
+    { "gesto": "tre", "peso": 3, "tenuta": "frase", "parole": ["tre", "terzo", "terza", "terzi", "terze"] },
+    { "gesto": "due", "peso": 3, "tenuta": "frase", "parole": ["due", "entrambi", "entrambe"] },
+    { "gesto": "due", "peso": 2, "parole": ["oppure", "invece", "alternativa"] },
+    { "gesto": "presento", "peso": 3, "parole": ["presento", "chiamo", "eccomi"] },
+    { "gesto": "presento", "peso": 2, "parole": ["lyra", "benvenut*"] },
+    { "gesto": "custodisci", "peso": 3, "parole": ["controllo"] },
+    { "gesto": "custodisci", "peso": 2, "parole": ["custodi*", "protegg*", "protett*", "privat*", "sicur*", "riservat*"] },
+    { "gesto": "apri", "peso": 3, "parole": ["pubblico"] },
+    { "gesto": "apri", "peso": 2, "parole": ["pubblic*", "condivid*", "accessibil*", "online", "mondo"] },
+    { "gesto": "propongo", "peso": 3, "parole": ["propongo", "proposta"] },
+    { "gesto": "propongo", "peso": 2, "parole": ["facciamo", "passiamo", "vediamo", "andiamo", "mostro", "iniziamo", "proviamo"] },
+    { "gesto": "dettaglio", "peso": 3, "parole": ["dettaglio", "dettagli"] },
+    { "gesto": "dettaglio", "peso": 2, "parole": ["attenzione", "importante", "precis*", "esattamente"] },
+    { "gesto": "pensa", "peso": 2, "parole": ["pens*", "immagin*", "chissa"] },
+    { "gesto": "pensa", "peso": 1, "parole": ["forse", "domanda"] }
+  ]
+}
