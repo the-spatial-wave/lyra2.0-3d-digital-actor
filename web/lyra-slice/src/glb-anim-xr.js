@@ -117,7 +117,27 @@ renderer.setAnimationLoop((time) => {
 });
 
 // ---- VR: sessione come nella Sala (frequenza più alta disponibile) ----
-for (const i of [0, 1]) renderer.xr.getController(i).addEventListener('select', avvia);
+// 20/12 (dopo la prova sul Quest): uscita dalla VR. Pulsante «✕ Esci dalla VR» sotto il tabellone, da puntare con il raggio
+// del controller + grilletto; il grilletto altrove = ▶/■ come prima. Tasto laterale (grip) = uscita rapida.
+const cvx = document.createElement('canvas'); cvx.width = 384; cvx.height = 96;
+{ const g = cvx.getContext('2d'); g.fillStyle = '#7a1030'; g.fillRect(0, 0, 384, 96); g.strokeStyle = '#d946ef'; g.lineWidth = 6; g.strokeRect(3, 3, 378, 90);
+  g.fillStyle = '#fff'; g.font = 'bold 40px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('✕ Esci dalla VR', 192, 50); }
+const txx = new THREE.CanvasTexture(cvx); txx.colorSpace = THREE.SRGBColorSpace;
+const esci = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.08), new THREE.MeshBasicMaterial({ map: txx, toneMapped: false }));
+esci.position.set(0.75, 1.15, -1.3); esci.rotation.y = -0.5; scene.add(esci);
+const ray = new THREE.Raycaster(), mRot = new THREE.Matrix4();
+const esciVR = () => renderer.xr.getSession()?.end();
+for (const i of [0, 1]) {
+  const c = renderer.xr.getController(i);
+  c.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -3)]), new THREE.LineBasicMaterial({ color: 0x22d3ee })));
+  c.addEventListener('select', () => {
+    mRot.identity().extractRotation(c.matrixWorld);
+    ray.ray.origin.setFromMatrixPosition(c.matrixWorld); ray.ray.direction.set(0, 0, -1).applyMatrix4(mRot);
+    if (ray.intersectObject(esci).length) esciVR(); else avvia();
+  });
+  c.addEventListener('squeeze', esciVR);
+  scene.add(c);
+}
 $('vr').onclick = async () => {
   audioCtx();   // gesto dell'utente: sblocca l'audio prima di entrare
   if (!navigator.xr || !(await navigator.xr.isSessionSupported('immersive-vr'))) { log('WebXR VR non disponibile su questo browser'); return; }

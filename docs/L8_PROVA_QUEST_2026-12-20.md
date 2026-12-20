@@ -30,7 +30,7 @@ Le prime due scene sono le stesse del 18/12 (R2 v6 66,5 FPS, Gesti B 74,1): misu
 
 ## 3 · GLB animato e parlato in una scena separata
 
-Link: `glb-anim-xr.html` → Entra in VR → **grilletto** per partire (di nuovo grilletto = stop). È il file `exports/glb/anim/lyra2_v36_visita_studio_scheda_v4_anim_v02.glb` + WAV, caricato con three.js puro come nella guida `docs/L8_GLB_ANIMATO_uso.md`: nessun codice della Sala. Alla fine il tabellone mostra FPS medi, minimi e p95 e salva il file in `reports/lyra2/diag/`. La riga «audio» dice se l'audio è sbloccato (`running`) o fermo (`suspended`).
+Link: `glb-anim-xr.html` → Entra in VR → **grilletto** per partire (di nuovo grilletto = stop). Per uscire: punta il raggio su «✕ Esci dalla VR» sotto il tabellone e premi il grilletto, oppure premi il tasto laterale (grip). È il file `exports/glb/anim/lyra2_v36_visita_studio_scheda_v4_anim_v02.glb` + WAV, caricato con three.js puro come nella guida `docs/L8_GLB_ANIMATO_uso.md`: nessun codice della Sala. Alla fine il tabellone mostra FPS medi, minimi e p95 e salva il file in `reports/lyra2/diag/`. La riga «audio» dice se l'audio è sbloccato (`running`) o fermo (`suspended`).
 
 | Da guardare | Risposta |
 |---|---|
@@ -56,3 +56,17 @@ Sul telefono apri lo stesso indirizzo (`https://192.168.0.23:5173/quest.html`) �
 
 - `src/test-v33.jsx`: «▶ Test scene» misura anche il catalogo v36c (terza scena, le prime due invariate). Backup `backup/test-v33_pre_prova_quest_2026-12-20.jsx`.
 - Nuovi: `quest.html` (pagina d'ingresso), `glb-anim-xr.html` + `src/glb-anim-xr.js` (scena XR separata).
+
+## Risultati sul Quest (20/12, misure automatiche, VR a 120 Hz richiesti)
+
+| Prova | FPS medi | FPS min | frame time p95 / max | fotogrammi > 20 ms | CPU JS | draw call · triangoli |
+|---|---|---|---|---|---|---|
+| R2 v6 (Sara parla) | 64,4 | 31 | 20,2 / 32,2 ms | 45 | 4,45 ms | 96 · 479k |
+| Gesti B | 72,3 | 24 | 18,0 / 42,1 ms | 67 | 4,51 ms | 92 · 478k |
+| **Gesti v36c** (catalogo v2) | **72,6** | 35 | 17,7 / 28,5 ms | 62 | 4,61 ms | 82 · 472k |
+| **GLB animato, scena separata** (3 ascolti) | **69,8 · 71,2 · 79,5** | 60–63 | 17,2–18,2 / 25–27 ms | 5–11 | 2,5 ms | 50 · 462k |
+
+- ✅ I gesti v36c costano come la regia B (72,6 contro 72,3 nella stessa sessione). R2 v6 e Gesti B sono vicini al 18/12 (66,5 / 74,1): il visore oggi va come allora.
+- ✅ Il GLB animato funziona fuori dalla Sala e regge 70–80 FPS con minimi sopra 60: meno lavoro della CPU (2,5 ms, nessun lettore di scene) e meno draw call. La luce non è V4.1, quindi il confronto con la Sala non è alla pari.
+- Problema trovato dall'utente: nella scena del GLB **mancava l'uscita dalla VR** → aggiunti il pulsante «✕ Esci dalla VR» e il tasto laterale (grip). ❓ Da riprovare sul visore.
+- ❓ Risposte a vista (dita, capelli, voce e bocca, telefono): da riportare nelle tabelle sopra.
