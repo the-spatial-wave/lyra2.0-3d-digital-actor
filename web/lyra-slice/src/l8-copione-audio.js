@@ -88,6 +88,41 @@ export function trattiDiVoce(db, { minPausa = 0.3 } = {}) {
   return { tratti: tr.map(([a, b]) => [r3(a), r3(b)]), rumoreDb: Math.round(rumore), sogliaDb: Math.round(soglia), piccoDb: Math.round(picco) };
 }
 
+// ---------------------------------------------------------------- trascrizione a pezzi (registrazioni lunghe)
+// 28 s = una finestra del modello: con pezzi più lunghi (prova del 20/12, 87 s) la trascrizione saltava tratti di parlato.
+/** Pezzi [inizio, fine] da mandare uno alla volta al servizio di ascolto (che accetta fino a 120 s): ogni taglio cade al
+ *  centro di una pausa misurata, il più tardi possibile entro `max` secondi dall'inizio del pezzo (e non prima di `min`).
+ *  Senza pause utili il taglio è a `max` secondi (una parola può restare spezzata: si segnala). */
+export function pezziPerTrascrizione(tratti, durata, { max = 28, min = 8 } = {}) {
+  const pause = [];
+  for (let i = 1; i < tratti.length; i++) pause.push((tratti[i - 1][1] + tratti[i][0]) / 2);
+  const out = []; let a = 0;
+  while (durata - a > max) {
+    const ok = pause.filter((p) => p > a + min && p <= a + max);
+    const z = ok.length ? ok[ok.length - 1] : a + max;
+    out.push({ inizio: r3(a), fine: r3(z), forzato: !ok.length }); a = z;
+  }
+  out.push({ inizio: r3(a), fine: r3(durata), forzato: false });
+  return out;
+}
+
+// ---------------------------------------------------------------- frasi inventate dalla trascrizione
+// Whisper in italiano, sul finire di un pezzo, a volte aggiunge didascalie dei sottotitoli che nella registrazione non ci sono.
+const INVENTATE = [/^sottotitoli\b.*\b(a cura di \S+|creati da \S+|qtss[.!]?)$/i, /^a cura di qtss[.!]?$/i, /^grazie (a tutti )?per (la visione|l'?attenzione)[.!]?$/i, /^\S*amara\.org\S*$/i];
+/** Toglie dalle parole C1 quelle cadute nel silenzio (centro a più di 0,35 s da ogni tratto di voce) e le didascalie note.
+ *  Restituisce { parole, scartate: [testo…] }. */
+export function pulisciParole(parole, tratti) {
+  const fuori = (p) => { const m = (p.t0 + p.t1) / 2; return !tratti.some(([a, b]) => m >= a - 0.35 && m <= b + 0.35); };
+  const scartate = [], keep = parole.map(() => true);
+  // didascalie: si cerca la frase sulle parole consecutive (fino a 12) che iniziano in quel punto
+  for (let i = 0; i < parole.length; i++) for (let n = Math.min(12, parole.length - i); n >= 1; n--) {   // la frase più lunga che inizia qui
+    const frase = parole.slice(i, i + n).map((p) => p.w).join(' ');
+    if (INVENTATE.some((re) => re.test(frase))) { for (let k = i; k < i + n; k++) keep[k] = false; break; }
+  }
+  parole.forEach((p, i) => { if (keep[i] && fuori(p)) keep[i] = false; if (!keep[i]) scartate.push(p.w); });
+  return { parole: parole.filter((_, i) => keep[i]), scartate };
+}
+
 // ---------------------------------------------------------------- battute dalle pause
 /** parole C1 [{w, t0, t1}] + tratti di voce → battute [{inizio, fine, parole:[{w, t0, t1}]}], pause misurate tra una e l'altra.
  *  Ogni parola va al tratto che contiene il suo centro (o al più vicino); i tratti senza parole (rumori, respiri) non
@@ -102,6 +137,7 @@ export function battuteDallePause(parole, tratti) {
     if (best) best.parole.push(p);
   }
   const B = gruppi.filter((g) => g.parole.length);
+  B.senzaParole = gruppi.filter((g) => !g.parole.length && g.fine - g.inizio >= 0.25).map((g) => [g.inizio, g.fine]);   // voce che la trascrizione ha saltato
   for (const b of B) {
     const P = b.parole.sort((x, y) => x.t0 - y.t0);
     P.forEach((p, i) => { p.t0 = Math.min(Math.max(p.t0, b.inizio), b.fine - 0.04); p.t1 = Math.min(Math.max(p.t1, p.t0 + 0.04), b.fine); if (i) P[i - 1].t1 = Math.min(P[i - 1].t1, p.t0); });

@@ -5,9 +5,9 @@
 // L'audio non si tocca: si decodifica una volta nel browser (stessi campioni per trascrizione, pause, labiale e riproduzione).
 // Logica pura e test: src/l8-copione-audio.js, scripts/test-copione-audio.mjs.
 import { useEffect, useState } from 'react';
-import { inviluppoDb, trattiDiVoce, battuteDallePause, correggiBattuta, timelineImportata, schedaImportata, slugNome, wavPcm16 } from './l8-copione-audio.js';
+import { pulisciParole, pezziPerTrascrizione, inviluppoDb, trattiDiVoce, battuteDallePause, correggiBattuta, timelineImportata, schedaImportata, slugNome, wavPcm16 } from './l8-copione-audio.js';
 
-const SR = 24000, MAX_SEC = 120;
+const SR = 24000, MAX_SEC = 600;   // 10 minuti: la trascrizione va a pezzi di ≤ 28 s tagliati nelle pause
 export const CA = { file: '', tipo: '', dur: 0, pcm: null, pcm16: null, stato: '', err: '', parole: null, mis: null, minPausa: 0.3, battute: null, flag: [], nome: '', aperta: '', busy: false };
 const SPENTO = 'servizio di ascolto spento sul PC (porta 5181): avvialo con docs\\scripts\\L8_avvia_servizi_voce.ps1, poi premi di nuovo «Trascrivi»';
 const sec = (x) => x.toFixed(2).replace('.', ',');
@@ -48,7 +48,7 @@ export function CopioneDaAudio() {
       const ab = await f.arrayBuffer();
       const [x, x16] = await Promise.all([decodifica(ab.slice(0), SR), decodifica(ab.slice(0), 16000)]);
       CA.dur = x.length / SR;
-      if (CA.dur > MAX_SEC + 0.5) throw new Error(`registrazione di ${sec(CA.dur)} s: il massimo è ${MAX_SEC} s`);
+      if (CA.dur > MAX_SEC + 0.5) throw new Error(`registrazione di ${sec(CA.dur)} s: il massimo è ${MAX_SEC / 60} minuti`);
       if (CA.dur < 0.5) throw new Error('registrazione troppo breve');
       Object.assign(CA, { pcm: x, pcm16: x16, stato: 'pronta: premi «Trascrivi e rileva pause»' });
     } catch (e) { CA.err = e.name === 'EncodingError' ? `formato non leggibile da questo browser (${CA.tipo})` : String(e.message || e); CA.stato = ''; }
@@ -60,17 +60,46 @@ export function CopioneDaAudio() {
     CA.busy = true; CA.err = ''; CA.stato = 'trascrivo (servizio di ascolto del PC)…'; up();
     const t0 = performance.now();
     try {
-      const r = await fetch('/stt/transcribe?prompt=1&words=1', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wavPcm16(CA.pcm16, 16000) });
-      const j = await r.json().catch(() => ({}));
-      if (r.status === 502 || r.status === 504) throw new Error(SPENTO);
-      if (!r.ok) throw new Error(j.error || j.message || `servizio di ascolto: errore HTTP ${r.status}`);
-      if (!j.words?.length) throw new Error('nessuna parola riconosciuta');
       const db = inviluppoDb(CA.pcm, SR);
       CA.mis = { db, ...trattiDiVoce(db, { minPausa: CA.minPausa }) };
-      CA.parole = j.words.map((w) => ({ w: w.w, t0: w.t0, t1: w.t1 }));
+      const pezzi = pezziPerTrascrizione(trattiDiVoce(db, { minPausa: 0.3 }).tratti, CA.dur), parole = [];
+      for (const [k, pz] of pezzi.entries()) {
+        if (pezzi.length > 1) { const el = (performance.now() - t0) / 1000, resto = k ? el / pz.inizio * (CA.dur - pz.inizio) : CA.dur * 1.2;
+          CA.stato = `trascrivo la parte ${k + 1} di ${pezzi.length} · mancano circa ${Math.max(1, Math.round(resto / 60))} min`; up(); }
+        const body = wavPcm16(CA.pcm16.subarray(Math.floor(pz.inizio * 16000), Math.ceil(pz.fine * 16000)), 16000);
+        const r = await fetch('/stt/transcribe?prompt=1&words=1', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body });
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 502 || r.status === 504) throw new Error(SPENTO);
+        if (!r.ok) throw new Error(j.error || j.message || `servizio di ascolto: errore HTTP ${r.status}`);
+        for (const w of j.words || []) parole.push({ w: w.w, t0: +(w.t0 + pz.inizio).toFixed(3), t1: +(w.t1 + pz.inizio).toFixed(3) });
+      }
+      const pul = pulisciParole(parole, trattiDiVoce(db, { minPausa: 0.3 }).tratti);
+      if (!pul.parole.length) throw new Error('nessuna parola riconosciuta');
+      CA.parole = pul.parole; CA.pezzi = pezzi; CA.scartate = pul.scartate;
       dividi(); setVer((v) => v + 1);
-      CA.stato = `trascritta in ${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s · ${CA.parole.length} parole · ${CA.battute.length} battute`;
+      CA.stato = `trascritta in ${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s${CA.pezzi.length > 1 ? ` (${CA.pezzi.length} parti tagliate nelle pause)` : ''} · ${CA.parole.length} parole · ${CA.battute.length} battute`
+        + (CA.pezzi.some((p) => p.forzato) ? ' · ⚠ un taglio è caduto senza pausa: controlla le parole vicine' : '')
+        + (CA.scartate?.length ? ` · tolte ${CA.scartate.length} parole che la trascrizione aveva inventato nel silenzio («${CA.scartate.slice(0, 8).join(' ')}${CA.scartate.length > 8 ? '…' : ''}»)` : '')
+        + (CA.battute.senzaParole.length ? ` · ⚠ ${CA.battute.senzaParole.length} ${CA.battute.senzaParole.length === 1 ? 'tratto di voce senza parole riconosciute' : 'tratti di voce senza parole riconosciute'} (segnati in giallo nell'elenco)` : '');
     } catch (e) { CA.err = e instanceof TypeError ? SPENTO : String(e.message || e); CA.stato = ''; }
+    CA.busy = false; up();
+  };
+
+  // ritrascrive solo un tratto di voce rimasto senza parole (con 0,2 s di margine) e lo rimette nell'elenco
+  const tratto = async (a, z) => {
+    if (CA.busy) return; CA.busy = true; CA.err = ''; CA.stato = `trascrivo il tratto ${sec(a)}–${sec(z)} s…`; up();
+    try {
+      const s = Math.max(0, a - 0.2), e = Math.min(CA.dur, z + 0.2);
+      const r = await fetch('/stt/transcribe?prompt=0&words=1', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wavPcm16(CA.pcm16.subarray(Math.floor(s * 16000), Math.ceil(e * 16000)), 16000) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 502 || r.status === 504) throw new Error(SPENTO);
+      if (!r.ok) throw new Error(j.error || `servizio di ascolto: errore HTTP ${r.status}`);
+      const nuove = pulisciParole((j.words || []).map((w) => ({ w: w.w, t0: +(w.t0 + s).toFixed(3), t1: +(w.t1 + s).toFixed(3) })), [[a, z]]).parole;
+      if (!nuove.length) { CA.stato = `nel tratto ${sec(a)}–${sec(z)} s ancora nessuna parola: correggi a mano dopo l'apertura, oppure è un rumore`; }
+      else { const prima = CA.battute.map((b) => ({ inizio: b.inizio, testo: b.testo, parole: b.parole })); CA.parole = [...CA.parole, ...nuove].sort((x, y) => x.t0 - y.t0); dividi();
+        for (const b of CA.battute) { const p = prima.find((x) => Math.abs(x.inizio - b.inizio) < 1e-3); if (p && p.testo !== b.testo) { b.testo = p.testo; b.parole = p.parole; } }   // le correzioni già fatte restano
+        setVer((v) => v + 1); CA.stato = `tratto ${sec(a)}–${sec(z)} s: «${nuove.map((w) => w.w).join(' ')}»`; }
+    } catch (e) { CA.err = e instanceof TypeError ? SPENTO : String(e.message || e); }
     CA.busy = false; up();
   };
 
@@ -105,7 +134,7 @@ export function CopioneDaAudio() {
   return <div className="st-copione-audio">
     <b>🎙 Da una registrazione</b>
     <div className="btns">
-      <label className="st-file" title={`WAV, MP3, M4A, FLAC, Opus, WebM… (quello che questo browser sa leggere) · massimo ${MAX_SEC} s`}>
+      <label className="st-file" title={`WAV, MP3, M4A, FLAC, Opus, WebM… (quello che questo browser sa leggere) · massimo ${MAX_SEC / 60} minuti`}>
         📂 Carica audio<input type="file" accept={ESTENSIONI} style={{ display: 'none' }} onChange={(e) => { carica(e.target.files?.[0]); e.target.value = ''; }} /></label>
       <button onClick={trascrivi} disabled={!CA.pcm16 || CA.busy} title="trascrizione locale (servizio di ascolto 5181) con i tempi delle parole; le pause si misurano sul volume della registrazione">Trascrivi e rileva pause</button>
       <label className="hint" title="silenzio minimo che separa due battute">pausa minima <select value={CA.minPausa} onChange={(e) => { CA.minPausa = +e.target.value; if (CA.parole) { CA.mis = { ...CA.mis, ...trattiDiVoce(CA.mis.db, { minPausa: CA.minPausa }) }; dividi(); setVer((v) => v + 1); } up(); }}>
@@ -115,6 +144,7 @@ export function CopioneDaAudio() {
     {B && <div className="st-ca-battute" key={ver}>
       {B[0].inizio > 0.05 && <div className="st-ca-pausa">inizio · silenzio {sec(B[0].inizio)} s</div>}
       {B.map((b, i) => <div key={i}>
+        {(B.senzaParole || []).filter(([a]) => a < b.inizio && (i === 0 || a > B[i - 1].fine)).map(([a, z]) => <div key={a} className="st-ca-pausa" style={{ color: '#f96' }}>⚠ voce senza parole {sec(a)}–{sec(z)} s <button className="st-ghost" onClick={() => suona(a, z)} title="ascolta il tratto">▶</button> <button className="st-ghost" onClick={() => tratto(a, z)} disabled={CA.busy}>Trascrivi questo tratto</button></div>)}
         <div className="st-ca-batt">
           <div className="st-ca-head">Battuta {i + 1} · {sec(b.inizio)}–{sec(b.fine)} s <button className="st-ghost" onClick={() => suona(b.inizio, b.fine + 0.05)} title="ascolta questa battuta dalla registrazione">▶</button></div>
           <input defaultValue={b.testo} onChange={(e) => correggi(i, e.target.value)} onKeyDown={(e) => e.stopPropagation()} style={{ width: '100%', boxSizing: 'border-box' }} />
@@ -123,6 +153,7 @@ export function CopioneDaAudio() {
         </div>
         {i + 1 < B.length && <div className="st-ca-pausa">Pausa {sec(b.pausa_dopo)} s</div>}
       </div>)}
+      {(B.senzaParole || []).filter(([a]) => a > B[B.length - 1].fine).map(([a, z]) => <div key={a} className="st-ca-pausa" style={{ color: '#f96' }}>⚠ voce senza parole {sec(a)}–{sec(z)} s <button className="st-ghost" onClick={() => suona(a, z)} title="ascolta il tratto">▶</button> <button className="st-ghost" onClick={() => tratto(a, z)} disabled={CA.busy}>Trascrivi questo tratto</button></div>)}
       <div className="btns" style={{ marginTop: 6 }}>
         <button onClick={() => suona(0)} title="ascolta tutta la registrazione">▶ Tutta</button><button onClick={ferma}>■</button>
         <input value={CA.nome} onChange={(e) => { CA.nome = slugNome(e.target.value) ; up(); }} onKeyDown={(e) => e.stopPropagation()} title="nome della scheda: audio_<nome>_v<N> (mai sovrascritto)" style={{ width: 130 }} />

@@ -64,11 +64,11 @@ export function compilaESalva(scheda, { salva = false, chiavi, firma, base } = {
 }
 
 // 20/12 — Copione da una registrazione: «Apri in Produzione» del riquadro + Nuovo copione (solo server del PC).
-//   POST /__copione-audio?base=<slug>  corpo audio/wav (RIFF PCM 16 bit mono, ≤ 12 MB) → { nome } = audio_<slug>_v<N>, primo
+//   POST /__copione-audio?base=<slug>  corpo audio/wav (RIFF PCM 16 bit mono, ≤ 32 MB) → { nome } = audio_<slug>_v<N>, primo
 //                                      N libero tra registrazioni e schede, MAI sovrascritto: scrive public/l7a/importati/<nome>.wav
 //   POST /__copione-audio/scheda {nome, timeline, scheda} → <nome>.timeline.json accanto al WAV + public/scene/schede/<nome>.scheda.json
 // La registrazione dell'utente e il suo testo restano sul PC: public/l7a/importati/ e i file audio_* sono esclusi da Git.
-const MAX_WAV = 12 * 1024 * 1024;
+const MAX_WAV = 32 * 1024 * 1024;   // 10 minuti a 24 kHz mono = 28,8 MB
 function nomeLibero(base) {
   const b = 'audio_' + (safe(base).toLowerCase().replace(/^audio_/, '').slice(0, 40) || 'registrazione');
   let n = 1; while (fs.existsSync(path.join(DIRS.importati, `${b}_v${n}.wav`)) || fs.existsSync(path.join(DIRS.schede, `${b}_v${n}.scheda.json`))) n++;
@@ -79,7 +79,7 @@ function copioneAudio(req, res, send) {
   const chunks = []; let size = 0, troppo = false;
   req.on('data', (c) => { size += c.length; if (size > MAX_WAV) { troppo = true; req.destroy(); } else chunks.push(c); });
   req.on('end', () => {
-    if (troppo) return send({ errore: 'registrazione troppo grande (massimo 12 MB di WAV)' }, 413);
+    if (troppo) return send({ errore: 'registrazione troppo grande (massimo 32 MB di WAV, 10 minuti)' }, 413);
     const body = Buffer.concat(chunks);
     try {
       if (u.pathname === '/' || u.pathname === '') {

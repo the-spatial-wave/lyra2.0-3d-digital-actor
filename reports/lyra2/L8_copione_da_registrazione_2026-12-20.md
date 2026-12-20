@@ -52,3 +52,16 @@ La registrazione caricata è la voce dell'utente: `public/l7a/importati/`, `publ
 ## File
 
 `src/l8-copione-audio.js` (logica pura), `src/l8-copione-audio-panel.jsx` (riquadro), `scripts/test-copione-audio.mjs`, `scheda-save.js` (`POST /__copione-audio`, `/__copione-audio/scheda`), `src/l8-scheda.js` (voce `importati:`), `src/l8-scheda-panel.jsx` (apertura della scheda nuova), `src/l8-studio.jsx` (riga «Registrazione» nella timeline), `docs/scripts/L7C1_stt_server.py` (`words=1`), `test-v33.html` (stili).
+
+## Aggiornamento (20/12, dopo la prova dell'utente con un MP3 di 142 s)
+
+Il limite di 120 s fermava la registrazione dell'utente («setti 6 deploy_1 parte.mp3», 142,34 s).
+- **Limite portato a 10 minuti.** La trascrizione va **a pezzi di massimo 28 s** (una finestra del modello), tagliati al centro di una pausa misurata; i tempi delle parole vengono rimessi sulla registrazione intera. Il server accetta WAV fino a 32 MB (10 minuti a 24 kHz mono).
+- **Perché 28 s e non 90 s**: con pezzi da 87 s (prima prova, 162 s di audio) la trascrizione ha saltato tutto il parlato dopo 147 s (43 battute su 48). Con pezzi da 28 s è arrivata alla fine: 46 battute + 2 tratti segnalati.
+- **Tratti di voce senza parole**: ora segnalati in giallo nell'elenco («⚠ voce senza parole 41,02–43,13 s») con ▶ per ascoltarli e **«Trascrivi questo tratto»** (ritrascrive solo quel tratto e lo rimette nell'elenco, le correzioni già fatte restano). ✅ Provato: battuta svuotata a 13,44–15,40 s → avviso → ritrascritta «qui preparo ogni scena con calma», avviso sparito.
+- **Frasi inventate**: Whisper in italiano a fine pezzo ha aggiunto «Sottotitoli e revisione a cura di QTSS.», che nell'audio non c'è. Ora si tolgono le didascalie note e le parole che cadono nel silenzio (centro a più di 0,35 s dalla voce); lo stato dice quante e quali.
+- **Tempo**: su questo PC, con la Sala aperta, la trascrizione con i tempi delle parole richiede circa **1,2–1,4 volte la durata dell'audio** (162 s → 225 s; 61 s → 82 s). Durante la trascrizione lo stato dice la parte e i minuti che mancano.
+- **Servizi**: se il servizio di ascolto è spento il riquadro lo dice e indica `docs\scripts\L8_avvia_servizi_voce.ps1`, che avvia Sara (5180) e ascolto (5181) in due finestre.
+- Test: copione 50/50.
+
+❓ La prova lunga usa le stesse tre frasi ripetute: è il caso peggiore per i salti di Whisper, ma resta una voce sintetica. La registrazione di 142 s dell'utente: da riprovare.

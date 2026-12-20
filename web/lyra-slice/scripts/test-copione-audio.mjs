@@ -3,7 +3,7 @@
 // Con i tre file: confronta la timeline importata con la verità della registrazione di prova (fonemi di Sara) e stampa
 // la precisione di attacco delle parole, delle pause e delle chiusure labiali (P/B/M).
 import fs from 'node:fs';
-import { g2pIt, inviluppoDb, trattiDiVoce, battuteDallePause, correggiBattuta, timelineImportata, schedaImportata, wavPcm16 } from '../src/l8-copione-audio.js';
+import { pulisciParole, pezziPerTrascrizione, g2pIt, inviluppoDb, trattiDiVoce, battuteDallePause, correggiBattuta, timelineImportata, schedaImportata, wavPcm16 } from '../src/l8-copione-audio.js';
 import { paroleDellaVoce, compila } from '../src/l8-scheda.js';
 
 let ok = 0, ko = 0;
@@ -32,7 +32,26 @@ t('tre battute', B.length === 3, B.map((b) => b.testo).join(' | '));
 t('pausa 1 ≈ 0,62 s', Math.abs(B[0].pausa_dopo - 0.62) <= 0.04, B[0].pausa_dopo);
 t('pausa 2 ≈ 1,18 s', Math.abs(B[1].pausa_dopo - 1.18) <= 0.04, B[1].pausa_dopo);
 t('prima parola agganciata all\'inizio della voce', B[0].parole[0].t0 === B[0].inizio);
+t('voce senza parole segnalata', battuteDallePause(parole, [...mis.tratti, [9.2, 9.5]]).senzaParole.length === 1);
 t('nessuna parola nella pausa', B.every((b) => b.parole.every((p) => p.t0 >= b.inizio && p.t1 <= b.fine)));
+
+// pezzi per registrazioni lunghe: tagli al centro delle pause, ogni pezzo ≤ 90 s
+const lunghi = []; for (let s = 0.5; s < 300; s += 7) lunghi.push([s, s + 5.6]);   // battute di 5,6 s con pause di 1,4 s per 300 s
+const pz = pezziPerTrascrizione(lunghi, 302, { max: 90, min: 20 });
+t('pezzi ≤ 90 s', pz.every((p) => p.fine - p.inizio <= 90.001), JSON.stringify(pz));
+t('pezzi predefiniti ≤ 28 s', pezziPerTrascrizione(lunghi, 302).every((p) => p.fine - p.inizio <= 28.001));
+t('pezzi contigui fino alla fine', pz[0].inizio === 0 && pz.every((p, i) => !i || p.inizio === pz[i - 1].fine) && pz[pz.length - 1].fine === 302);
+t('tagli dentro le pause', pz.slice(0, -1).every((p) => !lunghi.some(([a, b]) => p.fine > a && p.fine < b)) && pz.every((p) => !p.forzato));
+t('registrazione corta: un pezzo solo', pezziPerTrascrizione(lunghi.slice(0, 3), 25).length === 1);
+const fz = pezziPerTrascrizione([[0, 200]], 200, { max: 90 });
+t('nessuna pausa: taglio forzato segnalato', fz[0].forzato && fz[0].fine === 90);
+
+// frasi inventate e parole nel silenzio
+const inv = [...parole.slice(0, 4), ...'Sottotitoli e revisione a cura di QTSS.'.split(' ').map((w, k) => ({ w, t0: 2.0 + k * 0.1, t1: 2.1 + k * 0.1 })), { w: 'ciao', t0: 6.1, t1: 6.3 }];
+const pul = pulisciParole(inv, mis.tratti);
+t('didascalia inventata tolta', pul.parole.length === 4 && pul.scartate.includes('QTSS.'), JSON.stringify(pul));
+t('parola nel silenzio tolta', pul.scartate.includes('ciao'));
+t('parole vere intatte', pulisciParole(parole, mis.tratti).parole.length === parole.length);
 
 // correzioni
 const c1 = correggiBattuta(B[0], 'Benvenuti nel mio studio!');
