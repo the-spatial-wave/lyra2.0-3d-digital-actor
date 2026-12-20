@@ -7,7 +7,7 @@
 // ricompila e riapre subito la prova (_scheda_prova). La voce non cambia: testo e pause restano quelli della scheda.
 // Il sorgente public/scene/schede/<id>.scheda.json non viene mai scritto dal pannello.
 import { useEffect, useRef, useState } from 'react';
-import { paroleDellaVoce, norm } from './l8-scheda.js';
+import { paroleDellaVoce, norm, voceTimelineUrl, voceDir } from './l8-scheda.js';
 import { SCENE, seek as sceneSeek } from './l8-scene-player.js';
 import { VOLTO } from './l8-studio.jsx';
 // 19/12 sera: le chiavi del volto viaggiano con la scheda. Si mandano quelle della scena aperta (anche non salvate) se è della
@@ -67,10 +67,16 @@ export function SchedaP1({ onOpen }) {
     };
     window.addEventListener('lyra-gesto', h); return () => window.removeEventListener('lyra-gesto', h);
   });
+  useEffect(() => {   // 20/12: «Apri in Produzione» del copione da registrazione → scheda nuova nell'elenco, caricata e compilata in prova
+    const h = async (e) => { const id = e.detail?.id; if (!id) return; await elenco(); origine.current = { id };
+      const s = await (await fetch('/__scheda?id=' + encodeURIComponent(id))).json(); await carica(s); await invia(false, s, []);
+      setMsg((m) => `${m} · registrazione «${id}»: aggancia i gesti alle parole qui sotto, poi 💾`); };
+    window.addEventListener('lyra-apri-scheda', h); return () => window.removeEventListener('lyra-apri-scheda', h);
+  });
   const carica = async (s) => {
     setSch(s); setRes(null); setMsg(''); setMod_(0);
-    try { const tl = await (await fetch(`/l7a/scene/${s.voce.clip.slice(6)}.timeline.json?t=${Date.now()}`)).json(); setParole(paroleDellaVoce(tl)); }
-    catch { setParole([]); setMsg(`voce non ancora generata → tools/venv_tts/Scripts/python.exe -I docs/scripts/L8_SP_sara_scheda.py web/lyra-slice/public/scene/schede/${s.id}.scheda.json`); }
+    try { const tl = await (await fetch(`${voceTimelineUrl(s.voce.clip)}?t=${Date.now()}`)).json(); setParole(paroleDellaVoce(tl)); }
+    catch { setParole([]); if (voceDir(s.voce.clip) === 'importati') setMsg('registrazione non trovata: ricaricala da «+ Nuovo copione»'); else setMsg(`voce non ancora generata → tools/venv_tts/Scripts/python.exe -I docs/scripts/L8_SP_sara_scheda.py web/lyra-slice/public/scene/schede/${s.id}.scheda.json`); }
   };
   const apriScheda = async (id) => { if (id) { origine.current = { id }; carica(await (await fetch('/__scheda?id=' + encodeURIComponent(id))).json()); } };
   const apriRipresa = async (n) => {

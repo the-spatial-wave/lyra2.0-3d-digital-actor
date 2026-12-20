@@ -25,7 +25,8 @@ import { EXPRESSIONS } from './App.jsx';
 import { LIFE_MODES, LIFE_ORDER, createExpressions, writeFace, buildLife, evalLife, createLife, createLifeRig } from './speech-life.js';
 import { createP01Face, asymSmile, SMILES } from './l8-p01-face.js';
 import { SCENE, FORMATI, camU, setCamU, orbita, initScenePlayer, sceneTick, sceneUndo, openScene, closeScene, seek as sceneSeek, play as scenePlay, pause as scenePause, toggle as sceneToggle, restart as sceneRestart, swapAB as sceneAB, reloadScene as sceneReload } from './l8-scene-player.js';   // L8 SCENA 01
-import { SchedaP1 } from './l8-scheda-panel.jsx';   // L8 scheda di produzione P1 (18/12): solo server del PC
+import { SchedaP1 } from './l8-scheda-panel.jsx';
+import { CopioneDaAudio } from './l8-copione-audio-panel.jsx';   // L8 20/12: copione da una registrazione (solo PC)   // L8 scheda di produzione P1 (18/12): solo server del PC
 import { Transport, MonitorHud, SceneTimeline, VoltoEditor, voltoWrite, VOLTO } from './l8-studio.jsx';   // L8 19/12: «Sala di ripresa» (comandi unici, monitor, timeline)
 import { REC, exportVideo, recSpeak, recSilence } from './l8-video-export.js';
 import { GLBX, exportGLB } from './l8-glb-export.js';   // L8 20/12: GLB animato e parlato della ripresa (solo PC)   // L8 12/12: esportazione video della scena (solo PC)
@@ -1186,6 +1187,7 @@ function MicPanel({ btn }) {
 // 20/12 (3): «+ Nuovo copione» in cima a Produzione. Riusa SOLO funzioni esistenti: la dettatura (C1: micDown/micUp, servizio 5181)
 // aggiunge la frase riconosciuta come nuova riga; «Ascolta con Sara» (C0: speakLive, servizio 5180) fa dire la riga del cursore.
 // Il testo resta nel browser del PC (localStorage). Voce e scheda da qui: prossima fase (oggi scheda a mano + L8_SP_sara_scheda.py).
+// 20/12: sotto, «Da una registrazione» (l8-copione-audio-panel.jsx): audio caricato → battute dalle pause → scheda in Produzione.
 const COPIONE = { open: false, testo: (() => { try { return localStorage.getItem('lyra_copione') || ''; } catch { return ''; } })(), msg: '' };
 const salvaCopione = () => { try { localStorage.setItem('lyra_copione', COPIONE.testo); } catch { /* browser senza memoria */ } };
 function NuovoCopione() {
@@ -1221,6 +1223,7 @@ function NuovoCopione() {
       </div>
       <div className="hint">Dettatura: <b>{mic}</b>{MIC.err ? ` · ${MIC.err}` : ''} · Sara: <b>{lv}</b>{LIVE.err ? ` · ${LIVE.err}` : ''}{COPIONE.msg ? ` · ${COPIONE.msg}` : ''}</div>
       <div className="hint">Serve il servizio di Sara (5180) e quello di ascolto (5181) accesi sul PC. Il copione resta in questo browser. Voce di Sara e scheda dal copione: prossima fase (oggi: scheda in public/scene/schede/ e docs/scripts/L8_SP_sara_scheda.py).</div>
+      <CopioneDaAudio />
     </div>}
   </div>;
 }

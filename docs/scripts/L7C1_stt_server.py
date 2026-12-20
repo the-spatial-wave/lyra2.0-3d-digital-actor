@@ -13,6 +13,8 @@ Sicurezza e privacy:
 Rotte:
   GET  /stt/health                    stato, modello, tempi di caricamento, memoria del processo
   POST /stt/transcribe[?prompt=0|1]   corpo audio/wav (PCM 16 bit) → {text, speech, sec, audioSec, ...}
+       [&words=1]                     (20/12, copione da audio caricato) + parole con inizio/fine in secondi e segmenti;
+                                      file fino a MAX_FILE_SEC. Senza words=1 tutto resta come prima (microfono, 30 s).
 
 Nota di compatibilità (verificata il 03/12): faster-whisper 1.2.1 non funziona con `av` 19 installato come dipendenza
 (`av.open(... metadata_errors=...)` non esiste più). Il servizio non usa `av`: decodifica il WAV con la libreria
@@ -25,6 +27,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MAX_SEC = 30
+MAX_FILE_SEC = 120                 # audio caricato nel copione (words=1): WAV 16 kHz mono ≈ 3,8 MB
 MAX_BYTES = 4 * 1024 * 1024
 PROMPT = 'Lyra, WebXR, Quest, Blender, realtà estesa, XR Reset.'   # vocabolario del progetto (solo suggerimento)
 
@@ -85,25 +88,29 @@ def load(name):
     log(f'modello {name} caricato in {STATE["loadSec"]} s, riscaldamento {STATE["warmSec"]} s, memoria {mem_mb()}')
 
 
-def transcribe(data, prompt):
+def transcribe(data, prompt, words=False):
     t0 = time.perf_counter()
     y = load_wav16k(data)
     dur = len(y) / 16000
     if dur < 0.2:
         raise ValueError('registrazione troppo breve')
-    if dur > MAX_SEC + 1:
-        raise ValueError(f'registrazione troppo lunga (massimo {MAX_SEC} s)')
+    lim = MAX_FILE_SEC if words else MAX_SEC
+    if dur > lim + 1:
+        raise ValueError(f'registrazione troppo lunga (massimo {lim} s)')
     peak = float(np.abs(y).max()) if len(y) else 0.0
     rms = float(np.sqrt(np.mean(y ** 2))) if len(y) else 0.0
     segs, info = M.transcribe(y, language='it', beam_size=1, vad_filter=True, condition_on_previous_text=False,
-                              initial_prompt=PROMPT if prompt else None)
+                              initial_prompt=PROMPT if prompt else None, word_timestamps=words)
     segs = list(segs)
     text = ' '.join(s.text.strip() for s in segs).strip()
     speech = bool(segs) and bool(text)
     return {'text': text, 'speech': speech, 'sec': round(time.perf_counter() - t0, 3), 'audioSec': round(dur, 2),
             'voicedSec': round(getattr(info, 'duration_after_vad', dur) or 0, 2), 'peak': round(peak, 3), 'rms': round(rms, 4),
             'segments': len(segs), 'noSpeechProb': round(max((s.no_speech_prob for s in segs), default=1.0), 3),
-            'model': STATE['model'], 'prompt': bool(prompt)}
+            'model': STATE['model'], 'prompt': bool(prompt),
+            **({'words': [{'w': w.word.strip(), 't0': round(w.start, 3), 't1': round(w.end, 3), 'p': round(w.probability, 3)}
+                          for s in segs for w in (s.words or []) if w.word.strip()],
+                'segs': [{'t0': round(s.start, 3), 't1': round(s.end, 3), 'text': s.text.strip()} for s in segs]} if words else {})}
 
 
 class H(BaseHTTPRequestHandler):
@@ -139,7 +146,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(409, {'error': 'busy', 'message': 'trascrizione già in corso'})
         try:
             STATE['busy'] = True
-            r = transcribe(data, prompt='prompt=0' not in q)
+            r = transcribe(data, prompt='prompt=0' not in q, words='words=1' in q)
             STATE['served'] += 1
             log(f'{r["audioSec"]} s di audio → {r["sec"]} s, voce={r["speech"]}, {len(r["text"])} caratteri')   # il testo non si registra
             return self.send(200, r)

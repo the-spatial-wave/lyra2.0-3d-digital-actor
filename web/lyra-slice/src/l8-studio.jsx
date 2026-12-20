@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SCENE, FORMATI, camU, camUBase, setCamU, resetCamU, ZOOM_MIN, ZOOM_MAX, EL_MIN, EL_MAX, pause as scenePause, seek as sceneSeek, reloadScene as sceneReload } from './l8-scene-player.js';
 import { REC } from './l8-video-export.js';
+import { voceTimelineUrl } from './l8-scheda.js';
 import { ED, GROUPS } from './l8-expr-editor.js';
 import { CONTROLLI, DEF, applica, descrivi, fine as fineChiave, intervalliVoce, pesiDaControlli, scartiAt } from './l8-volto-chiavi.js';
 
@@ -70,11 +71,11 @@ export function sala(scheda, sel) {
 /** Timeline della scena aperta (sola lettura, clic = vai a quel punto). */
 export function SceneTimeline({ pronta, modifica = false }) {
   tick(100);
-  const d = SCENE.on ? SCENE.data : null, clip = d?.tracce?.parlato?.find((p) => String(p.clip || '').startsWith('scene:'))?.clip;
+  const d = SCENE.on ? SCENE.data : null, clip = d?.tracce?.parlato?.find((p) => /^(scene|importati):/.test(String(p.clip || '')))?.clip;
   const [voce, setVoce] = useState({ clip: null, parole: [], testi: [], fine: 0 });
   useEffect(() => {
     if (!clip || voce.clip === clip) return;
-    fetch(`/l7a/scene/${clip.slice(6)}.timeline.json`).then((r) => r.json()).then((tl) => {
+    fetch(voceTimelineUrl(clip)).then((r) => r.json()).then((tl) => {
       const ph = (tl.phonemes || []).filter((p) => p.ph), fine = ph.length ? Math.max(...ph.map((p) => p.t + p.d)) : (tl.words?.at(-1)?.t || 0) + 0.4;
       setVoce({ clip, parole: (tl.words || []).map((w) => w.t), testi: (tl.words || []).map((w) => w.w), fine });
     }).catch(() => setVoce({ clip, parole: [], testi: [], fine: 0 }));
@@ -84,7 +85,7 @@ export function SceneTimeline({ pronta, modifica = false }) {
 
   const D = SCENE.dur || 1, X = (t) => `${Math.min(100, Math.max(0, (t / D) * 100))}%`, W = (a, b) => `${Math.max(0.4, ((b - a) / D) * 100)}%`;
   const tr = d.tracce || {};
-  const voci = (tr.parlato || []).map((p) => ({ t: p.t, fine: p.t + (voce.clip === p.clip ? voce.fine : 0), parole: voce.clip === p.clip ? voce.parole.map((w) => p.t + w) : [],
+  const voci = (tr.parlato || []).map((p) => ({ t: p.t, clip: p.clip, fine: p.t + (voce.clip === p.clip ? voce.fine : 0), parole: voce.clip === p.clip ? voce.parole.map((w) => p.t + w) : [],
     testi: voce.clip === p.clip ? voce.testi : [] }));
   const corpo = [], cp = tr.corpo || [];
   cp.forEach((a, i) => {
@@ -116,7 +117,7 @@ export function SceneTimeline({ pronta, modifica = false }) {
   return <section className="card st-tl">
     <div className="st-tl-head"><h2>Timeline della scena <small className="st-scn" title="file della scena aperta">{SCENE.name}</small></h2><span>{num(D)} s · {[voci.length && 'voce', corpo.length && 'corpo', volto.length && 'volto'].filter(Boolean).join(', ') || 'senza voce né gesti'}</span></div>
     <div className="st-tl-row st-tl-ruler"><span className="st-tl-name" /><div className="st-tl-track">{segni.map((s) => <span key={s} style={{ left: X(s) }}>{tc(s).slice(0, 5)}</span>)}</div></div>
-    {voci.length > 0 && riga('Voce Sara', 'v', voci.map((v, i) => <span key={i} className="st-blk v" style={{ left: X(v.t), width: v.fine > v.t ? W(v.t, v.fine) : '0.6%' }}>
+    {voci.length > 0 && riga(voci.some((v) => String(v.clip || '').startsWith('importati:')) ? 'Registrazione' : 'Voce Sara', 'v', voci.map((v, i) => <span key={i} className="st-blk v" style={{ left: X(v.t), width: v.fine > v.t ? W(v.t, v.fine) : '0.6%' }}>
       {v.parole.map((w, j) => <i key={j} style={{ left: `${((w - v.t) / Math.max(0.01, v.fine - v.t)) * 100}%` }} />)}</span>))}
     {riga('Corpo', 'c', corpo.map((b, i) => <span key={i} className={'st-blk c' + (VOLTO.gesto === b.t ? ' on' : '')} style={{ left: X(b.t), width: W(b.t, b.fine) }} title={`${b.nome} · ${num(b.t, 2)}–${num(b.fine, 2)} s · clic = Lyra con la mano in posa e i comandi del gesto in Produzione`}
       onClick={(e) => { e.stopPropagation(); scenePause(); sceneSeek(b.arrivo); VOLTO.gesto = b.t; window.dispatchEvent(new CustomEvent('lyra-gesto', { detail: { t: b.t, gesto: b.gesto } })); sala('prod', '.st-batt.on'); }}>{b.nome}</span>))}
@@ -138,8 +139,8 @@ function ivSync() {
   const d = SCENE.data; if (!d || VOLTO.ivDi === d) return;
   VOLTO.ivDi = d; VOLTO.iv = [];
   for (const a of d.tracce?.parlato || []) {
-    const c = String(a.clip || ''); if (!c.startsWith('scene:')) continue;
-    fetch(`/l7a/scene/${c.slice(6)}.timeline.json`).then((r) => r.json()).then((tl) => { if (VOLTO.ivDi === d) VOLTO.iv = [...VOLTO.iv, ...intervalliVoce(tl, a.t)].sort((x, y) => x[0] - y[0]); }).catch(() => {});
+    const c = String(a.clip || ''); if (!/^(scene|importati):/.test(c)) continue;
+    fetch(voceTimelineUrl(c)).then((r) => r.json()).then((tl) => { if (VOLTO.ivDi === d) VOLTO.iv = [...VOLTO.iv, ...intervalliVoce(tl, a.t)].sort((x, y) => x[0] - y[0]); }).catch(() => {});
   }
 }
 /** Chiamata dalla pagina a ogni fotogramma, dopo tutti gli strati del volto (pf.write): aggiunge gli scarti delle chiavi. */

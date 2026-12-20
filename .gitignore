@@ -54,3 +54,8 @@ reports/lyra2/screens/
 
 # scheda di produzione: file di prova riscritto a ogni modifica nel pannello (resta solo sul PC)
 web/lyra-slice/public/scene/*_scheda_prova.json
+
+# 20/12: copione da una registrazione — la voce caricata e il suo testo restano solo sul PC (repository pubblico)
+web/lyra-slice/public/l7a/importati/
+web/lyra-slice/public/scene/schede/audio_*
+web/lyra-slice/public/scene/audio_*

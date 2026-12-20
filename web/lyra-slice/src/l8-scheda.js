@@ -6,6 +6,11 @@
 
 const r2 = (x) => Math.round(x * 100) / 100;      // ancore al centesimo (come i file di scena scritti a mano)
 const r3 = (x) => Math.round(x * 1000) / 1000;
+/** Timeline della voce di una scheda: 'scene:<nome>' = voce di Sara (public/l7a/scene), 'importati:<nome>' = registrazione
+ *  caricata nel copione (public/l7a/importati, fuori dal repository pubblico). */
+export const voceDir = (clip) => (String(clip || '').startsWith('importati:') ? 'importati' : 'scene');
+export const voceNome = (clip) => String(clip || '').replace(/^(scene|importati):/, '');
+export const voceTimelineUrl = (clip) => `/l7a/${voceDir(clip)}/${voceNome(clip)}.timeline.json`;
 export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}']/gu, '');
 
 /** Parole della voce con attacco e fine (secondi AUDIO) e battuta di appartenenza (0-based). */
@@ -34,8 +39,9 @@ export function compila(scheda, tl, moduli) {
   const S = (x) => T0 + x;   // audio → scena
   // la voce corrisponde alla scheda? (stesse battute, stesso testo: altrimenti va rigenerata)
   const tb = tl.battute || [];
-  if (tb.length !== scheda.battute.length) avvisi.push(`⚠ la voce ha ${tb.length} battute, la scheda ${scheda.battute.length}: rigenera la voce di Sara`);
-  else scheda.battute.forEach((b, i) => { if (norm(b.testo.replace(/\s+/g, '')) !== norm(tb[i].testo.replace(/\s+/g, ''))) avvisi.push(`⚠ battuta ${i + 1}: il testo della scheda è diverso da quello della voce («${tb[i].testo}»): rigenera la voce`); });
+  const imp = tl.sorgente === 'importata', rig = imp ? 'ricarica la registrazione da «+ Nuovo copione»' : 'rigenera la voce di Sara';
+  if (tb.length !== scheda.battute.length) avvisi.push(`⚠ la voce ha ${tb.length} battute, la scheda ${scheda.battute.length}: ${rig}`);
+  else scheda.battute.forEach((b, i) => { if (norm(b.testo.replace(/\s+/g, '')) !== norm(tb[i].testo.replace(/\s+/g, ''))) avvisi.push(`⚠ battuta ${i + 1}: il testo della scheda è diverso da quello della voce («${tb[i].testo}»): ${rig}`); });
 
   const tracce = { parlato: [], camera: [], corpo: [], espressioni: [], testa: [], occhi: [] };
   const voceFine = S(parole[parole.length - 1].t1), primaParola = r2(S(parole[0].t0));
@@ -48,7 +54,7 @@ export function compila(scheda, tl, moduli) {
   const strip = (o) => { const { rif, dt, battuta, parola, occorrenza, ...rest } = o; return rest; };
 
   // parlato
-  tracce.parlato.push({ t: T0, clip: scheda.voce.clip, nota: `voce di Sara della scheda «${scheda.id}» (Kokoro if_sara, tempi del motore + correzioni misurate)` });
+  tracce.parlato.push({ t: T0, clip: scheda.voce.clip, nota: imp ? `registrazione caricata della scheda «${scheda.id}» (pause registrate, parole dalla trascrizione C1, fonemi stimati)` : `voce di Sara della scheda «${scheda.id}» (Kokoro if_sara, tempi del motore + correzioni misurate)` });
 
   // apertura (sguardo in camera con saccade, testa che segue) e posa di partenza
   const apr = moduli.apertura, rifA = { inizio: 0, prima_parola: primaParola };
