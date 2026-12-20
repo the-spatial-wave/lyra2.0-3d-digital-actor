@@ -30,7 +30,7 @@ export const SCENE = { name: '', data: null, t: 0, playing: false, on: false, du
 // formato (localStorage del PC) e vale anche per l'export.
 const ZK = 'lyra_camu_v2';
 let CAMU = (() => { try { return JSON.parse(localStorage.getItem(ZK)) || {}; } catch { return {}; } })();
-export const ZOOM_MIN = 0.3, ZOOM_MAX = 4, EL_MIN = -30, EL_MAX = 70;
+export const ZOOM_MIN = 0.2, ZOOM_MAX = 4, EL_MIN = -30, EL_MAX = 70;
 const U0 = { z: 1, az: 0, el: 0 };
 export function camU(fmt = SCENE.formato, nome = SCENE.name) { return { ...U0, ...(CAMU[nome]?.[fmt] || {}) }; }
 export const camUBase = (u = camU()) => u.z === 1 && u.az === 0 && u.el === 0;
@@ -113,7 +113,7 @@ function span(track, t) {   // [azione precedente, azione corrente] all'istante 
   return [track[i - 1] || null, track[i]];
 }
 const lerp = (a, b, k) => a + (b - a) * k;
-const _up = new THREE.Vector3(), _off = new THREE.Vector3(), _hp = new THREE.Vector3(), _sph = new THREE.Spherical();
+const _cf = new THREE.Vector3(), _up = new THREE.Vector3(), _off = new THREE.Vector3(), _hp = new THREE.Vector3(), _sph = new THREE.Spherical();
 const CAM0 = { az: 0, dist: 2.6, h: 0.95, look: 0.9, fov: 40, x: 0 };
 function camAt(t) {   // ogni azione cambia solo i parametri che scrive; gli altri restano quelli dell'azione precedente
   const tr = SCENE.data.tracce.camera; if (!tr?.length) return null;
@@ -282,9 +282,18 @@ export function sceneTick(dt, xr) {
         _sph.setFromVector3(_off); _sph.theta += THREE.MathUtils.degToRad(u.az);
         _sph.phi = THREE.MathUtils.clamp(_sph.phi - THREE.MathUtils.degToRad(u.el), 0.35, 2.1);
         const hb = T.bone?.('head'); if (hb) hb.getWorldPosition(_hp).add(_up.set(0, 0.06, 0)); else _hp.copy(tg0);   // all'altezza degli occhi
-        const metti = (D) => { _sph.radius = D; _tg.lerpVectors(tg0, _hp, THREE.MathUtils.clamp(1 - D / D0, 0, 1));   // avvicinandosi punta al viso
+        // 20/12: allontanandosi il centro del quadro scende verso il centro della figura (tra testa e piedi) e allo zoom minimo
+        // Lyra entra sempre intera, in ogni formato e in ogni momento (anche nel primo piano finale, dove 0,3× tagliava le gambe)
+        const top = _hp.y + 0.14, piedi = _p.y, Hf = Math.max(1, top - piedi), tf = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+        _cf.set(_hp.x, (top + piedi) / 2, _hp.z);
+        const Dfull = Math.max((Hf / 2) * 1.12 / tf, 0.6 / (tf * Math.min(1, cam.aspect || 1)));   // figura alta Hf e larga ~1,2 m (braccia) con margine
+        const metti = (D) => { _sph.radius = D;
+          if (D <= D0) _tg.lerpVectors(tg0, _hp, THREE.MathUtils.clamp(1 - D / D0, 0, 1));   // avvicinandosi punta al viso
+          else _tg.lerpVectors(tg0, _cf, THREE.MathUtils.clamp((D - D0) / Math.max(0.3, Dfull - D0), 0, 1));   // allontanandosi, al centro della figura
           cam.position.setFromSpherical(_sph).add(_tg); cam.lookAt(_tg); };
-        let D = D0 / u.z; const now = performance.now(), key = `${u.z}|${u.az}|${u.el}|${SCENE.formato}`;
+        let D = D0 / u.z;
+        if (u.z < 1) D = D0 + ((1 - u.z) / (1 - ZOOM_MIN)) * (Math.max(Dfull * 1.6, D0 * 1.5) - D0);   // sotto 1×: dal quadro della scena a Lyra intera con aria attorno (figura ~60% dell'altezza), uguale in campo largo e primo piano
+        const now = performance.now(), key = `${u.z}|${u.az}|${u.el}|${SCENE.formato}`;
         if (now - (SCENE._limT || 0) > 100 || SCENE._limK !== key) {   // controllo del limite 10 volte al secondo (e a ogni ritocco)
           SCENE._limT = now; SCENE._limK = key; let Dl = D, k = 0;
           for (metti(Dl); k < 30 && libera(T, cam.position) < LIM; k++) metti((Dl *= 1.06));

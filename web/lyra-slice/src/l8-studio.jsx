@@ -34,7 +34,7 @@ export function Transport({ onPlay, onRestart, onClose, onFormato }) {
         {Object.entries(FORMATI).map(([k, f]) => <option key={k} value={k}>{k} · {f.w}×{f.h}</option>)}
       </select></label>}
     {onFormato && (() => { const u = on ? camU() : { z: 1, az: 0, el: 0 }, off = !on || REC.on; return <>
-      <label className="st-zoom" title="carrellata: parte dalla camera della scena (1×), si allontana fino a 0,3× e si avvicina fino a 4×, ma si ferma prima di entrare in vestito, pelle o capelli. Anche con la rotellina sul monitor. Vale per l’export">Zoom{' '}
+      <label className="st-zoom" title="carrellata: parte dalla camera della scena (1×), si allontana fino a 0,2× (Lyra intera con aria attorno, in ogni formato) e si avvicina fino a 4×, ma si ferma prima di entrare in vestito, pelle o capelli. Anche con la rotellina sul monitor. Vale per l’export">Zoom{' '}
         <input type="range" min={ZOOM_MIN} max={ZOOM_MAX} step="0.05" value={u.z} disabled={off} onChange={(e) => setCamU({ z: +e.target.value })} aria-label="zoom del formato" />
         <b>{num(u.z, 2)}×</b>{on && SCENE.limite && <i title="la camera si è fermata per non entrare in Lyra"> limite</i>}</label>
       <label className="st-zoom" title="giro attorno a Lyra (anche trascinando sul monitor in orizzontale)">Orbita{' '}
