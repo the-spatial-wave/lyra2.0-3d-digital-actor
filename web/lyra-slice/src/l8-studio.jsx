@@ -52,9 +52,9 @@ export function MonitorHud({ info }) {
   tick(250);
   const [titolo, sotto, modello = 'v36'] = info?.() || [];
   return <div className="st-hud" aria-hidden="true">
-    <span className="st-hud-tl"><i />MONITOR</span>
+    <span className="st-hud-tl"><i />MONITOR{titolo && <em title={sotto ? `${titolo} · ${sotto}` : titolo}> · {titolo}{sotto && <small> · {sotto.toLowerCase()}</small>}</em>}</span>
     <span className="st-hud-tr">{SCENE.on && SCENE.frame916 ? SCENE.formato + (camUBase() ? '' : ` · camera ${num(camU().z, 2)}× ${camU().az}° ${camU().el}°`) + ' · ' : ''}LYRA {modello.toUpperCase()}</span>
-    {titolo && <div className="st-hud-title"><small>{sotto}</small><b>{titolo}</b></div>}
+    {/* 20/12: il titolo della ripresa non sta più in grande dentro il monitor, ma su una riga accanto a MONITOR */}
     <span className="st-hud-bl">{tc(SCENE.on ? SCENE.t : 0)}</span>
   </div>;
 }

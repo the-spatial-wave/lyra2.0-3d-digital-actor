@@ -35,6 +35,8 @@
       .st-hud { position: absolute; inset: 0; pointer-events: none; font: 11px ui-monospace, Consolas, monospace; letter-spacing: 1.5px; color: #b9c6e6; }
       .st-hud > span { position: absolute; }
       .st-hud-tl { top: 16px; left: 20px; } .st-hud-tl i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); margin-right: 8px; box-shadow: 0 0 8px var(--cyan); }
+      .st-hud-tl { max-width: calc(100% - 300px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .st-hud-tl em { font-style: normal; letter-spacing: .3px; color: #e6ecff; } .st-hud-tl em small { font-size: 11px; color: #8ea0c8; }
       .st-hud-tr { top: 16px; right: 20px; } .st-hud-bl { bottom: 14px; left: 20px; }
       .st-hud-title { position: absolute; left: 44px; top: 34%; max-width: calc(50% - 200px); }
       .st-hud-title small { display: block; color: var(--cyan); font-size: 11px; margin-bottom: 8px; }

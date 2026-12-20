@@ -29,3 +29,9 @@ Branch `codex/lyra-p1-prova`, commit locali, **niente push**. Pagina: `http://lo
 - Corretti durante la prova: pulsanti ± dei tempi che uscivano bianchi fuori dai riquadri a tendina; bordo chiaro rimasto su una battuta deselezionata.
 - Test: test-volto 48/48, test-scheda senza ❌, build 0, nessun endpoint del PC nel sito.
 - ❓ Non provato sul Quest (la Sala è uno strumento del PC); non provato a finestre più basse di 900 px (il monitor si accorcia, la timeline resta).
+
+## Rifinitura approvata (20/12): titolo discreto e prova a 1366×768
+- Disposizione e comportamento della Sala approvati dall'utente il 20/12.
+- Il titolo della ripresa non è più in grande dentro il monitor: sta su una riga accanto a «MONITOR» (es. «MONITOR · Visita allo studio · ripresa 4 · volto ritoccato · scheda»), tagliato con «…» se non ci sta. Il titolo era solo sovrapposto in HTML: l'export non cambia.
+- ✅ Prova a **1366×768** (rombo del sopracciglio selezionato, scheda Volto aperta): la pagina non scorre (altezza = 768); canvas di Lyra 66–466 px (alto 400 px), linguette 63–117, timeline 580–756 con tutte e tre le tracce e la riga delle parole (724–745), senza scorrimento interno (né orizzontale né verticale). Scorrendo i controlli del Volto da cima a fondo (0–254 px) canvas, linguette e timeline restano fermi; i comandi della chiave (Tempo, Salita, Tenuta, Rientro, Intensità) restano raggiungibili nella colonna.
+- Schermata: `screens/L8_sala_ripresa_1366x768_2026-12-20.jpg` (camera della scena per la foto, poi riportata alla regolazione trovata sul PC).
