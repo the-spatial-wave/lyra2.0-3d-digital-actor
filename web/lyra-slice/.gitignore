@@ -5,3 +5,6 @@ public/*.glb
 !public/lyra2_quest3_v36_L8_signature.glb
 !public/lyra2_quest3_v32_L4_scarpe_asse.glb
 !public/lyra2_anim_idle_mixamo_v01.glb
+
+# 20/12 prova B: mappe KTX2 dei capelli per la v37 sperimentale (solo sul PC, come il GLB v37)
+public/v5/*.ktx2

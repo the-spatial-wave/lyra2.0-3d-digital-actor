@@ -36,24 +36,89 @@ L'interno della bocca (Mouth Cavity, 672 triangoli, 3,7 % della mappa 2048) usa 
 
 **Non sono equivalenti**: unire le mappe del colore cambierebbe la tinta dell'interno della bocca. Quindi la v37 **le tiene tutte e due**, e il confronto v36/v37 misura solo la compressione. 💡 L'unione resta una scelta separata, da fare a vista: per la ruvidità la differenza è minima, per il colore no.
 
-### Strumento di compressione
+### Strumento di compressione (✅ installato il 20/12)
 
-❓ Sul PC manca il codificatore. `gltf-transform` 4.5.1 (già nel progetto) richiede il comando `ktx` di **KTX-Software ≥ 4.4.0**, lo strumento ufficiale di Khronos: `KTX-Software-4.4.2-Windows-x64.exe`, 6,1 MB, da github.com/KhronosGroup/KTX-Software. **In attesa del via dell'utente per l'installazione.**
+**KTX-Software 4.4.2** (Khronos), installato con il via dell'utente:
+- installatore `KTX-Software-4.4.2-Windows-x64.exe` dalla release ufficiale GitHub;
+- SHA-256 `1f323b0f…2957fe`, uguale a quello pubblicato;
+- firma Authenticode valida («The Khronos Group Inc»);
+- comandi in `C:\Program Files\KTX-Software\bin`.
 
-### Piano (dopo l'installazione)
+### La v37 (✅ PC)
 
-1. `lyra2_quest3_v37_L8_ktx2.glb` = copia del v36 con le 29 texture in KTX2:
-   - **UASTC** (qualità alta) per colore e normal della testa, occhi, sopracciglia, ciglia e atlas dei capelli (bordi delle ciocche);
-   - **ETC1S** per corpo, braccia, gambe, unghie, abito e scarpe;
-   - le mappe di ruvidità con lo spazio colore lineare.
+Il file `exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb` (27.518.620 byte, copia locale in `public/`, fuori da Git) si ricrea con lo script `web/lyra-slice/scripts/crea-v37-ktx2.mjs`:
+- **29 texture KTX2**, con le mappe di testa e bocca separate come nella v36:
+  - **22 in UASTC**: colore e normal della testa, bocca e interno della bocca, occhi, sopracciglia, ciglia, colore e normal della pelle del corpo, normal dell'abito, atlante dei capelli;
+  - **7 in ETC1S**: colore e ruvidità dell'abito, scarpe, ruvidità di braccia, gambe, corpo e unghie.
+- Mappe del colore in sRGB, le altre lineari.
+- **Geometria identica alla v36**: 735 accessor su 735 uguali valore per valore (posizioni, normali, UV, pesi, indici, morph). Ossa, nomi dei morph e 15 materiali sono uguali.
+- **glTF Validator**: 0 errori, 79 avvisi, 31 informazioni (`reports/lyra2/V37_validator_quest3.json`). Avvisi e informazioni riguardano il formato KTX2, che il validatore non legge (`UNSUPPORTED_EXTENSION`, `IMAGE_UNRECOGNIZED_FORMAT`, `VALUE_NOT_IN_LIST`, `UNUSED_OBJECT`), più le due informazioni che c'erano già (tangenti generate, mesh con skin non alla radice).
+- **Capelli V5.2**: nella configurazione di ripresa le mappe dei capelli non vengono dal GLB. Sono tre WebP caricati a parte (`public/v5/capelli_v52_d|n|orm.webp`, 2048/2048/1024). Per la v37 ne esiste anche una copia **KTX2 UASTC** (`public/v5/*.ktx2`, 6,3 MB, fuori da Git), usata solo con `?glb=v37`. Con la v36 non cambia nulla.
 
-   Geometria, ossa e morph invariati: lo si verifica confrontando il file con la v36.
-2. Validator, reimport e caricamento nella Sala con `?glb=v37`, che richiede il KTX2Loader di three.js.
-3. Confronto **v36 / v37 alla stessa frequenza**:
-   - da vicino: pelle, occhi, bordi delle ciocche (mosaico sul PC, poi Quest);
-   - FPS con lo stesso «▶ Test scene».
-4. **Memoria video**:
-   - **misurato**: dimensioni del GLB, numero, dimensioni e formato delle texture dopo la decodifica sul Quest (quale formato compresso il visore riceve davvero), tempo di caricamento;
-   - **stimato**: la memoria video, calcolata da dimensioni, formato e mipmap. Il browser non espone la memoria della GPU.
+### Viewer (✅ PC)
 
-   L'obiettivo dei 50–60 MB è da verificare.
+- La Sala carica le texture KTX2 con il `KTX2Loader` di three.js. Il transcoder Basis è copiato da three in `public/basis/`, circa 0,6 MB.
+- Il modello `v37` è nel selettore della pagina e si apre con `?glb=v37`. Sul sito pubblico non compare.
+- I GLB in WebP (v32–v36) si caricano come prima.
+- Sul PC la v37 si apre senza errori in console. Il transcoder converte in **BC7** (GPU NVIDIA); i capelli arrivano compressi (formato 36492 = BPTC).
+- Sul Quest il transcoder sceglierà **ASTC** se il visore lo dichiara: lo registra il «▶ Test scene» nel file, alla voce `ktx2`.
+
+### Confronto da vicino v36 / v37 (✅ PC, stessa luce)
+
+**Come sono fatti gli scatti**
+- Stessa pagina, luce V4.1, capelli V5.2 e acconciatura `v1_ok_rifinito`.
+- Stessa posa di riposo del GLB, morph a zero (bocca aperta 0,8 nello scatto della bocca), stessa camera, 1024×1024.
+- **Controllo del rumore**: due catture della v36 sono identiche pixel per pixel, quindi ogni differenza qui sotto viene dalla compressione.
+
+**Esito**
+
+| Scatto | PSNR v36↔v37 | differenza media (0–255) | pixel con differenza > 8 |
+|---|---|---|---|
+| Volto intero | 31,7 dB | 1,8 | 5,9 % (quasi tutti sui fili dei capelli) |
+| Pelle della guancia | 39,2 dB | 0,75 | 1,6 % |
+| Occhio | 45,3 dB | 0,55 | 0,8 % |
+| Interno della bocca | 39,3 dB | 0,59 | 1,1 % |
+| Bordo delle ciocche sullo sfondo | 33,6 dB | 1,3 | 4,5 % |
+| Punte delle ciocche sull'abito | 26,5 dB | 3,7 | 11,1 % |
+| Pelle del braccio | 33,7 dB | 0,83 | 2,2 % |
+
+- **Pelle, occhi e interno della bocca**: a vista uguali. La differenza amplificata ×8 mostra solo un velo sul bordo delle sopracciglia e delle ciglia.
+- **Ciocche**: la forma dei fili e il colore restano. Cambiano singoli pixel lungo i bordi sottili: il canale alfa compresso sposta di poco dove il filo diventa trasparente. Ritagli 1:1 in `reports/lyra2/diag/v37_confronto/ciocche_ritagli_1a1.png`.
+- Mosaico: `reports/lyra2/diag/v37_confronto/v36_v37_mosaico.jpg`. Scatti in `reports/lyra2/video/v37cmp_*.png`. Tutto fuori da Git.
+- ❓ Sul Quest, con lo schermo del visore e il formato ASTC, va guardato a occhio.
+
+### Memoria video: misurato e stimato
+
+**Misurato ✅**
+
+| | v36 | v37 |
+|---|---|---|
+| File GLB | 8,9 MB | **27,5 MB** (UASTC pesa più del WebP da scaricare) |
+| Capelli V5.2 (3 file) | 1,4 MB WebP | 6,3 MB KTX2 |
+| Texture compresse sulla GPU | nessuna (WebP → RGBA8) | 29 + 3, formato scelto dal dispositivo |
+| Caricamento sul PC | — | si apre (tempo non significativo nel pannello del PC) |
+
+**Stimato 💡** (calcolo: pixel × byte per pixel × 4/3 per le mipmap; il browser non espone la memoria della GPU, né sul PC né sul Quest):
+- **v36**: texture del GLB in RGBA8 ≈ 239 MB, più capelli V5.2 ≈ 48 MB, in totale **≈ 265–287 MB**. Il minimo vale se l'atlante dei capelli del GLB (21 MB) non arriva mai alla GPU, perché viene sostituito prima del primo disegno: non verificato.
+- **v37 sul Quest**: UASTC → ASTC 4×4 (1 B/pixel), ETC1S → ETC2 (0,5–1 B/pixel), cioè ≈ 57 MB di texture del GLB più 12 MB di capelli V5.2, in totale **≈ 64–69 MB**. **Riduzione di circa 4 volte.**
+- **Obiettivo 50–60 MB: non ancora raggiunto**, mancano circa 5–10 MB. 💡 Strade possibili, nessuna fatta:
+  1. le ruvidità di testa e bocca in ETC1S, circa −6 MB;
+  2. togliere l'atlante dei capelli dal GLB, che nella configurazione di ripresa non si usa: −5 MB;
+  3. unire le mappe di ruvidità di testa e bocca, che differiscono al massimo di 6/255: −2,7 MB.
+
+  Ognuna va confrontata a vista come sopra.
+- ❓ Da misurare sul Quest:
+  - tempo di download del GLB (Resource Timing nel file del test);
+  - formato effettivamente scelto (`ktx2.astcSupported`);
+  - FPS v36/v37.
+
+### Prova sul Quest (da fare)
+
+1. `quest.html` → **B1** (v36): Entra in VR → 🛠 Debug → ▶ Test scene.
+2. **B2** (v37), alla stessa frequenza: lo stesso test, poi guardare da vicino pelle, occhi, bocca e ciocche.
+3. Leggerò i due file in `reports/lyra2/diag/`: FPS, p95/p99, formato ASTC, tempi di download.
+
+| | FPS R2 / Gesti B / v36c | p95 | p99 | scatti visibili | download GLB |
+|---|---|---|---|---|---|
+| v36 | | | | | |
+| v37 | | | | | |

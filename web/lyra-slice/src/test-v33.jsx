@@ -8,6 +8,7 @@ import { StrictMode, Suspense, useEffect, useMemo, useRef, useState } from 'reac
 import { createRoot } from 'react-dom/client';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, useGLTF } from '@react-three/drei';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';   // 20/12 prova B: texture KTX2 (v37)
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { XR, createXRStore } from '@react-three/xr';
 import * as THREE from 'three';
@@ -323,7 +324,10 @@ async function runTestScene() {
     const sess = window.__glr?.xr?.getSession?.();
     const out = { tipo: 'test scene', data: new Date().toISOString(), ua: navigator.userAgent, xr: sess ? (sess.environmentBlendMode === 'opaque' ? 'VR' : 'AR') : 'no',
       frameRate: sess?.frameRate ?? null, modello: state.model, luce: state.light, capelli: HAIR.mode, acconciatura: HE.presetName || null, interp: SCENE.interpFix ? 'v2' : 'v1',
-      note: 'riproduzione intera di ogni scena (esclusi caricamento e 1 s iniziale); oltre20ms = fotogrammi sopra 20 ms', risultati: res };
+      note: 'riproduzione intera di ogni scena (esclusi caricamento e 1 s iniziale); oltre20ms = fotogrammi sopra 20 ms', risultati: res,
+      // 20/12 prova B: formati compressi che il dispositivo accetta (UASTC → ASTC se astcSupported) e download dei file del modello (Resource Timing)
+      ktx2: window.__ktx2?.workerConfig ?? null,
+      download: performance.getEntriesByType('resource').filter((e) => /\.glb$|\.ktx2$|capelli_v52_\w+\.webp$/.test(e.name)).map((e) => ({ file: e.name.split('/').pop(), ms: Math.round(e.duration), byte: e.transferSize || e.encodedBodySize })) };
     window.__diag = out; console.table(res);
     DIAG.title = `${state.model} scene fps/min/p95`;
     DIAG.lines = SC.map(([, lab]) => { const r = res[`${state.model}|${lab}`] || {}; return `${lab.padEnd(7)} ${r.fps | 0} min ${r.fpsMin ?? '–'} p95 ${r.ftP95 ?? '–'}`; });
@@ -510,7 +514,7 @@ const liveNextSample = () => { LIVE.sample = (LIVE.sample + 1) % LIVE_SAMPLES.le
 // tabellone VR (≈ 30 caratteri): stato · generazione/primo suono in ms
 const liveLine = () => (LIVE.status === 'Errore' ? `C0 Errore: ${LIVE.err.slice(0, 19)}` : `C0 ${liveStatus()}${LIVE.genMs != null ? ` · ${LIVE.genMs}/${LIVE.firstMs ?? '…'} ms` : ''}`);
 
-const FILES = { v32: '/lyra2_quest3_v32_L4_scarpe_asse.glb', v33: '/lyra2_quest3_v33_L8_ossa_complete.glb', v34: '/lyra2_quest3_v34_L8_volto.glb', v35: '/lyra2_quest3_v35_L8_v78.glb', v35b: '/lyra2_quest3_v35b_L8_v78_senza_softheart.glb', v36: '/lyra2_quest3_v36_L8_signature.glb' };   // v35b (12/12): come v35 ma senza soft heart e sopracciglia -2 mm (volto v78 come in Blender)   // v35 (06/12): volto v78 + pelle V4 + denti V3, labbra di v78
+const FILES = { v32: '/lyra2_quest3_v32_L4_scarpe_asse.glb', v33: '/lyra2_quest3_v33_L8_ossa_complete.glb', v34: '/lyra2_quest3_v34_L8_volto.glb', v35: '/lyra2_quest3_v35_L8_v78.glb', v35b: '/lyra2_quest3_v35b_L8_v78_senza_softheart.glb', v36: '/lyra2_quest3_v36_L8_signature.glb', v37: '/lyra2_quest3_v37_L8_ktx2.glb' };   // v35b (12/12): come v35 ma senza soft heart e sopracciglia -2 mm (volto v78 come in Blender)   // v35 (06/12): volto v78 + pelle V4 + denti V3, labbra di v78
 const params = new URLSearchParams(location.search);
 // 12/12 sera: AVVIO STANDARD = configurazione delle riprese (v36 · V4.1 · V5.2 · v1_ok_rifinito · VR), se l'URL non sceglie un modello.
 // I link con ?glb=… (archivio) si comportano come prima; i GLB storici si scaricano solo quando vengono scelti.
@@ -548,7 +552,7 @@ state.model = WHICH; state.light = params.get('light') === 'v41' || (START && !p
 // solo ciò che lì si carica. In sviluppo sul PC resta tutto.
 const SITE_ONLY = import.meta.env.PROD;
 const glbOk = (m) => !SITE_ONLY || m === 'v32' || m === 'v36';
-const MODELS = ['v33', 'v34', 'v35', 'v35b', 'v36'].filter(glbOk);   // v36 (12/12): v35 + LYRA_Signature_Smile_Corrective (sperimentale)
+const MODELS = ['v33', 'v34', 'v35', 'v35b', 'v36', 'v37'].filter(glbOk);   // v37 (20/12, prova B): v36 con texture KTX2, sperimentale, solo sul PC   // v36 (12/12): v35 + LYRA_Signature_Smile_Corrective (sperimentale)
 const MODEL = { set: null };
 function disposeScene(root) {
   const tex = new Set();
@@ -626,7 +630,17 @@ function chooseLight(k) {
 // V5.2 (04/12): V5.1 più uniforme (interno quasi come l'esterno, radici più leggere, meno chiazze, riflesso meno a nastro)
 const HAIR_MODES = { v34: 'v34 (rif.)', v5: 'V5', v51: 'V5.1', v52: 'V5.2' };
 const HAIR = { mode: HAIR_MODES[params.get('hair')] ? params.get('hair') : START && !params.has('hair') ? 'v52' : 'v34', tex: {}, orig: new WeakMap() };
+const HAIR_KTX2 = new Set(['v52']);   // 20/12 prova B: varianti dei capelli con le mappe anche in KTX2 (public/v5/*.ktx2, UASTC), solo per la v37
 function hairTex(k) {
+  if (state.model === 'v37' && KTX2 && HAIR_KTX2.has(k)) {   // si applicano quando sono pronte tutte e tre
+    const key = k + ':ktx2'; if (HAIR.tex[key]) return HAIR.tex[key];
+    const T = (HAIR.tex[key] = { d: null, n: null, orm: null });
+    for (const [x, srgb] of [['d', true], ['n', false], ['orm', false]]) KTX2.load(`/v5/capelli_${k}_${x}.ktx2`, (t) => {
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; T[x] = t;
+      if (T.d && T.n && T.orm) applyHair(window.__t33?.scene);
+    });
+    return T;
+  }
   if (HAIR.tex[k]) return HAIR.tex[k];
   const L = new THREE.TextureLoader();
   const ld = (f, srgb) => { const t = L.load('/v5/' + f); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -653,7 +667,9 @@ function applyHair(scene) {
     if (!o.isMesh || o.material?.name !== 'Lyra_Capelli_Cards') return;
     const m = o.material;
     if (!HAIR.orig.has(m)) HAIR.orig.set(m, { map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, aoMap: m.aoMap, roughness: m.roughness });
-    if (HAIR.mode !== 'v34') { const T = hairTex(HAIR.mode); Object.assign(m, { map: T.d, normalMap: T.n, roughnessMap: T.orm, aoMap: T.orm, aoMapIntensity: 1, roughness: 1 }); m.normalScale.set(1, -1); }   // convenzione glTF come GLTFLoader (testa: 1,15 / −1,15)
+    const T = HAIR.mode !== 'v34' && hairTex(HAIR.mode);
+    if (T && !T.d) return;   // 20/12: mappe KTX2 in arrivo (v37): resta com'è finché non sono pronte
+    if (T) { Object.assign(m, { map: T.d, normalMap: T.n, roughnessMap: T.orm, aoMap: T.orm, aoMapIntensity: 1, roughness: 1 }); m.normalScale.set(1, -1); }   // convenzione glTF come GLTFLoader (testa: 1,15 / −1,15)
     else Object.assign(m, HAIR.orig.get(m));
     m.needsUpdate = true;
   });
@@ -1001,11 +1017,15 @@ function makeIdle(scene, clip) {
   return idle;
 }
 
+// 20/12 prova B: un solo KTX2Loader (transcoder Basis in public/basis/, copiato da three), formati scelti in base alla GPU.
+let KTX2 = null;
+function ktx2For(gl) { if (!KTX2) { KTX2 = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl); window.__ktx2 = KTX2; } return KTX2; }
 function Lyra({ which }) {
   const posRef = useRef(null);   // 12/12: VR vicina/lontana
   useFrame(() => { const g = posRef.current; if (g) g.position.z = VRVIEW.near ? VRVIEW.zNear : LYRA_POS[2]; });
   const url = FILES[which];
-  const gltfL = useGLTF(url), { scene } = gltfL;   // 20/12: gltf intero (associazioni nodo ↔ oggetto) per l'esportazione GLB animata
+  const gl3 = useThree((s) => s.gl);
+  const gltfL = useGLTF(url, true, true, (ld) => ld.setKTX2Loader(ktx2For(gl3))), { scene } = gltfL;   // 20/12: + KTX2 (v37); i GLB in WebP non cambiano   // 20/12: gltf intero (associazioni nodo ↔ oggetto) per l'esportazione GLB animata
   const animG = useGLTF(ANIM);
   const idle = useMemo(() => makeIdle(scene, animG.animations[0]), [scene, animG]);
   const { gl, camera, controls, scene: rootScene } = useThree();

@@ -1,0 +1,828 @@
+{
+ "mimeType": "model/gltf-binary",
+ "validatorVersion": "2.0.0-dev.3.10",
+ "validatedAt": "2026-12-20T09:39:44.204Z",
+ "issues": {
+  "numErrors": 0,
+  "numWarnings": 79,
+  "numInfos": 31,
+  "numHints": 0,
+  "messages": [
+   {
+    "code": "UNSUPPORTED_EXTENSION",
+    "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_meshopt_compression'.",
+    "severity": 2,
+    "pointer": "/extensionsUsed/0"
+   },
+   {
+    "code": "UNSUPPORTED_EXTENSION",
+    "message": "Cannot validate an extension as it is not supported by the validator: 'KHR_texture_basisu'.",
+    "severity": 2,
+    "pointer": "/extensionsUsed/2"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/0/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/1/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/2/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/3/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/4/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/5/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/6/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/7/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/8/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/9/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/10/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/11/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/12/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/13/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/14/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/15/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/16/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/17/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/18/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/19/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/20/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/21/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/22/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/23/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/24/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/25/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/26/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/27/mimeType"
+   },
+   {
+    "code": "VALUE_NOT_IN_LIST",
+    "message": "Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png').",
+    "severity": 1,
+    "pointer": "/images/28/mimeType"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/2/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/2/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/3/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/3/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/1/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/2/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/3/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/4/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/5/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/6/primitives/6/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/7/primitives/0/material"
+   },
+   {
+    "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+    "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+    "severity": 1,
+    "pointer": "/meshes/7/primitives/1/material"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/183"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/184"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/185"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/186"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/187"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/188"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/189"
+   },
+   {
+    "code": "NODE_SKINNED_MESH_NON_ROOT",
+    "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+    "severity": 1,
+    "pointer": "/nodes/190"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/0"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/1"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/2"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/3"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/4"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/5"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/6"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/7"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/8"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/9"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/10"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/11"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/12"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/13"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/14"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/15"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/16"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/17"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/18"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/19"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/20"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/21"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/22"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/23"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/24"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/25"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/26"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/27"
+   },
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/images/28"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/0"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/1"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/2"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/3"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/4"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/5"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/6"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/7"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/8"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/9"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/10"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/11"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/12"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/13"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/14"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/15"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/16"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/17"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/18"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/19"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/20"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/21"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/22"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/23"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/24"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/25"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/26"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/27"
+   },
+   {
+    "code": "IMAGE_UNRECOGNIZED_FORMAT",
+    "message": "Image format not recognized.",
+    "severity": 1,
+    "pointer": "/images/28"
+   }
+  ],
+  "truncated": false
+ },
+ "info": {
+  "version": "2.0",
+  "generator": "glTF-Transform v4.5.1",
+  "extensionsUsed": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization",
+   "KHR_texture_basisu"
+  ],
+  "extensionsRequired": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization",
+   "KHR_texture_basisu"
+  ],
+  "resources": [
+   {
+    "pointer": "/buffers/0",
+    "mimeType": "application/gltf-buffer",
+    "storage": "glb",
+    "byteLength": 27197808
+   },
+   {
+    "pointer": "/buffers/1",
+    "mimeType": "application/gltf-buffer"
+   },
+   {
+    "pointer": "/images/0",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/1",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/2",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/3",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/4",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/5",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/6",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/7",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/8",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/9",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/10",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/11",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/12",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/13",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/14",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/15",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/16",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/17",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/18",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/19",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/20",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/21",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/22",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/23",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/24",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/25",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/26",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/27",
+    "storage": "buffer-view"
+   },
+   {
+    "pointer": "/images/28",
+    "storage": "buffer-view"
+   }
+  ],
+  "animationCount": 0,
+  "materialCount": 15,
+  "hasMorphTargets": true,
+  "hasSkins": true,
+  "hasTextures": true,
+  "hasDefaultScene": true,
+  "drawCallCount": 20,
+  "totalVertexCount": 191694,
+  "totalTriangleCount": 222310,
+  "maxUVs": 1,
+  "maxInfluences": 4,
+  "maxAttributes": 5
+ }
+}
