@@ -1595,14 +1595,46 @@ function PerfMeter() {
   return null;
 }
 
+// 20/12: lo sfondo blu del monitor era solo CSS dietro un canvas trasparente; nell'MP4 l'alfa si perde (sfondo nero, e il
+// pavimento sfumato tornava grigio pieno con il bordo). Ora lo stesso gradiente è lo sfondo della scena: monitor = MP4.
+// In VR niente sfondo (si vede l'ambiente del visore come prima).
+let _sfondo = null;
+function sfondoTex() {
+  if (_sfondo) return _sfondo;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const g = c.getContext('2d');
+  g.translate(0.6 * 1024, 0.45 * 1024); g.scale(0.7, 0.9);   // come il CSS: radial-gradient(70% 90% at 60% 45%, …)
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, 1024);
+  r.addColorStop(0, '#1b2a6b'); r.addColorStop(0.55, '#0b1233'); r.addColorStop(1, '#070b1c');
+  g.fillStyle = r; g.fillRect(-2048, -2048, 4096, 4096);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (_sfondo = t);
+}
+function SfondoMonitor() {
+  const { scene, gl } = useThree();
+  useFrame(() => { const b = gl.xr.isPresenting ? null : sfondoTex(); if (scene.background !== b) scene.background = b; });
+  useEffect(() => () => { scene.background = null; }, [scene]);
+  return null;
+}
+let _pavAlfa = null;
+function pavimentoAlfa() {   // alfa radiale: pieno fino a ~45% del raggio (0,7 m: sotto i piedi e la gonna), poi sfuma a zero sul bordo
+  if (_pavAlfa) return _pavAlfa;
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, '#fff'); r.addColorStop(0.45, '#fff'); r.addColorStop(0.75, '#555'); r.addColorStop(1, '#000');
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  return (_pavAlfa = new THREE.CanvasTexture(c));
+}
 function Scene() {
   const [model, setModel] = useState(state.model);
   useEffect(() => { MODEL.set = setModel; return () => { MODEL.set = null; }; }, []);
   return <>
     {VR && <VRPanel />}
     <LightRig />
+    <SfondoMonitor />
     <PerfMeter />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, LYRA_POS[1] - 0.001, LYRA_POS[2]]}><circleGeometry args={[1.5, 48]} /><meshStandardMaterial color="#333a44" /></mesh>
+    {/* 20/12: pavimento sfumato al posto della pedana a bordo netto (in 9:16 e da lontano il bordo tagliava il quadro):
+        stesso colore sotto Lyra, che si dissolve verso il fondo senza un contorno in nessun formato (lo sfondo è dentro la scena: SfondoMonitor) */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, LYRA_POS[1] - 0.001, LYRA_POS[2]]} renderOrder={-1}><circleGeometry args={[1.5, 64]} />
+      <meshStandardMaterial color="#333a44" alphaMap={pavimentoAlfa()} transparent depthWrite={false} /></mesh>
     <Suspense fallback={null}><Lyra key={model} which={model} /></Suspense>
     {/* 18/12: camera mai sotto l'altezza del punto inquadrato (niente inquadrature dal basso sotto la gonna), punto inquadrato mai sotto i fianchi */}
     <OrbitControls makeDefault target={[0, 1.0, -1.8]} maxPolarAngle={Math.PI / 2} minDistance={0.3} onChange={camGuard} />

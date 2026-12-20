@@ -44,3 +44,13 @@ Branch `codex/lyra-p1-prova`, commit locali, **niente push**. Pagina: `http://lo
 - Il valore 0,3× che avevi salvato per la v4 in 9:16 resta, ma ora inquadra di più (tra il quadro della scena e la figura intera).
 - Riga in alto del monitor: su monitor stretti (sotto 760 px) formato e camera scendono sulla riga sotto, così non si sovrappongono al titolo della ripresa.
 - Test: test-volto 48/48, test-scheda senza ❌, build 0.
+
+## Pedana sotto Lyra → pavimento sfumato, sfondo dentro la scena (20/12)
+- Problema (segnalato dall'utente): la pedana (disco grigio a bordo netto, raggio 1,5 m) a zoom 0,2× usciva dal quadro in 9:16 con il bordo tagliato.
+- Ora è un **pavimento sfumato**: stesso grigio sotto i piedi e la gonna (fino a ~0,7 m), poi si dissolve nel fondo senza contorno, in qualsiasi formato e distanza.
+- Scoperto nella prova: il blu del monitor era solo uno sfondo della pagina dietro un canvas trasparente. Nell'MP4 l'alfa si perde: lo sfondo usciva **nero** (in tutti gli export finora) e il pavimento sfumato tornava grigio pieno con il bordo (1° export di prova), poi con un anello a frange (2° export, colore scurito insieme all'alfa).
+- Soluzione: lo stesso gradiente blu del monitor è ora **lo sfondo della scena 3D** (in VR nessuno sfondo, come prima). ✅ Export `video/lyra2_visita_studio_scheda_v4_9x16_zoom20_2026-12-20-01-42-50.mp4`: 720×1280, 30 fps, voce +17 ms, sfondo blu come nel monitor, pavimento senza bordi (`screens/L8_pavimento_sfumato_9x16_zoom20_2026-12-20.png`). I due export di prova precedenti (`…01-40-48`, `…01-41-52`) sono da scartare.
+- ⚠ Cambio di aspetto degli MP4: da questa versione lo sfondo è blu come nel monitor, non più nero.
+- Sul monitor si vede ora il riquadro del formato (lo sfondo del canvas è un po' più chiaro di quello della pagina ai lati): fa da mirino.
+- ⚠ `index.html` (home del sito) usa lo stesso file: con l'unione in `main` anche il sito avrà pavimento sfumato e sfondo nel canvas (non pubblicato: niente push).
+- Test: test-volto 48/48, test-scheda senza ❌, build 0.
