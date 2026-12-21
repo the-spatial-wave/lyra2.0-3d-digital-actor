@@ -1533,7 +1533,7 @@ function Panel({ part = 'side', voltoOpen }) {
         <div className="hint">Le espressioni si provano a scena chiusa.</div></div>}
       {tab === 'pose' && <div className="st-list">{RIP_POSES.map(([p, l]) => item(String(p), !SCENE.on && RIP.pose === p, l, '', null, () => ripPose(p)))}
         <div className="hint">Le pose si provano a scena chiusa.</div></div>}
-      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l, c]) => item(k, SCENE.on && SCENE.name === ripCat(k) && RIP.gestureLast === k, l, c ? 'v36c · approvato sul PC (Quest da provare) · volto, sguardo e testa' : 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
+      {tab === 'gesti' && <div className="st-list">{RIP_GESTI.map(([k, l, c]) => item(k, SCENE.on && SCENE.name === ripCat(k) && RIP.gestureLast === k, l, c ? 'v36c · approvato su PC e Quest · volto, sguardo e testa' : 'regia B · volto, sguardo e testa', null, () => ripGesture(k)))}
         {btn('↻ Rifai l’ultimo gesto', () => RIP.gestureLast && ripGesture(RIP.gestureLast))}</div>}
       <div className="hint">A scena chiusa: trascina su Lyra per ruotare, rotellina o due dita per lo zoom. Con una scena aperta la camera si regola sotto il monitor.</div>
 
