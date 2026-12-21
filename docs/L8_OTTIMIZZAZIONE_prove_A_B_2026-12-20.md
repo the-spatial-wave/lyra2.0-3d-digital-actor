@@ -2,6 +2,8 @@
 
 > Approvate dall'utente come prove **separate**; la **v36 resta il riferimento**. Tutto in locale fino all'approvazione.
 > Proposta di partenza: `docs/L8_OTTIMIZZAZIONE_REALTIME_proposta_2026-12-20.md`.
+>
+> **Decisione dell'utente (21/12): resta la v36.** La v37 KTX2 non viene adottata: nessun guadagno di FPS sul Quest, R2 più lenta, caricamento più lento. Resta in archivio in locale (`exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb`, fuori da Git), utile se un giorno la memoria video diventasse un limite. Restano aperti la frequenza della Sala in VR (72 Hz proposto) e il passo C (scarpe).
 
 ## Prova A — 120 contro 72 Hz sul Quest
 
