@@ -3,7 +3,7 @@
 > Approvate dall'utente come prove **separate**; la **v36 resta il riferimento**. Tutto in locale fino all'approvazione.
 > Proposta di partenza: `docs/L8_OTTIMIZZAZIONE_REALTIME_proposta_2026-12-20.md`.
 >
-> **Decisione dell'utente (21/12): resta la v36.** La v37 KTX2 non viene adottata: nessun guadagno di FPS sul Quest, R2 più lenta, caricamento più lento. Resta in archivio in locale (`exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb`, fuori da Git), utile se un giorno la memoria video diventasse un limite. Restano aperti la frequenza della Sala in VR (72 Hz proposto) e il passo C (scarpe).
+> **Decisione dell'utente (21/12): resta la v36.** La v37 KTX2 non viene adottata: nessun guadagno di FPS sul Quest, R2 più lenta, caricamento più lento. Resta in archivio in locale (`exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb`, fuori da Git), utile se un giorno la memoria video diventasse un limite. Frequenza della Sala in VR: 72 Hz, decisa il 21/12. Resta aperto il passo C (scarpe).
 
 ## Prova A — 120 contro 72 Hz sul Quest
 
@@ -33,6 +33,7 @@ Gli **scatti visibili** li annoti tu durante il test: il tabellone mostra in ogn
 - Gli scatti sono definiti rispetto alla frequenza chiesta, quindi le percentuali delle due frequenze non si confrontano alla pari. A 120 Hz conta che la cadenza effettiva è circa la metà di quella chiesta.
 - 💡 Conclusione proposta: **72 Hz come frequenza della Sala in VR**. Alzare la frequenza non porta fotogrammi in più, e il budget da rispettare resta 13,9 ms, che oggi si supera nel 5–8 % dei fotogrammi (p95 circa 21–23 ms).
 - ❓ Scatti visibili: da annotare con le tue impressioni.
+- **Decisione dell'utente (21/12): 72 Hz, «visione più fluida».** La Sala entra in VR a 72 Hz (`createXRStore({ frameRate })`), la scelta è ricordata sul visore (`localStorage lyra_vr_hz`) e in 🛠 Debug il pulsante «Frequenza: 72 Hz» passa a 120 e ritorno. Anche il «▶ Test Hz» alla fine torna alla frequenza scelta. ✅ PC: pagina senza errori, build ok. ❓ Quest: da provare a vista (regolarità del movimento, eventuale sfarfallio periferico).
 
 ## Prova B — v37 sperimentale con texture KTX2
 

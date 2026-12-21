@@ -389,8 +389,8 @@ async function runTestHz() {
   } catch (e) { if (e !== 0) { state.compare = `DIAG errore: ${String(e?.message || e).slice(0, 18)}`; console.error(e); await sleep(3000); } }
   finally {
     PERF.phase = null; if (ok()) state.compare = null;
-    const fr = sess?.supportedFrameRates?.length ? Math.max(...sess.supportedFrameRates) : null;
-    if (fr && sess?.updateTargetFrameRate) sess.updateTargetFrameRate(fr).catch(() => {});   // come all'ingresso (frameRate 'high')
+    const fr = sess?.supportedFrameRates?.length ? vrHzPick([...sess.supportedFrameRates]) : null;
+    if (fr && sess?.updateTargetFrameRate) sess.updateTargetFrameRate(fr).catch(() => {});   // 21/12: torna alla frequenza scelta per la Sala (72 Hz predefinita)
   }
 }
 // Comandi semplici: frase 1/2 con la voce Sara; bocca 'B' = precisa (tempi dei fonemi), 'A' = dal suono (vecchia)
@@ -524,7 +524,16 @@ const START = !params.has('glb');
 const WHICH = FILES[params.get('glb')] ? params.get('glb') : START ? 'v36' : 'v33';
 const GLB = FILES[WHICH];
 const VR = params.get('vr') === '1' || START;
-const store = createXRStore({ emulate: false });
+// 21/12 (prova A, decisione dell'utente «visione più fluida»): la Sala entra in VR a 72 Hz invece che alla frequenza massima.
+// A 120 Hz Lyra rende 65–72 immagini al secondo e l'80–93 % dei fotogrammi arriva fuori tempo; a 72 Hz stessi FPS e solo il 5–8 %.
+// Scelta ricordata sul dispositivo (localStorage 'lyra_vr_hz'); pulsante nel pannello VR → 🛠 Debug per tornare a 120.
+const VRHZ = { hz: (() => { try { return +localStorage.getItem('lyra_vr_hz') || 72; } catch { return 72; } })() };
+const vrHzPick = (sup) => (sup.includes(VRHZ.hz) ? VRHZ.hz : VRHZ.hz >= Math.max(...sup) ? Math.max(...sup) : Math.min(...sup.filter((f) => f >= VRHZ.hz)));
+function setVrHz(hz) {
+  VRHZ.hz = hz; try { localStorage.setItem('lyra_vr_hz', String(hz)); } catch {}
+  store.setFrameRate(vrHzPick);
+}
+const store = createXRStore({ emulate: false, frameRate: vrHzPick });
 const LYRA_POS = [0, 0.08, -1.8];
 // 18/12 (sito pubblico): se il pan porta il punto inquadrato sotto i fianchi, alzo insieme punto e camera (stessa vista, solo più in alto)
 const CAM_MIN_TGT_Y = LYRA_POS[1] + 0.9;
@@ -1676,7 +1685,8 @@ function VRPanel() {
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
       [`▶ Test ${state.model} (~35 s)`, runTest36, !!state.compare && state.compare.startsWith('DIAG modello')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }],
-      ['▶ Test Hz (~4 min)', runTestHz, !!state.compare && state.compare.startsWith('DIAG Hz')]],   // 20/12 prova A: 120 contro 72 Hz   // diagnosi storiche: archivio del PC
+      ['▶ Test Hz (~4 min)', runTestHz, !!state.compare && state.compare.startsWith('DIAG Hz')],
+      [`Frequenza: ${VRHZ.hz} Hz`, () => setVrHz(VRHZ.hz === 72 ? 120 : 72), VRHZ.hz !== 72]],   // 21/12: 72 Hz predefinita, un tocco per 120 e ritorno   // 20/12 prova A: 120 contro 72 Hz   // diagnosi storiche: archivio del PC
   };
   const sec = RIP.debug ? 'debug' : cur;
   if (!inXR && !window.__vrPanelPC) return null;
