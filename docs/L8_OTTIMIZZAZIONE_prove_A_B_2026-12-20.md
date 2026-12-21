@@ -134,7 +134,27 @@ Il file `exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb` (27.518.620 byte, copi
 - ✅ Verificato sul PC: con «Mi presento» in riproduzione il monitor mostra LYRA V37 e la v36 non viene scaricata.
 - Nessun file della prova B è stato salvato il 21/12, quindi la prova B va ripetuta.
 
+- Seconda correzione: anche senza l'opzione `scene_glb` le scene della v36 restano sulla v37 quando è caricata la v37. Il pulsante e il tabellone del Debug mostrano il modello caricato invece di «v36» fisso (commit `72518a1`).
+
+**Risultati del 21/12, seconda sessione: solo v37** (✅ misurato; file `L8_diag_fps_2026-12-21T06-18-49.json` test scene, `…06-22-26.json` test Hz, `…06-23-06.json` test modello)
+
 | | FPS R2 / Gesti B / v36c | p95 | p99 | scatti visibili | download GLB |
 |---|---|---|---|---|---|
-| v36 | | | | | |
-| v37 | | | | | |
+| v36 (stessa sessione) | ❓ B1 non eseguita | | | | |
+| v36 (riferimenti precedenti, 120 Hz) | 64,4 / 72,3 / 72,6 (20/12) · 66,5 / 74,1 / – (18/12) | – | – | – | 8,9 MB |
+| v37 (120 Hz) | **57,8 / 74,2 / 72,7** | 23,1 / 18,0 / 18,4 ms | 27,2 / 22,3 / 22,6 ms | ❓ | 27,5 MB in **9,2 s**; capelli KTX2 6,3 MB in circa 2 s (in parallelo) |
+
+Test Hz ripetuto sulla v37, nella stessa forma della prova A sulla v36 (FPS dei giri 1/3 a 120 Hz e 2/4 a 72 Hz):
+
+| | R2 a 120 Hz | Gesti a 120 Hz | R2 a 72 Hz | Gesti a 72 Hz |
+|---|---|---|---|---|
+| v36 (06:07) | 64,1 / 63,4 | 71,0 / 70,9 | 65,8 / 65,1 | 68,3 / 68,2 |
+| v37 (06:22) | 59,7 / 55,6 | 73,6 / 61,7 | 66,2 / 60,1 | 63,5 / 67,4 |
+
+- La v37 risulta **più variabile e in media un po' più lenta**: la R2 perde circa 2–6 FPS. Le due misure però vengono da sessioni diverse, a circa 15 minuti di distanza, con il visore più caldo nella seconda, quindi il confronto non è alla pari.
+- ⚠️ **Formato delle texture sul Quest: niente ASTC.** Il file registra `astcSupported: false` ma `astcHDRSupported: true`. Quindi l'estensione ASTC c'è, ed è stata spenta dal caricatore.
+  - Motivo, verificato nel codice di three.js (`KTX2Loader.detectSupport`): il browser del Quest si presenta come «Linux, non Android» ed espone insieme ASTC, ETC2, BC7 e S3TC. three.js scambia questa combinazione per un driver Mesa di un PC Linux, che emula i formati mobili, e disattiva ASTC ed ETC.
+  - Di conseguenza le texture UASTC della v37 sul Quest vengono trascodificate in **BC7** invece che in ASTC 4×4.
+  - ❓ Non verificato se il Quest gestisca BC7 direttamente oppure lo decomprima nel driver. Nel secondo caso la memoria video non scenderebbe affatto e il caricamento sarebbe più pesante.
+- 💡 Correzione proposta, non applicata: dopo il rilevamento, se il browser è quello del Quest (`OculusBrowser` / `Quest` nello user agent), rimettere ASTC (ed ETC2) come formati attivi. Poi ripetere B1 e B2 **nella stessa sessione**, una dopo l'altra.
+- Quindi la stima della memoria della v37 sul Quest (circa 64–69 MB, calcolata per ASTC) **non è ancora confermata** sul visore.
