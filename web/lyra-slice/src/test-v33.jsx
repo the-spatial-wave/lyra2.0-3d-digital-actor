@@ -272,9 +272,9 @@ async function runTest36() {
   try {
     PERF.phase = null; PERF.log = {}; DIAG.lines = null; DIAG.file = '';
     F()?.reset(); if (T()) { T().idle.on = false; T().setPosture(null); } setExpr(EXP.names[0]); RIP.expr = 'neutra'; RIP.pose = null;
-    for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG v36 via tra ${s} s`; await sleep(1000); }
+    for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG modello ${state.model} via tra ${s} s`; await sleep(1000); }
     for (const [i, [p, apply]] of PH.entries()) {
-      apply(); state.compare = `DIAG v36 ${i + 1}/6 ${p}`; await wait(p === 'Wink' ? 0.2 : 1.5);
+      apply(); state.compare = `DIAG modello ${state.model} ${i + 1}/6 ${p}`; await wait(p === 'Wink' ? 0.2 : 1.5);
       PERF.phase = `${state.model}|${p}`; await wait(4); PERF.phase = null;
     }
     const res = {};
@@ -309,8 +309,8 @@ async function runTestScene() {
     PERF.phase = null; PERF.log = {}; DIAG.lines = null; DIAG.file = ''; window.__sceneGlb = null;
     for (let s = 3; s > 0; s--) { if (!ok()) return; state.compare = `DIAG scene via tra ${s} s`; await sleep(1000); }
     for (const [i, [name, lab]] of SC.entries()) {
-      state.compare = `DIAG scene ${i + 1}/${SC.length} ${lab} carico…`; await openScene(name); sceneRestart();   // sempre da 0 (con la scena già aperta openScene non azzera il tempo)
-      await wait(1); PERF.phase = `${state.model}|${lab}`; state.compare = `DIAG scene ${i + 1}/${SC.length} ${lab} misura`;
+      state.compare = `DIAG scene ${state.model} ${i + 1}/${SC.length} ${lab} carico…`; await openScene(name); sceneRestart();   // sempre da 0 (con la scena già aperta openScene non azzera il tempo)
+      await wait(1); PERF.phase = `${state.model}|${lab}`; state.compare = `DIAG scene ${state.model} ${i + 1}/${SC.length} ${lab} misura`;
       while (SCENE.playing && SCENE.name === name) { if (!ok()) throw 0; await sleep(100); }
       PERF.phase = null;
     }
@@ -582,7 +582,8 @@ initScenePlayer({
   expr: (n) => { const e = Object.keys(EXPRESSIONS).find((x) => x === n || x.split(' ')[0] === n); return e ? EXPRESSIONS[e] : {}; },   // 12/12: chiave "espressione" nelle scene (E0–E7)
   setup: async (d) => {   // configurazione dichiarata nella scena (modello, capelli, acconciatura, luce)
     // L8 SCENA 02: ?scene_glb=v33 fa recitare la scena a un altro modello (il file della scena resta invariato)
-    const mod = window.__sceneGlb || new URLSearchParams(location.search).get('scene_glb') || d.modello;   // pulsanti "Scena 02 · v33/v34" > URL > file
+    let mod = window.__sceneGlb || new URLSearchParams(location.search).get('scene_glb') || d.modello;   // pulsanti "Scena 02 · v33/v34" > URL > file
+    if (mod === 'v36' && state.model === 'v37') mod = 'v37';   // 21/12 prova B: la v37 è la copia KTX2 della v36 (stessa geometria): le scene della v36 restano sulla v37
     if (mod && state.model !== mod) { const s0 = window.__t33?.scene; chooseModel(mod, true); for (let i = 0; i < 100 && window.__t33?.scene === s0; i++) await sleep(100); }
     if (d.capelli) chooseHair(d.capelli);
     if (d.luce) chooseLight(d.luce);
@@ -1658,7 +1659,7 @@ function VRPanel() {
     pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.filter((g) => !g[2]).map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],
-      ['▶ Test v36 (~35 s)', runTest36, !!state.compare && state.compare.startsWith('DIAG v36')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }],
+      [`▶ Test ${state.model} (~35 s)`, runTest36, !!state.compare && state.compare.startsWith('DIAG modello')], ['▶ Test scene (~100 s)', runTestScene, !!state.compare && state.compare.startsWith('DIAG scene')], ['✕ Chiudi risultati', () => { DIAG.lines = null; }],
       ['▶ Test Hz (~4 min)', runTestHz, !!state.compare && state.compare.startsWith('DIAG Hz')]],   // 20/12 prova A: 120 contro 72 Hz   // diagnosi storiche: archivio del PC
   };
   const sec = RIP.debug ? 'debug' : cur;
