@@ -131,7 +131,7 @@ export function compila(scheda, tl, moduli) {
     nome: scheda.nome || `Scheda ${scheda.id}`,
     versione: 1,
     riferimento: `compilata dalla scheda «${scheda.id}» con ${moduli.nome} (v${moduli.versione}); voce ${scheda.voce.clip}`,
-    durata, formato: rip.formato || '9:16', modello: rip.modello || 'v36', capelli: rip.capelli || 'v52',
+    durata, formato: rip.formato || '9:16', modello: rip.modello || 'v36', capelli: rip.capelli || 'v53',
     acconciatura: rip.acconciatura || 'v1_ok_rifinito', luce: rip.luce || 'v41',
     voce: { bocca: scheda.voce.bocca || 'M', vita: scheda.voce.vita || 'sobria' },
     confronto: null, uscita: 'ultima',

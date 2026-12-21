@@ -224,7 +224,7 @@ export function schedaImportata({ id, tl, file }) {
     nota: `Copione da una registrazione caricata (${file || 'audio'}): l'audio è il riferimento della timeline e del labiale, le pause sono quelle registrate. Gesti da agganciare alle parole in Produzione.`,
     voce: { clip: `importati:${id}`, bocca: 'M', vita: 'sobria' },
     inizio_parlato: 1.4, posa: 'G36b_presenza',
-    ripresa: { modello: 'v36', capelli: 'v52', acconciatura: 'v1_ok_rifinito', luce: 'v41', formato: '9:16' },
+    ripresa: { modello: 'v36', capelli: 'v53', acconciatura: 'v1_ok_rifinito', luce: 'v41', formato: '9:16' },
     camera: [{ t: 0, dur: 0, az: 0, dist: 1.25, h: 1.66, look: 1.45, fov: 40, nota: 'mezzo busto, camera ferma all\'altezza degli occhi (come R2)' }],
     battute: tl.battute.map((b) => ({ testo: b.testo, pausa_dopo: b.pausa_dopo })),
     finale: 'LYRA_Signature_Smile_70',

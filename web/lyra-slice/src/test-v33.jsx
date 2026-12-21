@@ -329,7 +329,7 @@ async function runTestScene() {
       ktx2: window.__ktx2?.workerConfig ?? null,
       // 21/12: formato GPU effettivo delle texture dei materiali (37808 = ASTC 4×4, 36492 = BC7, 33776/33779 = S3TC; conteggio per uso nei materiali)
       formatiTexture: (() => { const s = {}; window.__t33?.scene?.traverse((o) => { for (const m of (o.material ? [].concat(o.material) : [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'alphaMap', 'emissiveMap']) { const t = m[k]; if (!t) continue; const f = t.isCompressedTexture ? String(t.format) : 'non compresse'; s[f] = (s[f] || 0) + 1; } }); return s; })(),
-      download: performance.getEntriesByType('resource').filter((e) => /\.glb$|\.ktx2$|capelli_v52_\w+\.webp$/.test(e.name)).map((e) => ({ file: e.name.split('/').pop(), ms: Math.round(e.duration), byte: e.transferSize || e.encodedBodySize })) };
+      download: performance.getEntriesByType('resource').filter((e) => /\.glb$|\.ktx2$|capelli_v5\d_\w+\.webp$/.test(e.name)).map((e) => ({ file: e.name.split('/').pop(), ms: Math.round(e.duration), byte: e.transferSize || e.encodedBodySize })) };
     window.__diag = out; console.table(res);
     DIAG.title = `${state.model} scene fps/min/p95`;
     DIAG.lines = SC.map(([, lab]) => { const r = res[`${state.model}|${lab}`] || {}; return `${lab.padEnd(7)} ${r.fps | 0} min ${r.fpsMin ?? '–'} p95 ${r.ftP95 ?? '–'}`; });
@@ -596,7 +596,7 @@ initScenePlayer({
     let mod = window.__sceneGlb || new URLSearchParams(location.search).get('scene_glb') || d.modello;   // pulsanti "Scena 02 · v33/v34" > URL > file
     if (mod === 'v36' && state.model === 'v37') mod = 'v37';   // 21/12 prova B: la v37 è la copia KTX2 della v36 (stessa geometria): le scene della v36 restano sulla v37
     if (mod && state.model !== mod) { const s0 = window.__t33?.scene; chooseModel(mod, true); for (let i = 0; i < 100 && window.__t33?.scene === s0; i++) await sleep(100); }
-    if (d.capelli) chooseHair(d.capelli);
+    if (d.capelli) chooseHair(d.capelli === 'v52' ? HAIR_CUR : d.capelli);   // 21/12: le scene salvate con la V5.2 recitano con il tono attuale (V5.3, scelta dell'utente)
     if (d.luce) chooseLight(d.luce);
     if (d.acconciatura && HE.presetName !== d.acconciatura) { const j = await fetchHairPreset(d.acconciatura); if (j) setHairStyle(j.stile || {}, j.name || d.acconciatura); }
   },
@@ -640,8 +640,11 @@ function chooseLight(k) {
 // (R occlusione → aoMap, solo luce ambiente; G roughness). Geometria, UV, normali personalizzate e card non cambiano.
 // V5.1 (04/12): variante con fibre più morbide, radici/interno più profondi, punte bionde, roughness più alta, bordi a fibre
 // V5.2 (04/12): V5.1 più uniforme (interno quasi come l'esterno, radici più leggere, meno chiazze, riflesso meno a nastro)
-const HAIR_MODES = { v34: 'v34 (rif.)', v5: 'V5', v51: 'V5.1', v52: 'V5.2' };
-const HAIR = { mode: HAIR_MODES[params.get('hair')] ? params.get('hair') : START && !params.has('hair') ? 'v52' : 'v34', tex: {}, orig: new WeakMap() };
+// V5.3 (21/12): V5.2 con il tono «D deciso» scelto dall'utente (più arancio, video di riferimento 1): colore × #FFC8A4 in lineare,
+// alfa/normali/ORM identici (scripts/crea-capelli-v53.mjs). È il tono attuale di Lyra; la V5.2 resta nell'Archivio.
+const HAIR_MODES = { v34: 'v34 (rif.)', v5: 'V5', v51: 'V5.1', v52: 'V5.2', v53: 'V5.3' };
+const HAIR_CUR = 'v53';
+const HAIR = { mode: HAIR_MODES[params.get('hair')] ? params.get('hair') : START && !params.has('hair') ? HAIR_CUR : 'v34', tex: {}, orig: new WeakMap() };
 const HAIR_KTX2 = new Set(['v52']);   // 20/12 prova B: varianti dei capelli con le mappe anche in KTX2 (public/v5/*.ktx2, UASTC), solo per la v37
 function hairTex(k) {
   if (state.model === 'v37' && KTX2 && HAIR_KTX2.has(k)) {   // si applicano quando sono pronte tutte e tre

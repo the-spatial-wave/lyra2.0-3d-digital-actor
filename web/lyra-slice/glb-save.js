@@ -4,7 +4,7 @@
 //   GET  /__glb/file?nome=<file>           → uno dei file (prova di reimportazione in pagina)
 // Il GLB è una COPIA del GLB in uso (public/): mesh, ossa, morph e texture restano quelle del file, compressione meshopt e
 // texture WebP comprese. Si aggiungono: 1 animazione (rotazioni/posizioni/scale delle ossa e pesi dei morph che si muovono
-// o differiscono dal riposo, 30 fotogrammi al secondo), i capelli come nella Sala (geometria con l'acconciatura e mappe V5.2
+// o differiscono dal riposo, 30 fotogrammi al secondo), i capelli come nella Sala (geometria con l'acconciatura e mappe dei capelli in uso (V5.3 dal 21/12)
 // con taglio dell'alfa 0,1 come a schermo). La voce non può stare nel glTF (nessun audio letto dai visori): WAV accanto,
 // già allineato all'istante 0 dell'animazione. Mai sovrascritto nulla: numerazione vNN, scrittura con flag wx.
 import fs from 'node:fs';
@@ -73,7 +73,7 @@ export async function costruisciGLB(c) {
     j += n;
   }
 
-  // capelli come nella Sala: geometria con l'acconciatura (stessi tipi del GLB) e mappe V5.2
+  // capelli come nella Sala: geometria con l'acconciatura (stessi tipi del GLB) e mappe dei capelli in uso (V5.3 dal 21/12)
   let capelli = null;
   if (c.capelli?.geo && c.capelli.nodo != null) {
     const node = nodes[c.capelli.nodo], prim = node?.getMesh()?.listPrimitives()[0]; if (!prim) throw new Error('mesh dei capelli non trovata');
@@ -81,7 +81,7 @@ export async function costruisciGLB(c) {
     const typ = { 2: 'VEC2', 3: 'VEC3', 4: 'VEC4' };
     for (const k of ['POSITION', 'NORMAL', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0']) prim.setAttribute(k, acc(g[k], typ[g[k].size]));
     prim.setIndices(acc(g.indici, 'SCALAR'));
-    const mat = prim.getMaterial(), tx = safe(c.capelli.texture || 'v52');
+    const mat = prim.getMaterial(), tx = safe(c.capelli.texture || 'v53');
     if (tx !== 'v34') {
       const img = (k) => { const f = path.join(PUB, 'v5', `capelli_${tx}_${k}.webp`); if (!fs.existsSync(f)) throw new Error('texture capelli mancante: ' + f); return doc.createTexture(`capelli_${tx}_${k}`).setImage(fs.readFileSync(f)).setMimeType('image/webp'); };
       const d = img('d'), n = img('n'), orm = img('orm');

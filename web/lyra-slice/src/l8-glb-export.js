@@ -122,7 +122,7 @@ export async function exportGLB({ gl, onStatus = () => {} }) {
       scena: SCENE.name, titolo: String(SCENE.data.nome || SCENE.name).split(' · ')[0], durata: dur, fps: FPS, glb: T.gltfUrl, modello: T.which,
       tempi, nodi: M.nodi.map((x) => x.i), morph: M.morph.map(({ i, n }) => ({ i, n })),
       Q: b64(Q), P: b64(P), S: b64(S), W: b64(W),
-      capelli: M.capelli ? { nodo: M.ci, texture: window.__hairMode || 'v52', acconciatura: window.__he?.HE?.presetName || null, geo: capelliGeo(M.capelli) } : null,
+      capelli: M.capelli ? { nodo: M.ci, texture: window.__hairMode || 'v53', acconciatura: window.__he?.HE?.presetName || null, geo: capelliGeo(M.capelli) } : null,
       voce: voce ? { sr: voce.sr, canali: voce.canali, battute: voce.battute, wav: b64(voce.bytes) } : null,
       sguardo: 'spettatore fermo in piedi: occhi a 1,6 m dal pavimento, 1,8 m davanti a Lyra',
       registrazione: { campioni: cap.length, buchi, pausaMax_s: +best.pm.toFixed(3), tentativi: best.n, fpsMedi: +(cap.length / (cap[cap.length - 1].t - cap[0].t)).toFixed(1) },
