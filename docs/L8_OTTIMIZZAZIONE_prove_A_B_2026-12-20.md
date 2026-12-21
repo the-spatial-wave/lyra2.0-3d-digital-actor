@@ -18,10 +18,19 @@ Gli **scatti visibili** li annoti tu durante il test: il tabellone mostra in ogn
 
 | Frequenza | Scena | FPS medi (giro 1 / 2) | p95 | p99 | scatti | applicati / osservati | visibili? |
 |---|---|---|---|---|---|---|---|
-| 120 | Mi presento | | | | | | |
-| 120 | Gesti v36c | | | | | | |
-| 72 | Mi presento | | | | | | |
-| 72 | Gesti v36c | | | | | | |
+| 120 | Mi presento | 64,1 / 63,4 | 20,9 / 21,5 ms | 25,2 / 26,9 ms | 795 / 775 (93 % / 91 % dei fotogrammi) | 120 / 66–65 Hz | ❓ |
+| 120 | Gesti v36c | 71,0 / 70,9 | 18,4 / 18,5 ms | 22,7 / 22,2 ms | 1956 / 1959 (80 % / 80 %) | 120 / 72 Hz | ❓ |
+| 72 | Mi presento | 65,8 / 65,1 | 22,5 / 22,6 ms | 27,3 / 26,7 ms | 62 / 70 (7,0 % / 8,0 %) | 72 / 69–68 Hz | ❓ |
+| 72 | Gesti v36c | 68,3 / 68,2 | 21,3 / 21,1 ms | 25,4 / 25,1 ms | 132 / 123 (5,6 % / 5,2 %) | 72 / 71 Hz | ❓ |
+
+**Esito (✅ misurato sul Quest il 21/12, file `reports/lyra2/diag/L8_diag_fps_2026-12-21T06-07-43.json`, modello v36, luce V4.1, capelli V5.2, `v1_ok_rifinito`, Lyra lontana)**
+- ✅ La frequenza chiesta viene **applicata** in tutti e quattro i giri (`session.frameRate` = 120, 72, 120, 72), senza errori.
+- ✅ A 120 Hz la scena **non regge i 120**: si osservano 65–72 Hz, con un fotogramma mediano di 13,8–15,4 ms contro gli 8,3 ms necessari. Quasi tutti i fotogrammi (80–93 %) superano la soglia di scatto della frequenza (12,5 ms).
+- ✅ A 72 Hz gli FPS sono **praticamente gli stessi** (R2 circa 65 contro 64; gesti circa 68 contro 71) e i fotogrammi fuori soglia (20,8 ms) scendono al 5–8 %.
+- I due giri della stessa frequenza danno valori molto vicini, quindi il riscaldamento del visore non ha falsato il confronto.
+- Gli scatti sono definiti rispetto alla frequenza chiesta, quindi le percentuali delle due frequenze non si confrontano alla pari. A 120 Hz conta che la cadenza effettiva è circa la metà di quella chiesta.
+- 💡 Conclusione proposta: **72 Hz come frequenza della Sala in VR**. Alzare la frequenza non porta fotogrammi in più, e il budget da rispettare resta 13,9 ms, che oggi si supera nel 5–8 % dei fotogrammi (p95 circa 21–23 ms).
+- ❓ Scatti visibili: da annotare con le tue impressioni.
 
 ## Prova B — v37 sperimentale con texture KTX2
 
@@ -117,6 +126,13 @@ Il file `exports/glb/quest3/lyra2_quest3_v37_L8_ktx2.glb` (27.518.620 byte, copi
 1. `quest.html` → **B1** (v36): Entra in VR → 🛠 Debug → ▶ Test scene.
 2. **B2** (v37), alla stessa frequenza: lo stesso test, poi guardare da vicino pelle, occhi, bocca e ciocche.
 3. Leggerò i due file in `reports/lyra2/diag/`: FPS, p95/p99, formato ASTC, tempi di download.
+
+**Correzione del 21/12 (prima prova non valida).**
+- I collegamenti B1 e B2 non mostravano il pulsante VR: aggiunto `&vr=1`.
+- Le scene di prova dichiarano nel loro file `"modello": "v36"`. All'avvio di una scena la Sala ricaricava quindi la v36 anche dalla pagina della v37, ed è quello che l'utente ha visto in VR.
+- Corretto con `&scene_glb=v37` (e `&scene_glb=v36` in B1), un'opzione che la Sala aveva già: il file delle scene resta invariato.
+- ✅ Verificato sul PC: con «Mi presento» in riproduzione il monitor mostra LYRA V37 e la v36 non viene scaricata.
+- Nessun file della prova B è stato salvato il 21/12, quindi la prova B va ripetuta.
 
 | | FPS R2 / Gesti B / v36c | p95 | p99 | scatti visibili | download GLB |
 |---|---|---|---|---|---|
