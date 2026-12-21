@@ -327,6 +327,8 @@ async function runTestScene() {
       note: 'riproduzione intera di ogni scena (esclusi caricamento e 1 s iniziale); oltre20ms = fotogrammi sopra 20 ms', risultati: res,
       // 20/12 prova B: formati compressi che il dispositivo accetta (UASTC → ASTC se astcSupported) e download dei file del modello (Resource Timing)
       ktx2: window.__ktx2?.workerConfig ?? null,
+      // 21/12: formato GPU effettivo delle texture dei materiali (37808 = ASTC 4×4, 36492 = BC7, 33776/33779 = S3TC; conteggio per uso nei materiali)
+      formatiTexture: (() => { const s = {}; window.__t33?.scene?.traverse((o) => { for (const m of (o.material ? [].concat(o.material) : [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'alphaMap', 'emissiveMap']) { const t = m[k]; if (!t) continue; const f = t.isCompressedTexture ? String(t.format) : 'non compresse'; s[f] = (s[f] || 0) + 1; } }); return s; })(),
       download: performance.getEntriesByType('resource').filter((e) => /\.glb$|\.ktx2$|capelli_v52_\w+\.webp$/.test(e.name)).map((e) => ({ file: e.name.split('/').pop(), ms: Math.round(e.duration), byte: e.transferSize || e.encodedBodySize })) };
     window.__diag = out; console.table(res);
     DIAG.title = `${state.model} scene fps/min/p95`;
@@ -1020,7 +1022,21 @@ function makeIdle(scene, clip) {
 
 // 20/12 prova B: un solo KTX2Loader (transcoder Basis in public/basis/, copiato da three), formati scelti in base alla GPU.
 let KTX2 = null;
-function ktx2For(gl) { if (!KTX2) { KTX2 = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl); window.__ktx2 = KTX2; } return KTX2; }
+function ktx2For(gl) {
+  if (!KTX2) {
+    KTX2 = new KTX2Loader().setTranscoderPath('/basis/').detectSupport(gl); window.__ktx2 = KTX2;
+    // 21/12 prova B: il browser del Quest si presenta come «Linux, non Android» ed espone ASTC+ETC2+BC7+S3TC; three.js lo scambia per un
+    // driver Mesa che emula i formati mobili e spegne ASTC/ETC (UASTC → BC7). Sul Quest ASTC è nativo: lo si riattiva solo lì,
+    // e solo se l'estensione c'è davvero (il worker legge questa configurazione al primo caricamento). PC e sito: invariati.
+    const c = KTX2.workerConfig;
+    if (c && /OculusBrowser|Quest/.test(navigator.userAgent)) {
+      c.astcSupported = !!gl.extensions.has('WEBGL_compressed_texture_astc');
+      c.etc2Supported = !!gl.extensions.has('WEBGL_compressed_texture_etc');
+      c.lyraQuestAstc = c.astcSupported;   // annotato nel file della prova
+    }
+  }
+  return KTX2;
+}
 function Lyra({ which }) {
   const posRef = useRef(null);   // 12/12: VR vicina/lontana
   useFrame(() => { const g = posRef.current; if (g) g.position.z = VRVIEW.near ? VRVIEW.zNear : LYRA_POS[2]; });

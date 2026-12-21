@@ -158,3 +158,9 @@ Test Hz ripetuto sulla v37, nella stessa forma della prova A sulla v36 (FPS dei 
   - ❓ Non verificato se il Quest gestisca BC7 direttamente oppure lo decomprima nel driver. Nel secondo caso la memoria video non scenderebbe affatto e il caricamento sarebbe più pesante.
 - 💡 Correzione proposta, non applicata: dopo il rilevamento, se il browser è quello del Quest (`OculusBrowser` / `Quest` nello user agent), rimettere ASTC (ed ETC2) come formati attivi. Poi ripetere B1 e B2 **nella stessa sessione**, una dopo l'altra.
 - Quindi la stima della memoria della v37 sul Quest (circa 64–69 MB, calcolata per ASTC) **non è ancora confermata** sul visore.
+
+**Correzione ASTC (approvata dall'utente il 21/12, applicata)**
+- In `ktx2For()`, solo con `OculusBrowser`/`Quest` nello user agent, ASTC ed ETC2 vengono riattivati, ma solo se l'estensione WebGL c'è davvero. Il file della prova lo annota con `ktx2.lyraQuestAstc: true`.
+- Il test scene ora registra anche `formatiTexture`, cioè il formato GPU effettivo delle texture nei materiali: 37808 = ASTC 4×4, 36492 = BC7.
+- ✅ Sul PC non cambia nulla: niente ASTC, tutte le 55 texture usate nei materiali sono BC7, nessun errore.
+- ❓ Sul Quest: da verificare con B1 e poi B2 nella stessa sessione.
