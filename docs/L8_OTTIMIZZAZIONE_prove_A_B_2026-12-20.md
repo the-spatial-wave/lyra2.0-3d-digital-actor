@@ -163,4 +163,19 @@ Test Hz ripetuto sulla v37, nella stessa forma della prova A sulla v36 (FPS dei 
 - In `ktx2For()`, solo con `OculusBrowser`/`Quest` nello user agent, ASTC ed ETC2 vengono riattivati, ma solo se l'estensione WebGL c'è davvero. Il file della prova lo annota con `ktx2.lyraQuestAstc: true`.
 - Il test scene ora registra anche `formatiTexture`, cioè il formato GPU effettivo delle texture nei materiali: 37808 = ASTC 4×4, 36492 = BC7.
 - ✅ Sul PC non cambia nulla: niente ASTC, tutte le 55 texture usate nei materiali sono BC7, nessun errore.
-- ❓ Sul Quest: da verificare con B1 e poi B2 nella stessa sessione.
+- ✅ Sul Quest funziona: vedi la terza sessione.
+
+**Risultati del 21/12, terza sessione: B1 e B2 di seguito, a 2 minuti di distanza, 120 Hz** (✅ misurato; `L8_diag_fps_2026-12-21T06-34-02.json` v36, `…06-36-15.json` v37)
+
+| | FPS R2 / Gesti B / v36c | p95 | p99 | fotogrammi oltre 20 ms | download GLB | download capelli |
+|---|---|---|---|---|---|---|
+| v36 | 62,4 / 66,1 / 70,0 | 21,7 / 20,3 / 18,8 ms | 27,2 / 23,4 / 23,5 ms | 73 / 144 / 77 | 8,9 MB in 3,2 s | WebP 1,4 MB, circa 0,8 s |
+| v37 | **55,3** / 69,8 / 67,0 | 23,6 / 19,3 / 20,3 ms | 27,8 / 24,2 / 25,4 ms | 151 / 98 / 128 | 27,5 MB in **5,8 s** | KTX2 6,3 MB, circa 1,2 s |
+
+- ✅ **Formato sul Quest ora corretto**: 38 usi in **ASTC 4×4** (37808), 15 in ETC2 RGB (37492) e 2 in ETC2 RGBA (37496), cioè le mappe ETC1S. Sulla v36 tutte le 55 sono non compresse, cioè RGBA8.
+- **FPS: nessun guadagno.** I gesti vanno pari, con differenze nei due sensi entro la variabilità.
+- La **R2 «Mi presento» è più lenta sulla v37 in tutte e tre le sessioni**: 57,8 (BC7), 59,7 e 55,6 (test Hz), 55,3 (ASTC), contro 62,4–66,5 della v36.
+- ❓ Causa non trovata. Geometria, ossa e morph sono identici, verificati accessorio per accessorio. Le texture compresse costano meno banda, non di più. La R2 dura solo 13 s, ma il calo si ripete ogni volta.
+- **Caricamento**: v37 più lenta di circa 2,6 s sul Wi-Fi (27,5 contro 8,9 MB). In una pubblicazione online il peso del file conta il triplo.
+- **Memoria video**: ancora una **stima**, perché il browser non espone la memoria della GPU. Con i formati ora confermati sul visore, la v37 si colloca intorno a **60–69 MB contro i 265–287 MB della v36**. Le mappe ETC1S in ETC2 RGB costano metà di quanto avevo stimato per loro. L'obiettivo di 50–60 MB resta da verificare.
+- ❓ Impressioni a vista (pelle, occhi, bocca, ciocche, scatti): da annotare dall'utente.
