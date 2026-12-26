@@ -96,7 +96,8 @@ export function createAlive(scene) {
       [B.l_eye, B.r_eye].forEach((e, i) => {
         e.b.getWorldPosition(_v);
         const dir = _p.clone().sub(_v).normalize().applyQuaternion(_Ri);
-        dir.x += st.sacc.x; dir.y += st.sacc.y; dir.normalize();
+        const sk = window.__scene?.SCENE?.on ? window.__scene.SCENE.data?.saccadi ?? 1 : 1;   // 26/12: «saccadi» nella scena (0–1) = sguardo più fermo; assente = come prima
+        dir.x += st.sacc.x * sk; dir.y += st.sacc.y * sk; dir.normalize();
         // l'occhio parte dalla rotazione già data dalla testa: si compensa togliendo quella della testa
         const target = aimQuat(dir, THREE.MathUtils.degToRad(30), THREE.MathUtils.degToRad(20));
         const headOnly = new THREE.Quaternion().identity().slerp(st.headQ, aliveFlags.head ? 1 : 0);

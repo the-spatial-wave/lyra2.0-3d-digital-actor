@@ -16,6 +16,7 @@ import { createAlive, aliveFlags } from './alive.js';
 // L7-A (sperimentale): A = lip-sync acustico attuale, B = timeline temporizzata; stesso WAV e stesso modello
 import { playFile, stopLip, updateLip, lipState, startMic } from './lipsync.js';   // startMic: «La mia voce in diretta» (come il viewer v32)
 import { MIC, micStart, micStop, micCancel, micActive } from './mic-c1.js';   // L7 C1: microfono (sperimentale)
+import { correggiAngoli } from './l8-bocca.js';
 import { playSpeech, stopSpeech, speechWeights, speechState, loadClip, clipFile, evaluate, evaluateMix, previewAt, jawFromVowels } from './lipsync-it.js';
 // varianti di taratura delle vocali (modalità B): [etichetta, guadagno vocali, mandibola]
 const VARIANTS = [['V1 x1,0', 1, 0], ['V2 x1,3', 1.3, 0], ['V3 x1,6', 1.6, 0], ['V4 x1,3+mandibola', 1.3, 0.3]];
@@ -406,7 +407,9 @@ const RIP_SCENES = [['scena02_r2_sig', '★ R2 Signature'], ['gesti_v36b_regia_c
 const RIP_EXPR = [['neutra', 'Neutra'], ['smile70', 'Signature Smile 70%'], ['smirk', 'Signature Smirk'], ['wink', 'Signature Wink'],
   // 18/12: + le espressioni della regia B (preset LYRA_v36b_*, approvati con la regia il 17/12)
   ['p:LYRA_v36b_sguardo_caldo', 'Sguardo caldo · regia B'], ['p:LYRA_v36b_accenno_sorriso', 'Accenno di sorriso · regia B'],
-  ['p:LYRA_v36b_sopracciglio', 'Sopracciglio · regia B'], ['p:LYRA_v36b_pensa', 'Ci penso · regia B']];
+  ['p:LYRA_v36b_sopracciglio', 'Sopracciglio · regia B'], ['p:LYRA_v36b_pensa', 'Ci penso · regia B'],
+  // 26/12: espressioni del provino «Vieni nel mio palco» (dopo 2, scelto dall'utente). Quest ❓: fuori dal pannello VR
+  ['p:LYRA_palco_morbida', 'Voce morbida · palco'], ['p:LYRA_palco_sopracciglio', 'Sopracciglio complice · palco'], ['p:LYRA_palco_mezzo_sorriso', 'Mezzo sorriso complice · palco']];
 const RIP_POSES = [['G36b_presenza', 'Presenza B · regia'], ['P01_B1_R22', 'Presenza (R22)'], ['P01_B3_a', 'Pensierosa (B3 a)'], ['A2', 'A2 naturale'], ['A3', 'A3 presentatrice'], [null, 'Riposo']];
 // 18/12: GESTI della regia B (approvata 17/12, saccadi 18/12): ogni gesto è il suo tratto frontale del catalogo
 // (volto, sguardo e testa coordinati), da 1 s prima dell'entrata a 0,5 s dopo il rientro in Presenza B; poi pausa.
@@ -427,7 +430,9 @@ const ripPlay = () => { if (ripOwn()) return sceneToggle(); window.__sceneGlb = 
 const ripRestart = () => { if (ripOwn()) return sceneRestart(); ripPlay(); };
 const ripExpr = async (k) => {
   if (k.startsWith('p:')) { ripFree(); const F = window.__p01f; F?.reset(); setExpr(EXP.names[0]); RIP.expr = k;
-    F?.setSmile(await ripPreset(k.slice(2)), 0.6, RIP_EXPR.find(([x]) => x === k)?.[1]); return; }
+    F?.setSmile(await ripPreset(k.slice(2)), 0.6, RIP_EXPR.find(([x]) => x === k)?.[1]);
+    if (k.startsWith('p:LYRA_palco_')) { const j = await fetch('/__preset?name=' + k.slice(2)).then((r) => r.json()).catch(() => null); if (RIP.expr === k && j?.chiave?.testa?.incl) F?.setTilt(j.chiave.testa.incl, 0.9); }   // 26/12: + inclinazione della testa
+    return; }
   if (k === 'wink') { RIP.expr = 'wink'; window.__sceneGlb = null; ripFree(); openScene('signature_wink_prova', { autoplay: true }); return; }   // provino F verificato (testa −5°)
   ripFree(); const F = window.__p01f; F?.reset(); setExpr(EXP.names[0]); RIP.expr = k;
   if (k === 'smile70') F?.setSmile(await ripPreset('LYRA_Signature_Smile_70'), 0.8, 'Signature Smile 70%');
@@ -1224,6 +1229,7 @@ function Lyra({ which }) {
     if (state.mouthLayer === 'human') emo.write(w, { sp, speakF: EX.speakF, expr: exN, dt: Math.min(dt, 0.1), still: speechState.freezeT != null, jawOwned: speechState.active && speechState.jaw > 0 });
     pf.write(w);                                        // L8 P01-1: sorrisi e occhiolino su comando, sopra tutti gli strati
     voltoWrite(w);                                      // L8 19/12: chiavi di microespressione della scena (scarti sopra tutto; scene senza chiavi: invariato)
+    if (sp) correggiAngoli(w);                          // L8 26/12 bocca C: gli angoli non cadono mentre parla (?bocca=A = labiale di prima)
     }
     for (const m of targets) { m.morphTargetInfluences.fill(0); for (const n in w) { const i = m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = w[n]; } }
     if (RIP.winkMeter) { const P = window.__palp || (window.__palp = { on: false, l: 0, r: 0, n: 0 });   // misura wink# (Debug): palpebre reali della mesh durante l'occhiolino
@@ -1366,9 +1372,9 @@ if (typeof window !== 'undefined') {
 if (typeof window !== 'undefined') window.addEventListener('resize', () => setTimeout(reframe, 50));
 
 // Repertorio (19/12): le stesse funzioni di prima (ripSelect, ripExpr, ripPose, ripGesture), presentate a schede.
-const SC_INFO = { scena02_r2_sig_presento_v6: ['Mi presento', 'Ripresa 6 · voce di Sara'], gesti_v36b_regia_catalogo_saccadi: ['Catalogo regia B', 'Cinque gesti · senza voce'],
+const SC_INFO = { vieni_palco_v1: ['Vieni nel mio palco', 'Bocca C · voce di Sara'], scena02_r2_sig_presento_v6: ['Mi presento', 'Ripresa 6 · voce di Sara'], gesti_v36b_regia_catalogo_saccadi: ['Catalogo regia B', 'Cinque gesti · senza voce'],
   scena02_r2_sig: ['R2 Signature', 'Scena 02 · ripresa 2 · voce di Sara'], regia_catalogo_v36: ['Catalogo regia', '12 espressioni v36 · senza voce'] };
-const SC_ORDER = [...['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n)), 'regia_catalogo_v36'];   // 20/12 (3): + Catalogo regia (prima in Produzione e Archivio)
+const SC_ORDER = [...['scena02_r2_sig_presento_v6', 'gesti_v36b_regia_catalogo_saccadi', 'scena02_r2_sig'].filter((n) => RIP_SCENES.some(([k]) => k === n)), 'regia_catalogo_v36', 'vieni_palco_v1'];   // 20/12 (3): + Catalogo regia (prima in Produzione e Archivio)
 const SC_DUR = {};
 if (typeof window !== 'undefined') for (const n of SC_ORDER) fetch(`/scene/${n}.json`).then((r) => r.json()).then((d) => { SC_DUR[n] = d.durata; }).catch(() => {});
 const TABS = [['scene', 'Scene'], ['espr', 'Espressioni'], ['pose', 'Pose'], ['gesti', 'Gesti']];
@@ -1532,7 +1538,7 @@ function Panel({ part = 'side', voltoOpen }) {
         {RIPRESE.list.length > 0 && <div className="st-sub">Riprese con il volto ritoccato</div>}
         {RIPRESE.list.map((r) => { const [a, b] = infoRipresa(r.nome, r.base, r.titolo); return item(r.nome, SCENE.on && SCENE.name === r.nome, a, `${b} · ${r.chiavi} ${r.chiavi === 1 ? 'chiave' : 'chiavi'}`, fmtDur(r.durata), () => ripSelect(r.nome)); })}
         <div className="hint">Scegli una scena e premi ▶ Riproduci sotto il monitor.</div></div>}
-      {tab === 'espr' && <div className="st-grid2">{RIP_EXPR.map(([k, l]) => item(k, ripExprOn(k), l.replace(' · regia B', '').replace('Signature ', ''), l.includes('regia B') ? 'regia B' : l.includes('Signature') ? 'Signature' : '', null, () => ripExpr(k)))}
+      {tab === 'espr' && <div className="st-grid2">{RIP_EXPR.map(([k, l]) => item(k, ripExprOn(k), l.replace(/ · (regia B|palco)/, '').replace('Signature ', ''), l.includes('regia B') ? 'regia B' : l.includes('· palco') ? 'nuova · bocca C' : l.includes('Signature') ? 'Signature' : '', null, () => ripExpr(k)))}
         <div className="hint">Le espressioni si provano a scena chiusa.</div></div>}
       {tab === 'pose' && <div className="st-list">{RIP_POSES.map(([p, l]) => item(String(p), !SCENE.on && RIP.pose === p, l, '', null, () => ripPose(p)))}
         <div className="hint">Le pose si provano a scena chiusa.</div></div>}
@@ -1683,7 +1689,7 @@ function VRPanel() {
   const SECTIONS = {
     scene: [...pad(RIP_SCENES.map(([n, l]) => [l, () => ripSelect(n), SCENE.on && SCENE.name === n])),
       [ripOwn() && SCENE.playing ? '⏸ Pausa' : '▶ Play', ripPlay, ripOwn() && SCENE.playing], ['⏮ Riparti', ripRestart], ['✕ Chiudi scena', closeScene]],
-    espr: RIP_EXPR.map(([k, l]) => [l, () => ripExpr(k), ripExprOn(k)]),
+    espr: RIP_EXPR.filter(([k]) => !k.startsWith('p:LYRA_palco_')).map(([k, l]) => [l, () => ripExpr(k), ripExprOn(k)]),
     pose: [...pad(RIP_POSES.map(([p, l]) => [l, () => ripPose(p), !SCENE.on && RIP.pose === p])), ...RIP_GESTI.filter((g) => !g[2]).map(([k, l]) => ['👋 ' + l, () => ripGesture(k), !!RIP.gesture && RIP.gesture.key === k])],
     debug: [[RIP.winkMeter ? 'Misura wink#: ON' : 'Misura wink#', () => { RIP.winkMeter = !RIP.winkMeter; if (window.__palp) window.__palp.n = 0; }, RIP.winkMeter],
       ['Frase di prova (Sara)', () => { ripFree(); say('it01'); }], ['■ Ferma audio', () => { DIAG.lines = null; speakStop(); }],

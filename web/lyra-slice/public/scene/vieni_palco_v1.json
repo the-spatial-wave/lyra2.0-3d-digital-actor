@@ -1,0 +1,163 @@
+{
+ "nome": "Vieni nel mio palco · v1",
+ "versione": 1,
+ "etichetta": "Vieni nel mio palco",
+ "riferimento": "provino «dopo 2» scelto dall’utente il 26/12: sguardo diretto, sopracciglio prima della domanda, mezzo sorriso dopo",
+ "durata": 9.4,
+ "formato": "1:1",
+ "modello": "v36",
+ "capelli": "v53",
+ "acconciatura": "v1_ok_rifinito",
+ "luce": "v41",
+ "voce": {
+  "bocca": "M",
+  "vita": "sobria"
+ },
+ "confronto": null,
+ "uscita": "ultima",
+ "tracce": {
+  "parlato": [
+   {
+    "t": 1,
+    "clip": "scene:vieni_palco"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "dur": 0,
+    "az": 0,
+    "dist": 0.95,
+    "h": 1.62,
+    "look": 1.61,
+    "fov": 26,
+    "x": 0
+   }
+  ],
+  "corpo": [
+   {
+    "t": 0,
+    "dur": 0,
+    "posa": "G36b_presenza"
+   }
+  ],
+  "espressioni": [
+   {
+    "t": 0,
+    "dur": 0,
+    "ricetta": "riposo"
+   },
+   {
+    "t": 0.6,
+    "dur": 0.55,
+    "ease": "morbida",
+    "preset": "LYRA_palco_morbida"
+   },
+   {
+    "t": 6.05,
+    "dur": 0.9,
+    "ease": "morbida",
+    "preset": "LYRA_palco_mezzo_sorriso"
+   }
+  ],
+  "testa": [
+   {
+    "t": 0,
+    "dur": 0,
+    "incl": 0,
+    "annuisce": 0,
+    "gira": 0
+   },
+   {
+    "t": 0.85,
+    "dur": 0.4,
+    "ease": "morbida",
+    "annuisce": 2.4,
+    "incl": 0,
+    "gira": 0
+   },
+   {
+    "t": 1.6,
+    "dur": 0.5,
+    "ease": "morbida",
+    "annuisce": 0.4,
+    "incl": 0,
+    "gira": 0
+   },
+   {
+    "t": 3.75,
+    "dur": 0.5,
+    "ease": "morbida",
+    "annuisce": -2,
+    "incl": 1.5,
+    "gira": 0
+   },
+   {
+    "t": 5.3,
+    "dur": 0.6,
+    "ease": "morbida",
+    "annuisce": 1.4,
+    "incl": 0,
+    "gira": 0
+   },
+   {
+    "t": 6.1,
+    "dur": 1.05,
+    "ease": "morbida",
+    "annuisce": 0.8,
+    "incl": -8.5,
+    "gira": 0
+   }
+  ],
+  "occhi": [
+   {
+    "t": 0,
+    "dur": 0,
+    "tipo": "sguardo",
+    "camera": true
+   }
+  ],
+  "volto_chiavi": [
+   {
+    "t": 3.62,
+    "entrata": 0.07,
+    "tenuta": 0.03,
+    "uscita": 0.14,
+    "k": 1,
+    "pesi": {
+     "eyeBlinkLeft": 0.88,
+     "eyeBlinkRight": 0.88
+    },
+    "nota": "battito"
+   },
+   {
+    "t": 3.85,
+    "entrata": 0.26,
+    "tenuta": 1.25,
+    "uscita": 0.75,
+    "k": 1,
+    "pesi": {
+     "browInnerUp": 0.26,
+     "browOuterUpLeft": 1.0,
+     "browOuterUpRight": 0.9,
+     "eyeWideLeft": 0.07,
+     "eyeWideRight": 0.06
+    },
+    "nota": "sopracciglio prima della domanda"
+   },
+   {
+    "t": 8.1,
+    "entrata": 0.07,
+    "tenuta": 0.03,
+    "uscita": 0.14,
+    "k": 1,
+    "pesi": {
+     "eyeBlinkLeft": 0.88,
+     "eyeBlinkRight": 0.88
+    },
+    "nota": "battito"
+   }
+  ]
+ },
+ "saccadi": 0.3
+}

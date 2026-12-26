@@ -1,0 +1,16 @@
+{
+  "name": "LYRA_palco_morbida",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "provino «Vieni. Entra nel mio palco», dopo 2 (scelto il 26/12)",
+  "pesi": {
+    "eyeBlinkLeft": 0.08,
+    "eyeBlinkRight": 0.08,
+    "mouthSmileLeft": 0.42,
+    "mouthSmileRight": 0.36,
+    "cheekSquintLeft": 0.24,
+    "cheekSquintRight": 0.2,
+    "eyeSquintLeft": 0.14,
+    "eyeSquintRight": 0.12
+  }
+}

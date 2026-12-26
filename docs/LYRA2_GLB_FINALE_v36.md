@@ -46,3 +46,16 @@ Il «📦 Esporta GLB» della Sala cuoce i capelli come a schermo dentro i GLB a
 ## Aperto
 
 - 💡 Budget del realtime: 222k triangoli contro i 30–60k indicativi di CLAUDE.md §5E, soprattutto per i capelli. Sul Quest regge a 64–80 FPS: da decidere se accettarlo o ottimizzare.
+
+## Recitazione ufficiale della v36 (scelta dell'utente, 26/12/2026)
+La v36 recita con la **bocca C**: gli angoli della bocca non cadono più mentre parla. Il file GLB è lo stesso (impronte invariate): cambia solo il codice del labiale nella pagina delle riprese (`web/lyra-slice/src/l8-bocca.js`). Labiale precedente: `?bocca=A`.
+
+Espressioni nate con la bocca C, riusabili nelle altre scene:
+
+| Espressione | Preset | Uso |
+|---|---|---|
+| Voce morbida | `LYRA_palco_morbida` | mentre parla |
+| Sopracciglio complice | `LYRA_palco_sopracciglio` | prima di una domanda, con la testa appena indietro |
+| Mezzo sorriso complice | `LYRA_palco_mezzo_sorriso` | dopo la frase, a labbra chiuse, testa inclinata di 8,5° |
+
+Esempio completo: scena «Vieni nel mio palco» (`vieni_palco_v1`). Non ancora provate sul Quest.

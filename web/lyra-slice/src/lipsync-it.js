@@ -7,6 +7,7 @@
 // Lo stesso mapping IPA vale per Piper e Kokoro (fonemi eSpeak/IPA): cambierà solo l'adattatore.
 
 // ---- Regole `it-visemi-1`: fonema IPA → visema Oculus (contratto §4) ----
+import { BOCCA } from './l8-bocca.js';
 const IPA = {
   p: 'PP', b: 'PP', m: 'PP',
   f: 'FF', v: 'FF', 'ɱ': 'FF',
@@ -17,6 +18,7 @@ const IPA = {
   s: 'SS', z: 'SS', ts: 'SS', dz: 'SS',
   r: 'RR', 'ɾ': 'RR',
   a: 'aa', e: 'E', 'ɛ': 'E', 'ə': 'E', i: 'I', j: 'I', o: 'O', 'ɔ': 'O', u: 'U', w: 'U', 'ʊ': 'U',
+  ...(BOCCA.v === 'A' ? {} : { 'ɪ': 'I' }),   // 26/12 bocca C: la «i» che il motore di Sara scrive ɪ (prima restava senza visema)
 };
 // peso di picco per visema (bozza da tarare in L7.4)
 const W = { PP: 1.0, FF: 0.9, aa: 0.85, E: 0.75, I: 0.7, O: 0.8, U: 0.75, DD: 0.55, nn: 0.5, kk: 0.5, CH: 0.7, SS: 0.6, RR: 0.5 };

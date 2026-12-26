@@ -1,0 +1,327 @@
+{
+ "id": "vieni_palco",
+ "text": "Vieni. Entra nel mio palco. E se invece ci entri?",
+ "voice": "Kokoro v1.0 if_sara (export timestamped fp16) · dal vivo",
+ "sampleRate": 24000,
+ "timing_source": "engine:kokoro durations (onnx-community timestamped) + correzioni misurate su questo audio (troncamento pre-pausa ×0, spostamento -50 ms, poco determinato: intervallo [-100, -10] ms)",
+ "timing": {
+  "engine": "Kokoro timestamped fp16, uscita durations (tempi del modello)",
+  "reconstructed": "accenti fusi nel fonema successivo, ː nel precedente, spazi e punteggiatura = pausa",
+  "measured": {
+   "truncatedBeforePause": 0,
+   "shiftMs": -50,
+   "shiftRangeMs": [
+    -100,
+    -10
+   ],
+   "underdetermined": true,
+   "vowelsInVoiceBest": 1.0
+  },
+  "quality": {
+   "engine": {
+    "vowelsInVoice": 0.875,
+    "labialsNearVoice": 1.0,
+    "resumeMs": []
+   },
+   "corrected": {
+    "vowelsInVoice": 1.0,
+    "labialsNearVoice": 1.0,
+    "resumeMs": []
+   }
+  },
+  "wordsMatched": true,
+  "unmappedPhonemes": [
+   "ɪ"
+  ],
+  "onnxSession": "all"
+ },
+ "phonemes": [
+  {
+   "t": 0.0414,
+   "d": 0.071,
+   "ph": "v"
+  },
+  {
+   "t": 0.1123,
+   "d": 0.0574,
+   "ph": "j"
+  },
+  {
+   "t": 0.1697,
+   "d": 0.1189,
+   "ph": "ɛ"
+  },
+  {
+   "t": 0.2886,
+   "d": 0.0767,
+   "ph": "n"
+  },
+  {
+   "t": 0.3653,
+   "d": 0.3114,
+   "ph": "ɪ"
+  },
+  {
+   "t": 0.7367,
+   "d": 0.38,
+   "ph": ""
+  },
+  {
+   "t": 1.1167,
+   "d": 0.1062,
+   "ph": "e"
+  },
+  {
+   "t": 1.2116,
+   "d": 0.0757,
+   "ph": "n"
+  },
+  {
+   "t": 1.2873,
+   "d": 0.0535,
+   "ph": "t"
+  },
+  {
+   "t": 1.3407,
+   "d": 0.0493,
+   "ph": "r"
+  },
+  {
+   "t": 1.39,
+   "d": 0.0351,
+   "ph": "a"
+  },
+  {
+   "t": 1.4251,
+   "d": 0.0311,
+   "ph": ""
+  },
+  {
+   "t": 1.4562,
+   "d": 0.0493,
+   "ph": "n"
+  },
+  {
+   "t": 1.5055,
+   "d": 0.0492,
+   "ph": "e"
+  },
+  {
+   "t": 1.5547,
+   "d": 0.0289,
+   "ph": "l"
+  },
+  {
+   "t": 1.5836,
+   "d": 0.0314,
+   "ph": ""
+  },
+  {
+   "t": 1.615,
+   "d": 0.0249,
+   "ph": "m"
+  },
+  {
+   "t": 1.6399,
+   "d": 0.0747,
+   "ph": "i"
+  },
+  {
+   "t": 1.7146,
+   "d": 0.0492,
+   "ph": "o"
+  },
+  {
+   "t": 1.7638,
+   "d": 0.0493,
+   "ph": ""
+  },
+  {
+   "t": 1.8131,
+   "d": 0.0494,
+   "ph": "p"
+  },
+  {
+   "t": 1.8625,
+   "d": 0.1708,
+   "ph": "a"
+  },
+  {
+   "t": 2.0333,
+   "d": 0.1001,
+   "ph": "l"
+  },
+  {
+   "t": 2.1334,
+   "d": 0.095,
+   "ph": "k"
+  },
+  {
+   "t": 2.2284,
+   "d": 0.2603,
+   "ph": "o"
+  },
+  {
+   "t": 2.5667,
+   "d": 0.78,
+   "ph": ""
+  },
+  {
+   "t": 3.4122,
+   "d": 0.0592,
+   "ph": "e"
+  },
+  {
+   "t": 3.4714,
+   "d": 0.055,
+   "ph": ""
+  },
+  {
+   "t": 3.5265,
+   "d": 0.0708,
+   "ph": "s"
+  },
+  {
+   "t": 3.5972,
+   "d": 0.0478,
+   "ph": "e"
+  },
+  {
+   "t": 3.645,
+   "d": 0.0428,
+   "ph": ""
+  },
+  {
+   "t": 3.6878,
+   "d": 0.051,
+   "ph": "i"
+  },
+  {
+   "t": 3.7388,
+   "d": 0.0702,
+   "ph": "n"
+  },
+  {
+   "t": 3.8089,
+   "d": 0.047,
+   "ph": "v"
+  },
+  {
+   "t": 3.856,
+   "d": 0.0988,
+   "ph": "e"
+  },
+  {
+   "t": 3.9547,
+   "d": 0.0758,
+   "ph": "t"
+  },
+  {
+   "t": 4.0305,
+   "d": 0.0731,
+   "ph": "ʃ"
+  },
+  {
+   "t": 4.1036,
+   "d": 0.0508,
+   "ph": "e"
+  },
+  {
+   "t": 4.1544,
+   "d": 0.0412,
+   "ph": ""
+  },
+  {
+   "t": 4.1956,
+   "d": 0.0515,
+   "ph": "t"
+  },
+  {
+   "t": 4.247,
+   "d": 0.0719,
+   "ph": "ʃ"
+  },
+  {
+   "t": 4.3189,
+   "d": 0.0506,
+   "ph": "ɪ"
+  },
+  {
+   "t": 4.3695,
+   "d": 0.0423,
+   "ph": ""
+  },
+  {
+   "t": 4.4118,
+   "d": 0.1489,
+   "ph": "e"
+  },
+  {
+   "t": 4.5607,
+   "d": 0.0841,
+   "ph": "n"
+  },
+  {
+   "t": 4.6448,
+   "d": 0.0727,
+   "ph": "t"
+  },
+  {
+   "t": 4.7175,
+   "d": 0.0777,
+   "ph": "r"
+  },
+  {
+   "t": 4.7952,
+   "d": 0.2295,
+   "ph": "ɪ"
+  },
+  {
+   "t": 5.0847,
+   "d": 0.12,
+   "ph": ""
+  }
+ ],
+ "words": [
+  {
+   "t": 0.0414,
+   "w": "Vieni"
+  },
+  {
+   "t": 1.1167,
+   "w": "Entra"
+  },
+  {
+   "t": 1.4562,
+   "w": "nel"
+  },
+  {
+   "t": 1.615,
+   "w": "mio"
+  },
+  {
+   "t": 1.8131,
+   "w": "palco"
+  },
+  {
+   "t": 3.4122,
+   "w": "E"
+  },
+  {
+   "t": 3.5265,
+   "w": "se"
+  },
+  {
+   "t": 3.6878,
+   "w": "invece"
+  },
+  {
+   "t": 4.1956,
+   "w": "ci"
+  },
+  {
+   "t": 4.4118,
+   "w": "entri"
+  }
+ ]
+}

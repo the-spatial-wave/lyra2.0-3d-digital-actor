@@ -1,0 +1,44 @@
+{
+  "name": "LYRA_palco_mezzo_sorriso",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "provino «Vieni. Entra nel mio palco», dopo 2 (scelto il 26/12)",
+  "pesi": {
+    "eyeBlinkLeft": 0.1,
+    "eyeBlinkRight": 0.1,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 0.86,
+    "mouthDimpleLeft": 0.3,
+    "mouthDimpleRight": 0.2,
+    "cheekSquintLeft": 0.62,
+    "cheekSquintRight": 0.54,
+    "eyeSquintLeft": 0.26,
+    "eyeSquintRight": 0.2,
+    "browOuterUpLeft": 0.2,
+    "LYRA_Signature_Smile_Corrective": 0.45
+  },
+  "chiave": {
+    "entrata": 0.9,
+    "tenuta": 2.5,
+    "uscita": 0.8,
+    "pesi": {
+      "eyeBlinkLeft": -0.02,
+      "eyeBlinkRight": -0.02,
+      "mouthSmileLeft": 0.85,
+      "mouthSmileRight": 0.71,
+      "mouthDimpleLeft": 0.3,
+      "mouthDimpleRight": 0.2,
+      "cheekSquintLeft": 0.52,
+      "cheekSquintRight": 0.44,
+      "eyeSquintLeft": 0.26,
+      "eyeSquintRight": 0.2,
+      "browOuterUpLeft": 0.2,
+      "LYRA_Signature_Smile_Corrective": 0.45
+    },
+    "testa": {
+      "incl": -8.5,
+      "annuisce": 0.8
+    }
+  },
+  "nota": "chiave = la stessa espressione come chiave del Volto (scarti sopra la recitazione di base, tempi in s, testa in gradi: incl − = verso la spalla destra di Lyra)"
+}

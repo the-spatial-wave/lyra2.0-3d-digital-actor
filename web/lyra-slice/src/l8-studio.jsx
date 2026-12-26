@@ -17,7 +17,7 @@ const num = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const tc = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 export const GESTI_NOMI = { presento: 'Mi presento', propongo: 'Ti propongo', due: 'Due possibilità', dettaglio: 'Un dettaglio', pensa: 'Ci penso' };
 const nomeGesto = (g) => GESTI_NOMI[g.replace(/^v36b?_/, '')] || g.replace(/^v36b?_/, '').replace(/_/g, ' ');
-const nomePreset = (p) => p.replace(/^LYRA_(v36b_)?/, '').replace(/^Signature_/, '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+const nomePreset = (p) => p.replace(/^LYRA_(v36b_|palco_)?/, '').replace(/^Signature_/, '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 /** Un solo gruppo di comandi: Riproduci/Pausa, ricomincia, cursore sul tempo effettivo della scena, chiudi. */
 export function Transport({ onPlay, onRestart, onClose, onFormato }) {

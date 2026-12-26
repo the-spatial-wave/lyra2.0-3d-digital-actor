@@ -1,0 +1,38 @@
+{
+  "name": "LYRA_palco_sopracciglio",
+  "versione": 1,
+  "modello": "v36",
+  "sorgente": "provino «Vieni. Entra nel mio palco», dopo 2 (scelto il 26/12)",
+  "pesi": {
+    "eyeBlinkLeft": 0.08,
+    "eyeBlinkRight": 0.08,
+    "mouthSmileLeft": 0.42,
+    "mouthSmileRight": 0.36,
+    "cheekSquintLeft": 0.24,
+    "cheekSquintRight": 0.2,
+    "eyeSquintLeft": 0.14,
+    "eyeSquintRight": 0.12,
+    "browInnerUp": 0.26,
+    "browOuterUpLeft": 1.0,
+    "browOuterUpRight": 0.9,
+    "eyeWideLeft": 0.07,
+    "eyeWideRight": 0.06
+  },
+  "chiave": {
+    "entrata": 0.26,
+    "tenuta": 1.25,
+    "uscita": 0.75,
+    "pesi": {
+      "browInnerUp": 0.26,
+      "browOuterUpLeft": 1.0,
+      "browOuterUpRight": 0.9,
+      "eyeWideLeft": 0.07,
+      "eyeWideRight": 0.06
+    },
+    "testa": {
+      "annuisce": -2,
+      "incl": 1.5
+    }
+  },
+  "nota": "chiave = la stessa espressione come chiave del Volto (scarti sopra la recitazione di base, tempi in s, testa in gradi: incl − = verso la spalla destra di Lyra)"
+}
